@@ -13,7 +13,7 @@ namespace Juzaweb\Support\Validators;
 use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Database\Eloquent\Builder;
 
-class ModelExists
+class ModelExists implements Rule
 {
     /**
      * @var string
