@@ -18,22 +18,19 @@ class ProductVariantCollectionResource extends ResourceCollection
     {
         return $this->collection->map(
             function ($item) {
-                return array_only(
-                    $item->toArray(),
-                    [
-                        'sku_code',
-                        'barcode',
-                        'title',
-                        'thumbnail',
-                        'description',
-                        'names',
-                        'images',
-                        'price',
-                        'compare_price',
-                        'stock',
-                        'type',
-                    ]
-                );
+                return [
+                    'sku_code' => $item->sku_code,
+                    'barcode' => $item->barcode,
+                    'title' => $item->title,
+                    'thumbnail' => $item->thumbnail,
+                    'description' => $item->description,
+                    'names' => $item->names,
+                    'images' => $item->images,
+                    'price' => $item->sku_code,
+                    'compare_price' => $item->compare_price,
+                    'stock' => $item->stock,
+                    'type' => $item->type,
+                ];
             }
         )->toArray();
     }
