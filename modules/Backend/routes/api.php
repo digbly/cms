@@ -8,6 +8,5 @@
  * @license    MIT
  */
 
-// Route::apiResource('post-type/{type}', '\\' . PostController::class);
-
 require __DIR__ . '/api/auth.php';
+require __DIR__ . '/api/post.php';
