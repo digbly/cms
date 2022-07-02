@@ -10,14 +10,19 @@
 
 namespace Juzaweb\Network\Http\Controllers;
 
-use Juzaweb\CMS\Http\Controllers\BackendController;
+use Illuminate\Contracts\View\View;
 
-class SiteController extends BackendController
+class SiteController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $title = trans('cms::app.network.sites');
 
         return view('network::site.index', compact('title'));
+    }
+
+    public function create()
+    {
+        //
     }
 }
