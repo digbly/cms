@@ -2,9 +2,9 @@
 
 namespace Juzaweb\Backend\Commands;
 
+use Illuminate\Console\Command;
 use Juzaweb\CMS\Support\Manager\FindTransManager;
 use Juzaweb\CMS\Models\Translation;
-use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\Finder\SplFileInfo;
@@ -14,7 +14,7 @@ class FindTransCommand extends TranslationCommand
     protected $signature = 'trans:import';
 
     /** @var FindTransManager $manager */
-    protected $manager;
+    protected FindTransManager $manager;
 
     public function __construct(FindTransManager $manager)
     {
@@ -22,7 +22,7 @@ class FindTransCommand extends TranslationCommand
         parent::__construct();
     }
 
-    public function handle()
+    public function handle(): int
     {
         $this->importTranslateFiles();
 
@@ -37,7 +37,7 @@ class FindTransCommand extends TranslationCommand
             $this->info("Import successful: {$theme->get('type')}: {$theme->get('key')} - en");
         }
 
-        return Command::SUCCESS;
+        return static::SUCCESS;
     }
 
     protected function importTranslateFiles()
@@ -85,7 +85,6 @@ class FindTransCommand extends TranslationCommand
         /**
          * @var SplFileInfo[] $files
          */
-
         $files = File::files($this->originPath($key, $locale));
         $files = collect($files)
             ->filter(
@@ -112,7 +111,7 @@ class FindTransCommand extends TranslationCommand
      * @param Collection|string $key
      * @return array
      */
-    protected function allLanguageOrigin($key)
+    protected function allLanguageOrigin($key): array
     {
         $folderPath = $this->originPath($key);
 
