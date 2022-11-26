@@ -10,7 +10,13 @@
 
 namespace Juzaweb\CMS\Contracts;
 
+/**
+ * @see \Juzaweb\CMS\Support\Manager\TranslationManager
+ */
 interface TranslationManager
 {
-
+    /**
+     * @see \Juzaweb\CMS\Support\Manager\TranslationManager::import()
+     */
+    public function import(string $module, string $name = null): int;
 }
