@@ -20,9 +20,12 @@ class ImportTranslationCommand extends Command
 
     public function handle(): int
     {
-        $plugin = $this->argument('plugin');
+        $importer = app(TranslationManager::class)
+            ->import(
+                'plugin',
+                $this->argument('plugin')
+            );
 
-        $importer = app(TranslationManager::class)->import('plugin', $plugin);
         $importer->progressCallback(
             function ($model) {
                 $this->info("--> Import translation key {$model->key}");
