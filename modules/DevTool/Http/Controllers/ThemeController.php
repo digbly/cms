@@ -40,20 +40,6 @@ class ThemeController extends BackendController
         );
     }
 
-    public function makePostType(Request $request, string $name): View|Response
-    {
-        $theme = $this->themeRepository->findOrFail($name);
-
-        $title = "Dev tool for theme: {$theme->getName()}";
-
-        $configs = $this->getThemeConfigs();
-
-        return $this->view(
-            'cms::backend.dev-tool.theme.make-custom-post-type',
-            compact('theme', 'title', 'configs')
-        );
-    }
-
     protected function getThemeConfigs(): array
     {
         $configs = config("dev-tool.themes", []);
