@@ -14,10 +14,11 @@ return [
     */
     'locales' => [
         'en',
-        'vi',
-        // 'fr',
-        // 'de',
-        // 'es',
+        'fr',
+        'es' => [
+            'MX', // mexican spanish
+            'CO', // colombian spanish
+        ],
     ],
 
     /*
@@ -57,7 +58,7 @@ return [
     | $useTranslationFallback when defined
     |
     */
-    'use_fallback' => true,
+    'use_fallback' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -131,7 +132,7 @@ return [
     | translations relationship is already loaded.
     |
      */
-    'to_array_always_loads_translations' => false,
+    'to_array_always_loads_translations' => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -147,4 +148,16 @@ return [
         'prefix' => '%',
         'suffix' => '%',
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Translation Wrapper
+    |--------------------------------------------------------------------------
+    | Defines the wrapper for translations when creating multiple translations.
+    | It is set to null by default, so each locale will be model's property.
+    | If you want to wrap the translations with their respective locales inside
+    | a separate model's property, just set it here.
+    |
+     */
+    'translations_wrapper' => null,
 ];
