@@ -162,5 +162,5 @@ docs/           In-depth guides for the basics, modules and the front end
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the
-[MIT license](https://opensource.org/licenses/MIT).
+Digbly CMS is open-sourced software licensed under the
+[Common Public Attribution License 1.0 (CPAL-1.0)](LICENSE).
