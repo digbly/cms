@@ -39,7 +39,7 @@ Shared code lives in `packages/core` (`digbly/core`, namespace `Digbly\Core\`): 
 
 Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.json` files are merged into the root autoload by `wikimedia/composer-merge-plugin`.
 
-- `bootstrap/providers.php` order matters: `CoreServiceProvider` comes first. `Admin` and `Auth` are core and registered there directly. Other modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
+- `CoreServiceProvider` is auto-discovered from the core package, so it registers before the application providers. `bootstrap/providers.php` order still matters. `Admin` and `Auth` are core and registered there directly. Other modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
 - The default activator is `Digbly\Core\Modules\DatabaseActivator` (statuses stored in settings). Tests use `TestingActivator` (`MODULES_ACTIVATOR=testing`), which treats every module as enabled.
 - Migrations of **all** modules run regardless of activation. Activation only gates providers, routes and translations. `Auth` owns the `users` table and `User` model.
 - `FrontendServiceProvider` is registered last and loads `routes/frontend.php` in `booted()`, because that file ends with a catch-all `/{slug}`. Public routes belong there, above the catch-all. Locale-prefixed routes are registered before the unprefixed ones.

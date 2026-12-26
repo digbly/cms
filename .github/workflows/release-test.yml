@@ -18,7 +18,7 @@ jobs:
       with:
         php-version: ${{ matrix.php-version }}
     - name: Create Project
-      run: composer create-project --prefer-dist juzaweb/cms blog
+      run: composer create-project --prefer-dist digbly/cms blog
     - name: Copy .env
       working-directory: ./blog
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"

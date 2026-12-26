@@ -3,7 +3,7 @@
     "name": "digbly/cms",
     "type": "project",
     "homepage": "https://digbly.com",
-    "description": "Juzaweb CMS is a Content Management System (CMS) developed based on Laravel Framework and web platform whose sole purpose is to make your development workflow simple again. Project develop by Juzaweb",
+    "description": "Digbly CMS is a Content Management System (CMS) developed based on Laravel Framework and web platform whose sole purpose is to make your development workflow simple again. Project develop by Digbly",
     "keywords": [
         "framework",
         "laravel",
@@ -84,11 +84,6 @@
         ]
     },
     "extra": {
-        "laravel": {
-            "dont-discover": [
-                "nwidart/laravel-modules"
-            ]
-        },
         "merge-plugin": {
             "include": [
                 "modules/*/composer.json"
