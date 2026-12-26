@@ -83,6 +83,7 @@ class CustomizePageTest extends TestCase
                 'blocks' => [
                     'content' => [['block' => 'hero', 'label' => 'Hero', 'data' => ['title' => 'Welcome']]],
                 ],
+                'blocks_page_id' => $page->id,
                 'widgets' => [
                     'sidebar' => [['widget' => 'recent-posts', 'label' => 'Fresh', 'data' => ['limit' => 3]]],
                 ],
@@ -109,6 +110,7 @@ class CustomizePageTest extends TestCase
             ->post($this->base(), [
                 'theme_setting' => ['home_page' => $page->id],
                 'blocks' => ['content' => [['block' => 'hero', 'label' => 'Hero', 'data' => ['title' => 'Hi']]]],
+                'blocks_page_id' => $page->id,
             ])
             ->assertRedirect();
 
@@ -117,6 +119,73 @@ class CustomizePageTest extends TestCase
             ->assertOk()
             ->assertJsonPath('template', 'landing')
             ->assertJsonPath('blocks.content.0.block', 'hero');
+    }
+
+    public function test_saving_blocks_without_matching_page_marker_never_deletes_home_page_blocks(): void
+    {
+        $home = $this->makePage('Home');
+        $other = $this->makePage('About');
+
+        $existing = $home->blocks()->create([
+            'block' => 'hero',
+            'container' => 'content',
+            'display_order' => 1,
+            'data' => ['title' => 'Keep me'],
+        ]);
+        $existing->translateOrNew('en')->label = 'Hero';
+        $existing->save();
+
+        $admin = $this->admin();
+
+        // No marker at all (legacy payload / stale client): refuse the save.
+        $this->actingAs($admin, 'web')
+            ->postJson($this->base(), [
+                'theme_setting' => ['home_page' => $home->id],
+                'blocks' => [],
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('blocks_page_id');
+
+        // Marker for a different page: refuse the save instead of copying that
+        // page's block tree over the new homepage.
+        $this->actingAs($admin, 'web')
+            ->postJson($this->base(), [
+                'theme_setting' => ['home_page' => $home->id],
+                'blocks' => [],
+                'blocks_page_id' => $other->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('blocks_page_id');
+
+        $this->assertDatabaseHas('page_blocks', [
+            'id' => $existing->id,
+            'page_id' => $home->id,
+            'block' => 'hero',
+        ]);
+    }
+
+    public function test_saving_an_empty_block_tree_with_the_matching_page_marker_clears_the_home_page(): void
+    {
+        $home = $this->makePage('Home');
+
+        $existing = $home->blocks()->create([
+            'block' => 'hero',
+            'container' => 'content',
+            'display_order' => 1,
+            'data' => ['title' => 'Remove me'],
+        ]);
+        $existing->translateOrNew('en')->label = 'Hero';
+        $existing->save();
+
+        $this->actingAs($this->admin(), 'web')
+            ->post($this->base(), [
+                'theme_setting' => ['home_page' => $home->id],
+                'blocks' => [],
+                'blocks_page_id' => $home->id,
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseMissing('page_blocks', ['id' => $existing->id]);
     }
 
     public function test_user_without_permission_is_forbidden(): void

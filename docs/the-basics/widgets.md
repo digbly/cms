@@ -70,22 +70,22 @@ still renders.
 $blocks = app(SidebarRenderer::class)->render('sidebar');
 ```
 
-- `payload($sidebar)` returns `[{ key, label, data }, ...]`; the `data` resolver
-  merges the stored settings over `defaults`. The `default` theme's controller
-  passes this payload to its layout as `$sidebarWidgets` and renders each widget
-  with its Blade partial inside `components/sidebar.blade.php`:
+- `payload($sidebar)` returns `[{ key, label, view, component, data }, ...]`; the
+  `data` resolver merges the stored settings over `defaults`. The `default`
+  theme's controller passes this payload to its layout as `$sidebarWidgets` and
+  delegates each widget to `components/widget-renderer.blade.php`:
 
 ```blade
 @foreach ($sidebarWidgets as $widget)
-    @includeFirst(
-        ["default::components.widgets.{$widget['key']}", 'default::components.widgets.fallback'],
-        ['widget' => $widget]
-    )
+    @include('default::components.widget-renderer', ['widget' => $widget])
 @endforeach
 ```
 
-Widget resolution order is: stored config for the active theme → theme defaults
-→ widgets registered for the sidebar with their `defaults`.
+The renderer includes `$widget['view']` when set (passing
+`['widget' => $widget, 'data' => $widget['data'] ?? []]`), otherwise it falls
+back to a switch on `key`/`component`. Widget resolution order is: stored config
+for the active theme → theme defaults → widgets registered for the sidebar with
+their `defaults`.
 
 ## Admin integration
 

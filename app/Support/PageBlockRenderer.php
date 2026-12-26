@@ -16,7 +16,7 @@ class PageBlockRenderer
      * Both Blade-backed blocks (`view`) and legacy component-backed blocks
      * (`component`) are included so themes can render either style.
      *
-     * @return array<string, array<int, array{key: string, label: string, component: string|null, data: array<string, mixed>, id: string}>>
+     * @return array<string, array<int, array{key: string, label: string, component: string|null, view: string|null, data: array<string, mixed>, id: string}>>
      */
     public function payload(Page $page): array
     {

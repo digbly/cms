@@ -7,6 +7,7 @@ use App\Contracts\ThemeSetting as ThemeSettingContract;
 use App\Facades\PageBlock;
 use App\Facades\Sidebar;
 use App\Models\Pages\Page;
+use Illuminate\Validation\ValidationException;
 use Modules\Admin\Actions\Widget\UpdateSidebarWidgets;
 
 /**
@@ -20,13 +21,15 @@ class UpdateCustomize
      * @param  array<string, mixed>  $themeSetting
      * @param  array<string, mixed>|null  $blocks  Null leaves blocks untouched.
      * @param  array<string, mixed>|null  $widgets  Null leaves widgets untouched.
+     * @param  string|null  $blocksPageId  The page the submitted block tree was loaded for.
      */
     public function handle(
         array $setting,
         array $themeSetting,
         string $locale,
         ?array $blocks = null,
-        ?array $widgets = null
+        ?array $widgets = null,
+        ?string $blocksPageId = null
     ): void {
         $settings = app(SettingContract::class);
         $settings->locale($locale);
@@ -38,6 +41,19 @@ class UpdateCustomize
         $homePageId = $themeSetting['home_page'] ?? theme_setting('home_page');
 
         if ($homePageId && $blocks !== null) {
+            // The customizer sends the block tree together with the id of the
+            // page it was loaded for. Refuse to apply it to a different page:
+            // a stale or failed page switch must never overwrite the new
+            // homepage's existing blocks.
+            if ($blocksPageId === null || (string) $blocksPageId !== (string) $homePageId) {
+                throw ValidationException::withMessages([
+                    'blocks_page_id' => trans_or(
+                        'admin.customize.errors.blocksMismatch',
+                        'The homepage blocks do not match the selected home page. Reload the customizer and try again.'
+                    ),
+                ]);
+            }
+
             $this->syncBlocks((string) $homePageId, $blocks, $locale);
         }
 

@@ -172,7 +172,7 @@
             },
 
             /* ------------------------------------------------------------------
-             * Tree <-> flat list helpers (mirrors the former React MenuBuilder)
+             * Tree <-> flat list helpers for the menu builder.
              * ------------------------------------------------------------------ */
 
             flattenTree(items, depth = 0) {

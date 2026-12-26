@@ -85,7 +85,7 @@ class Widget
     /**
      * Resolve the widget into the payload a theme view consumes.
      *
-     * @return array{key: string, label: string, component: string|null, data: array<string, mixed>}
+     * @return array{key: string, label: string, component: string|null, view: string|null, data: array<string, mixed>}
      */
     public function resolve(ThemeSidebar $sidebar): array
     {
@@ -100,6 +100,7 @@ class Widget
             'key' => $this->key,
             'label' => $sidebar->label ?: $this->label,
             'component' => $this->component,
+            'view' => $this->view,
             'data' => $data,
         ];
     }

@@ -48,20 +48,20 @@ browser.
 - Theme strings live in `themes/<theme>/resources/lang/{en,vi}/messages.php`
   and are read through the theme namespace, e.g. `__('default::messages.latest_posts')`.
 
-When a view reuses a key that may not exist in every locale yet, use the helper
-`trans_or('admin.some.key', 'English fallback')` from `app/Support/helpers.php`;
-it returns the translation when present and the literal fallback otherwise.
+Prefer `__()` for strings that exist in the language files. When a view reuses
+a key that may not exist in every locale yet, `trans_or('admin.some.key', 'English fallback')`
+from `app/Support/helpers.php` returns the translation when present and the
+literal fallback otherwise.
 
 ### Registering namespaces and locales
 
-Each module registers its admin translation namespace from its service provider
-so locale discovery and any runtime consumers stay in sync:
+Each module registers its admin translation directory from its service provider
+so locale discovery stays in sync:
 
 ```php
 use App\Facades\AdminTranslation;
 
 AdminTranslation::make($this->nameLower, fn (): array => [
-    'group' => 'reports',
     'path' => module_path($this->name, 'resources/lang'),
 ]);
 ```
@@ -70,8 +70,7 @@ When `path` is omitted the convention
 `modules/<Studly(namespace)>/resources/lang` is used.
 `App\Support\AdminTranslations::locales()` lists every locale that ships admin
 translations across the application and modules; the settings screen uses it to
-build per-language tabs. `registerNamespaces()` exposes each module's language
-directory as a Laravel translation namespace.
+build per-language tabs.
 
 | Group | Stored in |
 | --- | --- |

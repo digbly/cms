@@ -144,6 +144,28 @@ class SettingsPageTest extends TestCase
         $this->assertSame($media->id, app(SettingContract::class)->get('logo'));
     }
 
+    public function test_failed_settings_save_previews_the_submitted_branding_choice(): void
+    {
+        $admin = User::factory()->create(['is_super_admin' => true]);
+        $current = MediaItem::factory()->create();
+        $chosen = MediaItem::factory()->create();
+        app(SettingContract::class)->set('logo', $current->id);
+
+        $this->actingAs($admin, 'web')
+            ->from('/admin/settings')
+            ->followingRedirects()
+            ->put('/admin/settings', [
+                'logo' => $chosen->id,
+                'multiple_language' => 'not-a-valid-mode',
+            ])
+            ->assertOk()
+            ->assertViewIs('admin::settings.index')
+            ->assertViewHas('media.logo.id', $chosen->id)
+            ->assertSee('value="'.$chosen->id.'"', false);
+
+        $this->assertSame($current->id, app(SettingContract::class)->get('logo'));
+    }
+
     public function test_settings_form_payload_updates_translations_and_boolean_toggles(): void
     {
         $admin = User::factory()->create(['is_super_admin' => true]);

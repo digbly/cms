@@ -9,6 +9,7 @@ use App\Themes\FileRepository;
 use App\Themes\Theme;
 use App\Themes\ThemeManager;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -285,6 +286,80 @@ class ThemeTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Blog theme is ready');
+    }
+
+    public function test_theme_pages_ignore_the_application_vite_dev_server(): void
+    {
+        (new Filesystem)->ensureDirectoryExists($this->assetsPath);
+
+        $this->artisan('theme:make', ['name' => 'ProbeTheme'])->assertSuccessful();
+        $this->manager()->activate($this->repository()->findOrFail('ProbeTheme'));
+
+        $appHot = $this->assetsPath.'/app-hot';
+        (new Filesystem)->put($appHot, 'http://app-dev.test:5173');
+        Vite::useHotFile($appHot);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('ProbeTheme theme is ready')
+            ->assertDontSee('app-dev.test', false);
+    }
+
+    public function test_theme_pages_use_their_own_dev_server_hot_file(): void
+    {
+        (new Filesystem)->ensureDirectoryExists($this->assetsPath);
+
+        $this->artisan('theme:make', ['name' => 'ProbeTheme'])->assertSuccessful();
+        $this->manager()->activate($this->repository()->findOrFail('ProbeTheme'));
+
+        $appHot = $this->assetsPath.'/app-hot';
+        (new Filesystem)->put($appHot, 'http://app-dev.test:5173');
+        Vite::useHotFile($appHot);
+
+        $themeHot = $this->assetsPath.'/probe-theme/hot';
+        (new Filesystem)->ensureDirectoryExists(dirname($themeHot));
+        (new Filesystem)->put($themeHot, 'http://theme-dev.test:5174');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('theme-dev.test', false)
+            ->assertDontSee('app-dev.test', false);
+    }
+
+    public function test_theme_pages_prefer_the_built_manifest_when_the_application_dev_server_is_running(): void
+    {
+        $previousAssets = config('themes.paths.assets');
+        $publicThemeAssets = public_path('themes/probe-theme');
+
+        try {
+            (new Filesystem)->ensureDirectoryExists($this->assetsPath);
+            config(['themes.paths.assets' => public_path('themes')]);
+
+            $this->artisan('theme:make', ['name' => 'ProbeTheme'])->assertSuccessful();
+            $this->manager()->activate($this->repository()->findOrFail('ProbeTheme'));
+
+            (new Filesystem)->ensureDirectoryExists($publicThemeAssets.'/assets');
+            (new Filesystem)->put($publicThemeAssets.'/assets/app.js', '// built bundle');
+            (new Filesystem)->put($publicThemeAssets.'/manifest.json', json_encode([
+                'resources/assets/js/app.js' => [
+                    'file' => 'assets/app.js',
+                    'src' => 'resources/assets/js/app.js',
+                    'isEntry' => true,
+                ],
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            $appHot = $this->assetsPath.'/app-hot';
+            (new Filesystem)->put($appHot, 'http://app-dev.test:5173');
+            Vite::useHotFile($appHot);
+
+            $this->get('/')
+                ->assertOk()
+                ->assertSee('themes/probe-theme/assets/app.js', false)
+                ->assertDontSee('app-dev.test', false);
+        } finally {
+            (new Filesystem)->deleteDirectory($publicThemeAssets);
+            config(['themes.paths.assets' => $previousAssets]);
+        }
     }
 
     public function test_make_command_rejects_unsafe_name(): void

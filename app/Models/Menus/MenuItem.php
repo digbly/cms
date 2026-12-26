@@ -2,6 +2,7 @@
 
 namespace App\Models\Menus;
 
+use App\Support\HtmlSanitizer;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
 use Illuminate\Database\Eloquent\Builder;
@@ -90,7 +91,16 @@ class MenuItem extends Model implements TranslatableContract
     public function getUrl(): ?string
     {
         if ($this->is_custom) {
-            return $this->link;
+            $link = $this->link;
+
+            if (! is_string($link) || trim($link) === '') {
+                return null;
+            }
+
+            // Custom links are free-form text from the menu builder; drop
+            // dangerous schemes such as javascript: or data: even if a legacy
+            // row bypassed write-time sanitisation.
+            return app(HtmlSanitizer::class)->isSafeUrl($link) ? $link : null;
         }
 
         if (! class_exists($this->menuable_type) || ! $this->menuable) {

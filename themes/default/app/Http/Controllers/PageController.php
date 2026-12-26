@@ -5,6 +5,7 @@ namespace Themes\Default\Http\Controllers;
 use App\Enums\PageStatus;
 use App\Facades\PageTemplate;
 use App\Models\Pages\Page;
+use App\Support\HtmlSanitizer;
 use App\Support\PageBlockRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,7 +26,9 @@ class PageController extends Controller
 
         return $this->render('default::pages.page', [
             'heading' => $translation?->title,
-            'content' => $translation?->content,
+            'content' => $translation?->content === null
+                ? null
+                : app(HtmlSanitizer::class)->sanitize($translation->content),
             'template' => $template !== null ? [
                 'key' => $template->key,
                 'label' => $template->get('label'),

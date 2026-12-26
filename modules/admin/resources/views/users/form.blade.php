@@ -6,7 +6,7 @@
         $isSelf = $isEdit && isset($selfId) && (string) $user['id'] === (string) $selfId;
         $hasOldInput = session()->hasOldInput();
 
-        $selectedRoles = $hasOldInput
+        $selectedRoles = $hasOldInput && ! $isSelf
             ? array_map('strval', (array) old('roles', []))
             : array_map('strval', $isEdit ? ($user['roles'] ?? []) : []);
 
@@ -102,6 +102,7 @@
                             :label="$role"
                             :checked="in_array($role, $selectedRoles, true)"
                             :disabled="$isSelf"
+                            :useOld="! $isSelf"
                             :error="false"
                         />
                     @endforeach
@@ -119,7 +120,7 @@
             </div>
 
             <div>
-                {{-- Unchecked checkboxes are not submitted by HTML; the hidden 0 keeps the boolean semantics of the React form. --}}
+                {{-- Unchecked checkboxes are not submitted by HTML; the hidden 0 preserves the boolean value. --}}
                 <input type="hidden" name="is_super_admin" value="0" />
 
                 <x-ui.checkbox

@@ -202,6 +202,10 @@
                     try {
                         const response = await fetch(this.updateUrls[sidebarKey], {
                             method: 'PUT',
+                            // Do not follow the redirect: the browser reload below
+                            // renders the page so the flashed success notice set by
+                            // the controller is still available to the view.
+                            redirect: 'manual',
                             headers: {
                                 'Content-Type': 'application/json',
                                 'Accept': 'application/json',
@@ -211,6 +215,12 @@
                             credentials: 'same-origin',
                             body: JSON.stringify({ locale: this.locale, content }),
                         });
+
+                        if (response.type === 'opaqueredirect' || response.status === 0) {
+                            window.location.reload();
+
+                            return;
+                        }
 
                         if (response.status === 422) {
                             const payload = await response.json().catch(() => ({}));
@@ -472,7 +482,7 @@
                                 <div class="flex justify-end">
                                     <button
                                         type="submit"
-                                        :disabled="processing === @js($sidebarKey)"
+                                :disabled="processing !== null"
                                         class="inline-flex select-none items-center justify-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                                     >
                                         <span x-show="processing === @js($sidebarKey)" x-cloak>

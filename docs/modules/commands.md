@@ -13,7 +13,9 @@ php artisan module:disable <name>       # Disable a module
 
 Module activation is persisted by the configured activator
 (`MODULES_ACTIVATOR`, default `database`). Scaffolded modules generate Blade
-views, a plain controller and Vite assets.
+views, a plain controller, routes, config and tests; admin CSS/JS is built once
+from the root Vite config. The Inertia generators and `--inertia` options are
+removed.
 
 ## Application commands
 

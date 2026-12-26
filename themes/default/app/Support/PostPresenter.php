@@ -2,6 +2,7 @@
 
 namespace Themes\Default\Support;
 
+use App\Support\HtmlSanitizer;
 use Modules\Blog\Models\Category;
 use Modules\Blog\Models\Comment;
 use Modules\Blog\Models\Post;
@@ -27,7 +28,9 @@ class PostPresenter
             'title' => $translation?->title,
             'slug' => $translation?->slug,
             'description' => $translation?->description,
-            'content' => $withContent ? $translation?->content : null,
+            'content' => $withContent && $translation?->content !== null
+                ? app(HtmlSanitizer::class)->sanitize($translation->content)
+                : null,
             'views' => (int) $post->views,
             'author_name' => $post->relationLoaded('author') ? $post->author?->name : null,
             'created_at' => $post->created_at?->toIso8601String(),

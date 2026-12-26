@@ -68,23 +68,24 @@ protected function registerPageBlocks(): void
 A template's `blocks` maps each **container key** to its label. A block's
 `view` points at the Blade component that renders it; the optional `data`
 resolver supplies server-side data. Register them from the theme provider so an
-inactive theme contributes neither.
+inactive theme contributes neither. The bundled provider registers both `view`
+and a compatibility `component` key for its built-in blocks.
 
 ## Rendering blocks
 
 `App\Support\PageBlockRenderer::payload($page)` groups a page's blocks by
-container and resolves each into `{ id, key, label, component, data }`:
+container and resolves each into `{ id, key, label, view, component, data }`:
 
 ```php
 $containers = app(PageBlockRenderer::class)->payload($page);
-// ['content' => [ ['id' => ..., 'key' => 'posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
+// ['content' => [ ['id' => ..., 'key' => 'posts', 'view' => 'default::components.blocks.posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
 ```
 
 The `default` theme's `resources/views/components/block-renderer.blade.php`
-switches on the block key/component and includes the matching partial
-(`blocks/hero.blade.php` or `blocks/posts.blade.php`), passing `$block['data']`.
-The bundled theme ships the `hero` and `posts` blocks and a `landing` template
-with a `content` container.
+includes `$block['view']` when present (passing `['block' => $block, 'data' => $block['data'] ?? []]`);
+blocks without a view fall back to a switch on `key`/`component`. The bundled
+theme ships the `hero` and `posts` blocks (`blocks/hero.blade.php`,
+`blocks/posts.blade.php`) and a `landing` template with a `content` container.
 
 ## See also
 

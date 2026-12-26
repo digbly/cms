@@ -30,6 +30,7 @@ return [
         ],
         'forgotPassword' => 'Quên mật khẩu?',
         'noAccount' => 'Chưa có tài khoản?',
+        'orContinueWith' => 'Hoặc tiếp tục với',
         'passwordLabel' => 'Mật khẩu',
         'passwordPlaceholder' => '••••••••',
         'rememberMe' => 'Ghi nhớ đăng nhập',

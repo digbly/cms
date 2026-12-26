@@ -2,6 +2,7 @@
 
 namespace Modules\Blog\Http\Resources;
 
+use App\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Blog\Models\Post;
@@ -47,13 +48,14 @@ class PostResource extends JsonResource
     public function toArray(Request $request): array
     {
         $translation = $this->resource->resolvedTranslation();
+        $content = $translation?->content;
 
         return [
             'id' => $this->resource->id,
             'title' => $translation?->title,
             'slug' => $translation?->slug,
             'description' => $translation?->description,
-            'content' => $translation?->content,
+            'content' => $content === null ? null : app(HtmlSanitizer::class)->sanitize($content),
             'status' => $this->resource->status?->value,
             'status_label' => $this->resource->status?->label(),
             'views' => $this->resource->views,

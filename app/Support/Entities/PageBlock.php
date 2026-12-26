@@ -67,7 +67,7 @@ class PageBlock
     /**
      * Resolve the block into the payload a theme view consumes.
      *
-     * @return array{key: string, label: string, component: string|null, data: array<string, mixed>}
+     * @return array{key: string, label: string, component: string|null, view: string|null, data: array<string, mixed>}
      */
     public function resolve(PageBlockModel $block): array
     {
@@ -81,6 +81,7 @@ class PageBlock
             'key' => $this->key,
             'label' => $block->label ?: $this->label,
             'component' => $this->component,
+            'view' => $this->view,
             'data' => $data,
         ];
     }

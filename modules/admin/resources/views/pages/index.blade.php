@@ -223,7 +223,7 @@
                                                 type="button"
                                                 title="{{ trans_or('admin.pages.deleteDialog.title', 'Delete page') }}"
                                                 aria-label="{{ trans_or('admin.pages.deleteDialog.title', 'Delete page') }}"
-                                                @click="askDelete(@js($page))"
+                                                @click="askDelete({ id: @js($page['id']), title: @js($page['title']) })"
                                                 class="rounded-lg p-2 text-rose-500 transition hover:bg-rose-50 dark:hover:bg-rose-500/10"
                                             >
                                                 <i data-lucide="trash-2" class="h-4 w-4"></i>

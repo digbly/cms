@@ -271,6 +271,34 @@ class PostsPageTest extends TestCase
             ->assertSee('name="remove_thumb"', false);
     }
 
+    public function test_edit_form_sanitizes_legacy_dirty_content(): void
+    {
+        $post = $this->makePost();
+        $post->translations()->updateOrCreate(
+            ['locale' => 'en'],
+            [
+                'locale' => 'en',
+                'title' => 'Legacy post',
+                'slug' => 'legacy-post',
+                'content' => '<p onclick="evil()">Safe body</p><script>alert(1)</script>',
+            ]
+        );
+
+        $this->actingAs($this->admin(), 'web')
+            ->get($this->base().'/'.$post->id.'/edit')
+            ->assertOk()
+            ->assertViewIs('blog::posts.form')
+            ->assertViewHas('post', function (array $payload): bool {
+                $content = (string) ($payload['content'] ?? '');
+
+                return str_contains($content, 'Safe body')
+                    && ! str_contains($content, '<script')
+                    && ! str_contains($content, 'onclick');
+            })
+            ->assertDontSee('alert(1)', false)
+            ->assertDontSee('onclick', false);
+    }
+
     public function test_post_content_is_sanitized_on_store(): void
     {
         $this->actingAs($this->admin(), 'web')

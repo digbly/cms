@@ -5,6 +5,8 @@ return [
         'back' => 'Back',
         'customizing' => 'Customizing',
         'errors' => [
+            'blocksLoadFailed' => 'Failed to load the homepage blocks. Please try again.',
+            'blocksMismatch' => 'The homepage blocks do not match the selected home page. Reload the customizer and try again.',
             'failed' => 'Failed to save the customizer settings.',
             'saveFailed' => 'Failed to publish the customizer settings.',
         ],
@@ -14,6 +16,7 @@ return [
             'addBlock' => 'Add block',
             'blockDescription' => 'Description',
             'blockTitle' => 'Title',
+            'loading' => 'Loading blocks...',
             'noBlocks' => 'No blocks added yet.',
             'select' => '-- Select a page --',
             'templateBlocks' => 'Template blocks',
@@ -27,6 +30,7 @@ return [
         ],
         'panel' => 'Panel',
         'publish' => 'Publish',
+        'reload' => 'Reload preview',
         'section' => 'Section',
         'site' => [
             'description' => 'Site description',
@@ -111,6 +115,7 @@ return [
             'uploading' => 'Uploading {{count}} file(s)...',
         ],
         'empty' => 'No media items match your filters.',
+        'emptyHint' => 'Upload files or adjust your filters.',
         'errors' => [
             'copyFailed' => 'Failed to copy the URL.',
             'deleteFailed' => 'Failed to delete media.',
@@ -168,12 +173,16 @@ return [
         ],
         'builder' => [
             'empty' => 'Select items from the left to add them to the menu.',
+            'home' => 'Home item',
             'indent' => 'Indent',
             'level' => 'Lvl {{level}}',
+            'moveDown' => 'Move down',
+            'moveUp' => 'Move up',
             'navigationLabel' => 'Navigation label',
             'newWindow' => 'New window (_blank)',
             'outdent' => 'Outdent',
             'remove' => 'Remove item',
+            'reorder' => 'Drag to reorder',
             'sameWindow' => 'Same window (_self)',
             'target' => 'Target',
             'toggle' => 'Toggle details',
@@ -197,6 +206,7 @@ return [
         'empty' => 'No menus yet. Create your first menu to get started.',
         'errors' => [
             'deleteFailed' => 'Failed to delete the menu.',
+            'invalidContent' => 'The content must be a JSON array of menu items.',
             'saveFailed' => 'Failed to save the menu.',
         ],
         'loading' => 'Loading...',
@@ -240,10 +250,16 @@ return [
             'title' => 'Delete page',
         ],
         'empty' => 'No pages yet. Create your first page to get started.',
+        'emptyHint' => 'Create your first page to get started.',
         'errors' => [
             'deleteFailed' => 'Failed to delete the page.',
             'notFound' => 'Page not found.',
             'saveFailed' => 'Failed to save the page.',
+        ],
+        'filters' => [
+            'allStatuses' => 'All statuses',
+            'search' => 'Search',
+            'searchPlaceholder' => 'Search pages...',
         ],
         'form' => [
             'cancel' => 'Cancel',
@@ -267,6 +283,9 @@ return [
         'status' => [
             'draft' => 'Draft',
             'published' => 'Published',
+        ],
+        'table' => [
+            'created' => 'Created',
         ],
         'subtitle' => 'Create and manage the pages used across your website.',
         'title' => 'Pages',
@@ -351,6 +370,7 @@ return [
             'title' => 'Delete user',
         ],
         'empty' => 'No users match your filters.',
+        'emptyHint' => 'Try adjusting your search or filters.',
         'errors' => [
             'deleteFailed' => 'Failed to delete the user.',
             'loadFailed' => 'Failed to load users.',
@@ -371,6 +391,9 @@ return [
             'all' => 'All users',
             'allRoles' => 'All roles',
             'deleted' => 'Deleted only',
+            'onlyTrashed' => 'Trashed only',
+            'search' => 'Search',
+            'withTrashed' => 'With trashed',
         ],
         'form' => [
             'back' => 'Back to users',
@@ -441,8 +464,11 @@ return [
         'table' => [
             'actions' => 'Actions',
             'joined' => 'Joined',
+            'name' => 'Name',
             'role' => 'Role',
+            'roles' => 'Roles',
             'status' => 'Status',
+            'superAdmin' => 'Super admin',
             'user' => 'User',
         ],
         'title' => 'Users',

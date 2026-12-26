@@ -3,6 +3,7 @@
 namespace Modules\Admin\Http\Resources;
 
 use App\Models\Pages\Page;
+use App\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
@@ -29,11 +30,13 @@ class PageResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $content = $this->resource->content;
+
         return [
             'id' => $this->resource->id,
             'title' => $this->resource->title,
             'slug' => $this->resource->slug,
-            'content' => $this->resource->content,
+            'content' => $content === null ? null : app(HtmlSanitizer::class)->sanitize($content),
             'description' => $this->resource->description,
             'status' => $this->resource->status?->value,
             'template' => $this->resource->template,

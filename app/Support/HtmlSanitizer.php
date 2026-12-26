@@ -160,7 +160,13 @@ class HtmlSanitizer
         }
     }
 
-    private function isSafeUrl(string $url): bool
+    /**
+     * Whether a URL is safe to emit as an href/src attribute.
+     *
+     * Allows root-relative and in-page links plus http(s), mailto and tel
+     * schemes; rejects javascript:, data:, vbscript: and similar schemes.
+     */
+    public function isSafeUrl(string $url): bool
     {
         $url = trim(html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 

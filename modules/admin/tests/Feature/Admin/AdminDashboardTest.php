@@ -53,7 +53,13 @@ class AdminDashboardTest extends TestCase
             ->get('/admin')
             ->assertOk()
             ->assertViewIs('admin::dashboard.index')
-            ->assertViewHas('stats', fn (array $stats): bool => count($stats) === 3);
+            ->assertViewHas('stats', fn (array $stats): bool => count($stats) === 3)
+            ->assertSee('href="'.admin_url().'"', false)
+            ->assertDontSee('href="'.admin_url('users').'"', false)
+            ->assertDontSee('href="'.admin_url('media').'"', false)
+            ->assertDontSee('href="'.admin_url('pages').'"', false)
+            ->assertDontSee('href="'.admin_url('settings').'"', false)
+            ->assertDontSee('href="'.admin_url('menus').'"', false);
     }
 
     public function test_user_without_permission_is_forbidden(): void

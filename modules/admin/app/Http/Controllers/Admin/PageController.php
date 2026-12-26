@@ -5,6 +5,7 @@ namespace Modules\Admin\Http\Controllers\Admin;
 use App\Enums\PageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Pages\Page;
+use App\Support\HtmlSanitizer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -56,6 +57,7 @@ class PageController extends Controller
     public function store(PageRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $data = $this->sanitizeContent($data);
 
         $page = Page::create([
             'status' => $data['status'] ?? PageStatus::Published->value,
@@ -70,6 +72,7 @@ class PageController extends Controller
     public function update(PageRequest $request, Page $page): RedirectResponse
     {
         $data = $request->validated();
+        $data = $this->sanitizeContent($data);
 
         $page->status = $data['status'] ?? $page->status?->value ?? PageStatus::Published->value;
 
@@ -89,5 +92,21 @@ class PageController extends Controller
         $page->delete();
 
         return back()->with('success', __('admin.pages.notices.deleted'));
+    }
+
+    /**
+     * Sanitize rich-text content against the shared allowlist before storage so
+     * page HTML cannot execute scripts when rendered by the theme.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function sanitizeContent(array $data): array
+    {
+        if (isset($data['content']) && is_string($data['content'])) {
+            $data['content'] = app(HtmlSanitizer::class)->sanitize($data['content']);
+        }
+
+        return $data;
     }
 }

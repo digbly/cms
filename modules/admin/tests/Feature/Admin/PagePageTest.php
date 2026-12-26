@@ -105,6 +105,68 @@ class PagePageTest extends TestCase
             ->assertSessionHasErrors('title');
     }
 
+    public function test_page_content_is_sanitized_on_store_and_update(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin, 'web')
+            ->post($this->base(), [
+                'title' => 'Unsafe page',
+                'slug' => 'unsafe-page',
+                'content' => '<p onclick="evil()">Safe text</p><script>alert(1)</script>',
+                'status' => PageStatus::Published->value,
+                'locale' => 'en',
+            ])
+            ->assertRedirect();
+
+        $page = Page::query()->firstOrFail();
+        $stored = $page->fresh()->translate('en')->content;
+
+        $this->assertStringNotContainsString('<script', $stored);
+        $this->assertStringNotContainsString('onclick', $stored);
+        $this->assertStringContainsString('Safe text', $stored);
+
+        $this->actingAs($admin, 'web')
+            ->put($this->base().'/'.$page->id, [
+                'title' => 'Unsafe page',
+                'slug' => 'unsafe-page',
+                'content' => '<p>Updated</p><img src="javascript:alert(1)"><a href="javascript:alert(1)">Link</a>',
+                'status' => PageStatus::Published->value,
+                'locale' => 'en',
+            ])
+            ->assertRedirect();
+
+        $updated = $page->fresh()->translate('en')->content;
+
+        $this->assertStringNotContainsString('javascript:', $updated);
+        $this->assertStringContainsString('Updated', $updated);
+        $this->assertStringContainsString('Link', $updated);
+    }
+
+    public function test_page_editor_receives_sanitized_legacy_content(): void
+    {
+        $page = Page::create(['status' => PageStatus::Draft->value]);
+        $page->fillTranslation('en', [
+            'title' => 'Legacy page',
+            'slug' => 'legacy-page',
+            'content' => '<p onclick="evil()">Legacy body</p><script>alert(1)</script>',
+            'description' => null,
+        ]);
+
+        $this->actingAs($this->admin(), 'web')
+            ->get($this->base())
+            ->assertOk()
+            ->assertViewHas('pages', function (LengthAwarePaginator $pages): bool {
+                $content = $pages->items()[0]['content'] ?? '';
+
+                return str_contains($content, 'Legacy body')
+                    && ! str_contains($content, '<script')
+                    && ! str_contains($content, 'onclick');
+            })
+            ->assertDontSee('alert(1)', false)
+            ->assertDontSee('onclick', false);
+    }
+
     public function test_super_admin_can_update_page(): void
     {
         $page = Page::create(['status' => PageStatus::Draft->value]);

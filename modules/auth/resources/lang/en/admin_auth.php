@@ -30,6 +30,7 @@ return [
         ],
         'forgotPassword' => 'Forgot password?',
         'noAccount' => 'Don\'t have an account?',
+        'orContinueWith' => 'Or continue with',
         'passwordLabel' => 'Password',
         'passwordPlaceholder' => '••••••••',
         'rememberMe' => 'Remember me',

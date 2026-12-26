@@ -84,16 +84,16 @@ Translated attributes: `label`, `fields`. It requires the matching
 ## Rendering
 
 `App\Support\PageBlockRenderer::payload(Page $page)` groups a page's blocks by
-container and resolves each one into `{ id, key, label, component, data }`:
+container and resolves each one into `{ id, key, label, view, component, data }`:
 
 ```php
 $containers = app(PageBlockRenderer::class)->payload($page);
-// ['content' => [ ['id' => ..., 'key' => 'posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
+// ['content' => [ ['id' => ..., 'key' => 'posts', 'view' => 'default::components.blocks.posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
 ```
 
 `schema()` on the same service returns the registered block definitions. A theme
-renders each container by looping over the payload and switching on the block
-`key` (or `component`) in Blade.
+renders each container by looping over the payload and including the block's
+`view`, falling back to a switch on `key`/`component` for component-keyed blocks.
 
 ## Admin integration
 
@@ -112,26 +112,27 @@ mapping rows for the view. Block editing happens through the customizer
 
 ## Frontend contract
 
-A Blade theme renders each block by its key. The bundled `default` theme uses
+A Blade theme renders each block through its registered `view` or built-in
+dispatcher. The bundled `default` theme uses
 `themes/default/resources/views/components/block-renderer.blade.php`:
 
 ```blade
 @foreach ($blocks as $block)
-    @includeFirst(
-        ["default::components.blocks.{$block['key']}", 'default::components.blocks.fallback'],
-        ['block' => $block]
-    )
+    @include('default::components.block-renderer', ['block' => $block])
 @endforeach
 ```
 
+The renderer includes `$block['view']` when set (passing `['block' => $block, 'data' => $block['data'] ?? []]`),
+otherwise it matches `key`/`component` for the bundled `hero` and `posts` blocks.
 For a `landing` template the theme loops over each container in
 `$template['blocks']`, renders the blocks in `$blocks[$container]` inside a
 wrapper, and falls back to the regular post listing when the homepage has no
 template or no blocks.
 
 The bundled `default` theme ships `hero` and `posts` blocks
-(`components/blocks/hero.blade.php`, `components/blocks/posts.blade.php`), with a
-`landing` template exposing a `content` container.
+(`components/blocks/hero.blade.php`, `components/blocks/posts.blade.php`), each
+registered with both `view` and a compatibility `component` key, plus a `landing`
+template exposing a `content` container.
 
 ## Conventions
 

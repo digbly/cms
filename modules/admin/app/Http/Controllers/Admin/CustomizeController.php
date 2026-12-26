@@ -51,6 +51,7 @@ class CustomizeController extends Controller
             $data['locale'] ?? app()->getLocale(),
             $request->has('blocks') ? (array) $request->input('blocks', []) : null,
             $request->has('widgets') ? (array) $request->input('widgets', []) : null,
+            $request->filled('blocks_page_id') ? (string) $request->input('blocks_page_id') : null,
         );
 
         return back()->with('success', __('admin.customize.notices.saved'));

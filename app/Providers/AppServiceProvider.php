@@ -65,7 +65,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // The shared admin shell strings live in the application resources/lang.
-        AdminTranslation::make('common', fn (): array => ['group' => 'common']);
+        AdminTranslation::make('common', fn (): array => []);
 
         // Authenticated users who hit a guest-only route (e.g. /login) are
         // sent to the admin dashboard instead of the site root.

@@ -40,27 +40,30 @@ protected function registerWidgets(): void
 `only` constrains a widget to the sidebars where it makes sense (empty = any).
 Register them from the theme provider so an inactive theme contributes nothing.
 The bundled `default` theme ships `categories`, `recent-posts` and
-`popular-posts` this way.
+`popular-posts` this way. Its provider registers both a `view` partial and a
+compatibility `component` key; the theme renderer prefers the view.
 
 ## Render widgets
 
 `App\Support\SidebarRenderer::payload('sidebar')` returns the configured (or
-default) widgets for the active theme, each with `key`, `label` and resolved
-`data`. The default theme passes that array to the layout as `$sidebarWidgets`
-and renders it in `resources/views/components/sidebar.blade.php`:
+default) widgets for the active theme, each with `key`, `label`, `view`,
+`component` and resolved `data`. The default theme passes that array to the
+layout as `$sidebarWidgets`, where `components/sidebar.blade.php` delegates each
+item to `components/widget-renderer.blade.php`:
 
 ```blade
 @foreach ($sidebarWidgets as $widget)
-    @includeFirst(
-        ["default::components.widgets.{$widget['key']}", 'default::components.widgets.fallback'],
-        ['widget' => $widget]
-    )
+    @include('default::components.widget-renderer', ['widget' => $widget])
 @endforeach
 ```
 
-Each widget partial receives `$widget['data']` (for example `posts` or
-`categories`). Fall back to `SidebarRenderer::render($sidebar)` when a widget
-ships a server-rendered `view` and you prefer ready-made HTML.
+The renderer includes `$widget['view']` when it is set and exists, passing
+`['widget' => $widget, 'data' => $widget['data'] ?? []]`; views usually read
+`$widget['data']` (for example `posts` or `categories`). Widgets without a
+`view` fall back to a switch on `key`/`component`, so older component-key
+definitions keep working. `SidebarRenderer::render($sidebar)` remains available
+for themes that prefer ready-made HTML: it calls `Widget::render()`, whose view
+receives `$widget` (the entity), `$sidebar` and the raw `$data` settings.
 
 The backend registries (`Widget`, `Sidebar`, `ThemeSidebar`) and the renderer
 contract are documented in [Widgets & Sidebars](../the-basics/widgets.md).

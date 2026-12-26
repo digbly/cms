@@ -4,6 +4,7 @@
     'value' => '1',
     'checked' => false,
     'error' => null,
+    'useOld' => true,
 ])
 
 @php
@@ -11,7 +12,7 @@
     $resolvedError = $error ?? ($errors->first($dotKey) ?: null);
     $checkboxId = $attributes->get('id') ?? 'check-'.trim(preg_replace('/[^a-zA-Z0-9_-]+/', '-', $dotKey).'-'.$value, '-');
 
-    if (session()->hasOldInput()) {
+    if ($useOld && session()->hasOldInput()) {
         $oldValues = array_map('strval', (array) old($dotKey, []));
         $isChecked = in_array((string) $value, $oldValues, true);
     } else {

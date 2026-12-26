@@ -2,7 +2,7 @@
     $menu = value($adminMenu ?? []);
     $prefix = $adminPrefix ?? config('app.admin_prefix', 'admin');
     $base = '/'.trim($prefix, '/');
-    $user = $authUser ?? null;
+    $user = value($authUser ?? null);
     $flash = $flash ?? ['success' => null, 'error' => null, 'warning' => null];
     $title = $title ?? config('app.name');
     $initials = collect(preg_split('/\s+/', trim((string) ($user['name'] ?? 'Account'))))
@@ -75,8 +75,8 @@
                             @click="toggleCollapsed()"
                             aria-label="{{ __('common.shell.toggleSidebar') }}"
                         >
-                            <i data-lucide="chevrons-right" class="h-5 w-5" x-show="collapsed"></i>
-                            <i data-lucide="panel-left" class="h-5 w-5" x-show="!collapsed"></i>
+                            <span x-show="collapsed"><i data-lucide="chevrons-right" class="h-5 w-5"></i></span>
+                            <span x-show="!collapsed"><i data-lucide="panel-left" class="h-5 w-5"></i></span>
                         </button>
                     </div>
 
@@ -110,7 +110,9 @@
                                 <span class="hidden max-w-[10rem] truncate font-medium text-slate-700 dark:text-slate-200 sm:inline">
                                     {{ $user['name'] ?? __('common.userMenu.fallbackName') }}
                                 </span>
-                                <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition" :class="open ? 'rotate-180' : ''"></i>
+                                <span class="inline-flex transition" :class="open ? 'rotate-180' : ''">
+                                    <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400"></i>
+                                </span>
                             </button>
 
                             <div

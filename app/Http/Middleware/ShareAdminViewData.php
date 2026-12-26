@@ -3,11 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Facades\Menu;
-use App\Support\AdminTranslations;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,10 +15,17 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class ShareAdminViewData
 {
+    /**
+     * Permission names resolved once per request for the current user.
+     *
+     * @var list<string>|null
+     */
+    protected ?array $permissions = null;
+
     public function handle(Request $request, Closure $next): Response
     {
         View::share([
-            'authUser' => $this->user($request),
+            'authUser' => fn (): ?array => $this->user($request),
             'adminMenu' => fn (): array => $this->adminMenu($request),
             'adminPrefix' => (string) config('app.admin_prefix', 'admin'),
             'flash' => [
@@ -29,7 +34,6 @@ class ShareAdminViewData
                 'warning' => $request->session()->get('warning'),
             ],
             'locale' => app()->getLocale(),
-            'adminLocales' => fn (): array => app(AdminTranslations::class)->locales(),
         ]);
 
         return $next($request);
@@ -54,7 +58,7 @@ class ShareAdminViewData
             'email' => $user->email,
             'avatar_url' => method_exists($user, 'avatarUrl') ? $user->avatarUrl() : null,
             'is_super_admin' => method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin(),
-            'permissions' => method_exists($user, 'permissionNames') ? $user->permissionNames() : [],
+            'permissions' => $this->permissions($user),
         ];
     }
 
@@ -66,9 +70,7 @@ class ShareAdminViewData
     protected function adminMenu(Request $request): array
     {
         $user = $request->user();
-        $permissions = $user && method_exists($user, 'permissionNames')
-            ? $user->permissionNames()
-            : [];
+        $permissions = $this->permissions($user);
 
         $isSuperAdmin = in_array('*', $permissions, true);
 
@@ -92,10 +94,21 @@ class ShareAdminViewData
                 ->all();
         };
 
-        return Cache::remember(
-            'admin.menu.'.app()->getLocale().'.'.($user?->getKey() ?? 'guest').'.'.$isSuperAdmin.'.'.md5(implode(',', $permissions)),
-            now()->addMinutes(5),
-            fn (): array => $filter(Menu::tree('admin'))
-        );
+        return $filter(Menu::tree('admin'));
+    }
+
+    /**
+     * Permission names of a user, memoised for the current request so the
+     * layout's user payload and the sidebar filter do not query twice.
+     *
+     * @return list<string>
+     */
+    protected function permissions($user): array
+    {
+        if ($user === null || ! method_exists($user, 'permissionNames')) {
+            return [];
+        }
+
+        return $this->permissions ??= $user->permissionNames();
     }
 }

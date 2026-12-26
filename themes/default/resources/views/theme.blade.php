@@ -8,14 +8,15 @@
     $flashData = $flash ?? [];
     $notice = $flashData['success'] ?? $flashData['error'] ?? $flashData['warning'] ?? null;
 
-    // The theme runs its own Vite server, so its hot file lives inside the
-    // theme build directory instead of the application root.
-    $themeHotFile = public_path('themes/default/hot');
+    // Themes run their own Vite server with a hot file inside the theme build
+    // directory. Always point Vite at that file (even when it does not exist)
+    // so a running application dev server cannot leak its client into theme
+    // pages, and the built manifest is used whenever the theme server is off.
+    $themeHotFile = theme()?->getHotFilePath() ?? public_path('themes/default/hot');
+    $themeManifest = dirname($themeHotFile).'/manifest.json';
     $themeDev = is_file($themeHotFile);
 
-    if ($themeDev) {
-        \Illuminate\Support\Facades\Vite::useHotFile($themeHotFile);
-    }
+    \Illuminate\Support\Facades\Vite::useHotFile($themeHotFile);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -26,7 +27,7 @@
 
         <title>@hasSection('title')@yield('title')@else{{ $siteName }}@endif</title>
 
-        @if ($themeDev || Vite::isRunningHot() || file_exists(public_path('themes/default/manifest.json')))
+        @if ($themeDev || is_file($themeManifest))
             @vite(['resources/assets/js/app.js'], 'themes/default')
         @endif
 

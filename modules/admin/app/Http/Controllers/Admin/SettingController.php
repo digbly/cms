@@ -28,6 +28,12 @@ class SettingController extends Controller
     public function edit(AdminTranslations $translations): View
     {
         $settings = $this->payload();
+        $previewSettings = [];
+
+        foreach (['logo', 'favicon', 'banner'] as $key) {
+            $oldValue = old($key);
+            $previewSettings[$key] = is_string($oldValue) ? $oldValue : ($settings[$key] ?? null);
+        }
 
         return view('admin::settings.index', [
             'title' => __('admin.nav.settings'),
@@ -40,7 +46,7 @@ class SettingController extends Controller
                 ])
                 ->values()
                 ->all(),
-            'media' => $this->mediaPreviews($settings),
+            'media' => $this->mediaPreviews($previewSettings),
             'socialProviders' => collect(SocialProvider::cases())
                 ->map(fn (SocialProvider $provider): array => [
                     'value' => $provider->value,

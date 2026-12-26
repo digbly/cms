@@ -74,7 +74,9 @@
                             class="mr-1 rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                             x-show="!collapsed"
                         >
-                            <i data-lucide="chevron-down" class="h-4 w-4 transition" :class="open ? 'rotate-180' : ''"></i>
+                            <span class="inline-flex transition" :class="open ? 'rotate-180' : ''">
+                                <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                            </span>
                         </button>
                     @endif
                 </div>

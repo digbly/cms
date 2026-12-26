@@ -4,6 +4,7 @@ namespace Modules\Admin\Actions\Menu;
 
 use App\Facades\MenuBox;
 use App\Models\Menus\Menu;
+use App\Support\HtmlSanitizer;
 use Illuminate\Support\Arr;
 
 /**
@@ -40,7 +41,9 @@ class SyncMenuItems
             $attributes = [
                 'parent_id' => $parentId,
                 'display_order' => $index,
-                'target' => $item['target'] ?? '_self',
+                'target' => in_array($item['target'] ?? null, ['_self', '_blank'], true)
+                    ? $item['target']
+                    : '_self',
             ];
 
             if (isset($item['key'])) {
@@ -51,7 +54,12 @@ class SyncMenuItems
                 $attributes['box_key'] = $item['key'];
             } else {
                 $attributes['is_home'] = $item['is_home'] ?? 0;
-                $attributes['link'] = $item['link'] ?? null;
+                $link = $item['link'] ?? null;
+                $attributes['link'] = is_string($link)
+                    && trim($link) !== ''
+                    && app(HtmlSanitizer::class)->isSafeUrl($link)
+                        ? $link
+                        : null;
                 $attributes['box_key'] = 'custom';
             }
 

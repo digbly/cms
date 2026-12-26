@@ -6,7 +6,7 @@
     $fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
     $oldContent = (string) old('parent_id', '') === (string) ($parentId ?? '') ? old('content', '') : '';
 @endphp
-<form action="{{ route('default.comments.store', ['post' => $postId]) }}" method="POST" class="space-y-3">
+<form action="{{ home_url('posts/'.$postId.'/comments', app()->getLocale()) }}" method="POST" class="space-y-3">
     @csrf
 
     @if ($parentId !== null && $parentId !== '')

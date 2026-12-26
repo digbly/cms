@@ -57,6 +57,7 @@ class ThemeServiceProvider extends ServiceProvider
         Widget::make('categories', fn () => [
             'label' => __('default::messages.widget_categories'),
             'description' => __('default::messages.widget_categories_description'),
+            'view' => 'default::components.widgets.categories',
             'component' => 'Widgets/Categories',
             'only' => ['sidebar'],
             'data' => fn (): array => [
@@ -71,6 +72,7 @@ class ThemeServiceProvider extends ServiceProvider
         Widget::make('recent-posts', fn () => [
             'label' => __('default::messages.widget_recent_posts'),
             'description' => __('default::messages.widget_recent_posts_description'),
+            'view' => 'default::components.widgets.recent-posts',
             'component' => 'Widgets/RecentPosts',
             'only' => ['sidebar'],
             'defaults' => ['limit' => 5],
@@ -84,6 +86,7 @@ class ThemeServiceProvider extends ServiceProvider
         Widget::make('popular-posts', fn () => [
             'label' => __('default::messages.widget_popular_posts'),
             'description' => __('default::messages.widget_popular_posts_description'),
+            'view' => 'default::components.widgets.popular-posts',
             'component' => 'Widgets/PopularPosts',
             'only' => ['sidebar'],
             'defaults' => ['limit' => 5],
@@ -117,11 +120,13 @@ class ThemeServiceProvider extends ServiceProvider
     {
         PageBlock::make('hero', fn () => [
             'label' => __('default::messages.page_block_hero'),
+            'view' => 'default::components.blocks.hero',
             'component' => 'Blocks/Hero',
         ]);
 
         PageBlock::make('posts', fn () => [
             'label' => __('default::messages.page_block_posts'),
+            'view' => 'default::components.blocks.posts',
             'component' => 'Blocks/Posts',
             'data' => fn (PageBlockModel $block, array $data): array => [
                 'posts' => $this->presentPosts($this->postsForBlock($data)),

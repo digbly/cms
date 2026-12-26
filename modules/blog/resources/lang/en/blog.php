@@ -14,6 +14,7 @@ return [
             'title' => 'Delete category',
         ],
         'empty' => 'No categories yet.',
+        'emptyHint' => 'Create your first category to organise posts.',
         'filters' => [
             'search' => 'Search',
         ],
@@ -76,6 +77,7 @@ return [
             'title' => 'Delete comment',
         ],
         'empty' => 'No comments match your filters.',
+        'emptyHint' => 'New comments will appear here for moderation.',
         'errors' => [
             'deleteFailed' => 'Failed to delete the comment.',
             'loadFailed' => 'Failed to load comments.',
@@ -125,6 +127,7 @@ return [
             'title' => 'Delete post',
         ],
         'empty' => 'No posts match your filters.',
+        'emptyHint' => 'Try a different search or status filter.',
         'errors' => [
             'deleteFailed' => 'Failed to delete the post.',
             'loadFailed' => 'Failed to load posts.',
@@ -170,10 +173,12 @@ return [
         'subtitle' => 'Write, publish and organise your articles.',
         'table' => [
             'actions' => 'Actions',
+            'author' => 'Author',
             'categories' => 'Categories',
             'created' => 'Created',
             'post' => 'Post',
             'status' => 'Status',
+            'views' => 'Views',
         ],
         'title' => 'Blog Posts',
     ],

@@ -70,12 +70,11 @@ view (see `bootstrap/app.php`):
 
 | Variable | Description |
 | --- | --- |
-| `$authUser` | Current user array (`id`, `name`, `email`, `avatar_url`, `is_super_admin`, `permissions`) or `null` |
+| `$authUser` | Lazy closure resolving to the current user array (`id`, `name`, `email`, `avatar_url`, `is_super_admin`, `permissions`) or `null`; resolve with `value($authUser)` in views |
 | `$flash` | `success`, `error`, `warning` from the session |
 | `$adminMenu` | Permission-filtered sidebar tree |
 | `$adminPrefix` | Value of `ADMIN_PREFIX` (default `admin`) |
 | `$locale` | Current application locale |
-| `$adminLocales` | Locales that ship admin translations |
 | `$errors` | Laravel's default `ViewErrorBag` |
 
 Controllers pass page data directly to `view(...)`, including `'title'` for the
@@ -97,8 +96,10 @@ document title and page heading.
   `resources/lang/{en,vi}/common.php`, and each module's own strings in that
   module's `resources/lang/` directory. Use `__('admin.key')` or
   `trans_or('admin.key', 'Fallback')`.
-- New sidebar icons use the Lucide icon name directly; every Lucide icon is
-  available to `<i data-lucide="...">`, so no icon registry needs editing.
+- Icons use Lucide placeholders such as `<i data-lucide="pencil">`. Only the
+  curated set imported in `resources/js/icons.js` is bundled; add a new import
+  and map entry there when a view needs another icon (unknown names render as a
+  plain circle instead of breaking).
 - Use `<x-ui.input>`, `<x-ui.select>`, `<x-ui.checkbox>` etc. so old input,
   validation errors and dark mode stay consistent.
 - Use the shared media picker (`window.openMediaPicker(callback)`), media field

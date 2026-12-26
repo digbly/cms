@@ -7,6 +7,7 @@
     $blockTitleLabel = trans_or('admin.customize.homePage.blockTitle', 'Title');
     $blockDescriptionLabel = trans_or('admin.customize.homePage.blockDescription', 'Description');
     $limitLabel = trans_or('admin.widgets.form.limit', 'Number of items');
+    $loadingBlocksLabel = trans_or('admin.customize.homePage.loading', 'Loading blocks...');
 
     $selectClass = 'w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.08] dark:bg-slate-900/60 dark:text-white';
     $labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400';
@@ -30,6 +31,9 @@
                 <option value="{{ $pageOption['id'] }}" @selected($selectedPageId === (string) $pageOption['id'])>{{ $pageOption['title'] }}</option>
             @endforeach
         </select>
+
+        <p x-show="homeBlocksLoading" x-cloak class="mt-2 text-xs text-slate-400">{{ $loadingBlocksLabel }}</p>
+        <p x-show="homeBlocksError" x-cloak class="mt-2 text-xs text-rose-500" x-text="homeBlocksError"></p>
     </div>
 
     <div x-show="templateBlocks()" x-cloak class="space-y-4 border-t border-slate-100 pt-3 dark:border-white/[0.06]">

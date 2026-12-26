@@ -204,6 +204,67 @@ class MenuPageTest extends TestCase
         $this->assertSame($menu->id, Setting::get('nav_location')['primary']);
     }
 
+    public function test_update_rejects_non_array_menu_content(): void
+    {
+        $menu = Menu::create(['name' => 'Main']);
+        $admin = $this->admin();
+
+        foreach (['null', '123', '"text"', '{"label":"Home"}'] as $content) {
+            $this->actingAs($admin, 'web')
+                ->put($this->base().'/'.$menu->id, [
+                    'name' => 'Main',
+                    'content' => $content,
+                    'locale' => 'en',
+                ])
+                ->assertSessionHasErrors('content');
+        }
+
+        $this->assertSame(0, $menu->items()->count());
+    }
+
+    public function test_dangerous_custom_links_and_targets_are_sanitized_on_save(): void
+    {
+        $menu = Menu::create(['name' => 'Main']);
+
+        $content = json_encode([
+            [
+                'label' => 'Evil link',
+                'link' => 'javascript:alert(1)',
+                'target' => '"_blank" onmouseover="alert(2)',
+            ],
+            [
+                'label' => 'Data link',
+                'link' => 'data:text/html,<script>alert(1)</script>',
+            ],
+            [
+                'label' => 'Docs',
+                'link' => 'https://example.com/docs',
+                'target' => '_blank',
+            ],
+        ]);
+
+        $this->actingAs($this->admin(), 'web')
+            ->put($this->base().'/'.$menu->id, [
+                'name' => 'Main',
+                'content' => $content,
+                'locale' => 'en',
+            ])
+            ->assertRedirect();
+
+        $items = $menu->items()->get()->keyBy(fn (MenuItem $item): string => $item->translate('en')->label);
+
+        $this->assertNull($items['Evil link']->link);
+        $this->assertSame('_self', $items['Evil link']->target);
+        $this->assertNull($items['Evil link']->getUrl());
+
+        $this->assertNull($items['Data link']->link);
+        $this->assertSame('_self', $items['Data link']->target);
+
+        $this->assertSame('https://example.com/docs', $items['Docs']->link);
+        $this->assertSame('_blank', $items['Docs']->target);
+        $this->assertSame('https://example.com/docs', $items['Docs']->getUrl());
+    }
+
     public function test_super_admin_can_delete_menu(): void
     {
         $menu = Menu::create(['name' => 'Main']);

@@ -27,9 +27,10 @@ Menu::make('reports', fn () => [
 - An item with a `parent` key becomes a child of that parent (collapsible
   group); the parent usually has no `to`.
 - `priority` controls ordering.
-- `icon` is any [Lucide](https://lucide.dev/icons/) icon name; the sidebar renders
-  it as `<i data-lucide="file-text">`, so there is no icon registry to maintain.
-  Unknown icons render as nothing/blank.
+- `icon` is a [Lucide](https://lucide.dev/icons/) icon name; the sidebar renders
+  it as `<i data-lucide="file-text">`. The admin bundles a curated icon set in
+  `resources/js/icons.js`; add the icon there if it is not already included.
+  Unknown icons fall back to a plain circle.
 
 The registry is `App\Support\MenuRepository`, exposed through the
 `App\Facades\Menu` facade (`make()`, `get()`, `getByPosition()`, `tree()`,

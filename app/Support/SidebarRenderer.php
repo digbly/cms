@@ -37,7 +37,7 @@ class SidebarRenderer
      * Resolve the widgets attached to a sidebar into renderable data instead of
      * pre-rendered HTML, for Blade themes that render each widget themselves.
      *
-     * @return array<int, array{key: string, label: string, component: string|null, data: array<string, mixed>}>
+     * @return array<int, array{key: string, label: string, component: string|null, view: string|null, data: array<string, mixed>}>
      */
     public function payload(string $sidebar, ?string $theme = null): array
     {

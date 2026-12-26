@@ -72,12 +72,11 @@ class AdminServiceProvider extends ModuleServiceProvider
     }
 
     /**
-     * Register the admin SPA translation namespace owned by this module.
+     * Register the admin translation directory owned by this module.
      */
     protected function registerAdminTranslations(): void
     {
         AdminTranslation::make($this->nameLower, fn (): array => [
-            'group' => 'admin',
             'path' => module_path($this->name, 'resources/lang'),
         ]);
     }

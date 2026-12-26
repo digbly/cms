@@ -274,6 +274,26 @@ class UsersPageTest extends TestCase
             ->assertDontSee('name="roles_present"', false);
     }
 
+    public function test_failed_self_update_keeps_current_roles_checked_and_locked(): void
+    {
+        $actor = $this->userWithPermission();
+        $role = Role::findOrCreate('user-manager', 'api');
+        $actor->assignRole($role);
+
+        $this->actingAs($actor, 'web')
+            ->from('/admin/users/'.$actor->id.'/edit')
+            ->followingRedirects()
+            ->put('/admin/users/'.$actor->id, [
+                'name' => '',
+                'email' => 'not-an-email',
+                'is_super_admin' => '0',
+            ])
+            ->assertOk()
+            ->assertViewIs('admin::users.form')
+            ->assertSeeInOrder(['value="user-manager"', 'checked', 'disabled="disabled"'], false)
+            ->assertDontSee('name="roles_present"', false);
+    }
+
     public function test_failed_user_creation_repopulates_old_input_and_shows_inline_errors(): void
     {
         $admin = User::factory()->create(['is_super_admin' => true]);

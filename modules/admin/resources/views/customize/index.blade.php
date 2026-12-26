@@ -69,6 +69,7 @@
         'i18n' => [
             'saved' => trans_or('admin.customize.notices.saved', 'Customizer settings saved successfully.'),
             'saveFailed' => trans_or('admin.customize.errors.saveFailed', 'Failed to publish the customizer settings.'),
+            'blocksLoadFailed' => trans_or('admin.customize.errors.blocksLoadFailed', 'Failed to load the homepage blocks. Please try again.'),
         ],
     ];
 
@@ -139,7 +140,7 @@
                             <button
                                 type="button"
                                 @click="save()"
-                                x-bind:disabled="isSaving"
+                                x-bind:disabled="isSaving || !blocksReady()"
                                 class="inline-flex select-none items-center justify-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-600 px-3 py-2 text-xs font-medium text-white transition-all duration-200 hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                             >
                                 <span x-show="isSaving" x-cloak><i data-lucide="loader-2" class="h-3.5 w-3.5 animate-spin"></i></span>

@@ -63,7 +63,9 @@
                                     <img :src="item.thumb_url || item.url" :alt="item.title || item.file_name || ''" class="h-full w-full object-cover" />
                                 </template>
                                 <template x-if="!(item.is_image && item.url)">
-                                    <i data-lucide="image-off" class="h-5 w-5 text-slate-400"></i>
+                                    <span class="inline-flex">
+                                        <i data-lucide="image-off" class="h-5 w-5 text-slate-400"></i>
+                                    </span>
                                 </template>
                             </span>
                             <span class="block truncate px-2 py-1 text-[10px] text-slate-500" x-text="item.title || item.file_name"></span>

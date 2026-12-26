@@ -14,6 +14,7 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'setting', type: 'object', additionalProperties: true),
         new OA\Property(property: 'theme_setting', type: 'object', additionalProperties: true),
         new OA\Property(property: 'blocks', type: 'object', additionalProperties: true),
+        new OA\Property(property: 'blocks_page_id', type: 'string', nullable: true, example: '9c3c6f1a-6df7-4b1e-b8eb-9d8e6c7d9a10'),
         new OA\Property(property: 'widgets', type: 'object', additionalProperties: true),
     ]
 )]
@@ -36,6 +37,7 @@ class SettingRequest extends FormRequest
             'setting' => ['sometimes', 'array'],
             'theme_setting' => ['sometimes', 'array'],
             'blocks' => ['sometimes', 'array'],
+            'blocks_page_id' => ['nullable', 'string', 'max:64'],
             'widgets' => ['sometimes', 'array'],
         ];
 

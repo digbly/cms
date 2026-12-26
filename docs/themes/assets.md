@@ -31,17 +31,19 @@ themes/default/
 
 The layout injects the theme bundle with
 `@vite(['resources/assets/js/app.js'], 'themes/default')`, guarded by a check for
-the Vite hot file or `public/themes/default/manifest.json`, so pages still render
-before the theme has been built.
+the theme's own hot file or `public/themes/<alias>/manifest.json`, so pages still
+render before the theme has been built.
 
 Assets land in `public/themes/default` from the theme's own Vite config.
 
 Each theme dev server writes its own hot file to `public/themes/<alias>/hot`
 (`hotFile` in the theme's `vite.config.js`) instead of the shared `public/hot`.
-Laravel's Vite integration therefore keeps the admin bundle and theme bundle
-independent: the admin Vite server can run alongside a theme's dev server
-without either route loading the other's assets. When a theme dev server is not
-running, its built manifest is used.
+The theme layout always calls `Vite::useHotFile($theme->getHotFilePath())`
+before emitting `@vite`, so Laravel never falls back to the application's
+`public/hot`. The admin and theme bundles therefore stay independent: the admin
+Vite server can run alongside a theme's dev server without either route loading
+the other's assets. When the theme dev server is not running, its built manifest
+is used, and when neither exists the tags are skipped entirely.
 
 For one-off static files (images, fonts, downloads) that do not go through
 Vite, place them under `resources/assets` and reference them with

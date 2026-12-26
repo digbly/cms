@@ -4,44 +4,24 @@ namespace App\Support;
 
 use App\Facades\AdminTranslation;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
 
 /**
- * Resolves where the admin SPA translation namespaces live. Namespaces are
- * registered by their owner (the application shell or a feature module) through
- * the {@see AdminTranslation} registry; this service exposes them to the
- * settings screen and resolves the locales that ship admin translations.
+ * Discovers the locales that ship admin translations.
+ *
+ * Module language directories are registered by their owner (the application
+ * shell or a feature module) through the {@see AdminTranslation} registry, so
+ * the settings and blog translation tabs pick up new module locales
+ * automatically.
  */
 class AdminTranslations
 {
     /**
-     * @return array<string, array{group: string, path?: string}>
+     * @return array<string, array{path?: string}>
      */
     public function namespaces(): array
     {
         return AdminTranslation::all();
-    }
-
-    /**
-     * Backend language group for a frontend namespace.
-     */
-    public function group(string $namespace): string
-    {
-        return $this->namespaces()[$namespace]['group'];
-    }
-
-    /**
-     * Translation key (`group` or `namespace::group`) used to resolve a
-     * namespace through the translator. Module-owned namespaces are resolved
-     * through their own translation namespace; application namespaces resolve
-     * against the global `resources/lang`.
-     */
-    public function translationKey(string $namespace): string
-    {
-        $group = $this->namespaces()[$namespace]['group'] ?? $namespace;
-
-        return $this->path($namespace) !== null ? $namespace.'::'.$group : $group;
     }
 
     /**
@@ -66,22 +46,6 @@ class AdminTranslations
         $path = module_path($module, config('modules.paths.generator.lang.path'));
 
         return File::isDirectory($path) ? $path : null;
-    }
-
-    /**
-     * Register every module-owned language directory as a translation
-     * namespace. The owning provider only boots when the module is enabled, so
-     * this mirrors the namespace registry itself.
-     */
-    public function registerNamespaces(): void
-    {
-        foreach (array_keys($this->namespaces()) as $namespace) {
-            $path = $this->path($namespace);
-
-            if ($path !== null && File::isDirectory($path)) {
-                Lang::addNamespace($namespace, $path);
-            }
-        }
     }
 
     /**

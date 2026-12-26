@@ -7,7 +7,16 @@
 
         <title>@yield('title', $siteName ?? config('app.name', 'Laravel'))</title>
 
-        @if (Vite::isRunningHot() || file_exists(public_path('themes/{{ alias }}/manifest.json')))
+        @php
+            $themeHotFile = theme()?->getHotFilePath() ?? public_path('themes/{{ alias }}/hot');
+            $themeManifest = dirname($themeHotFile).'/manifest.json';
+
+            // Always target the theme's own hot file so the application's Vite
+            // dev server can never inject its client into theme pages.
+            \Illuminate\Support\Facades\Vite::useHotFile($themeHotFile);
+        @endphp
+
+        @if (is_file($themeHotFile) || is_file($themeManifest))
             @vite(['resources/assets/js/app.js'], 'themes/{{ alias }}')
         @endif
     </head>

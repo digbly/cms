@@ -1,8 +1,14 @@
 <?php
 
+use App\Console\Commands\Modules\MakeControllerCommand;
+use App\Console\Commands\Modules\MakeMiddlewareCommand;
+use App\Console\Commands\Modules\MakeModuleCommand;
 use App\Modules\DatabaseActivator;
 use App\Modules\TestingActivator;
 use Nwidart\Modules\Activators\FileActivator;
+use Nwidart\Modules\Commands\Make\ControllerMakeCommand as VendorControllerMakeCommand;
+use Nwidart\Modules\Commands\Make\MiddlewareMakeCommand as VendorMiddlewareMakeCommand;
+use Nwidart\Modules\Commands\Make\ModuleMakeCommand as VendorModuleMakeCommand;
 use Nwidart\Modules\Providers\ConsoleServiceProvider;
 
 return [
@@ -45,10 +51,6 @@ return [
             'views/master' => 'resources/views/components/layouts/master.blade.php',
             'scaffold/config' => 'config/config.php',
             'composer' => 'composer.json',
-            'assets/js/app' => 'resources/assets/js/app.js',
-            'assets/sass/app' => 'resources/assets/sass/app.scss',
-            'vite' => 'vite.config.js',
-            'package' => 'package.json',
         ],
         'replacements' => [
             /**
@@ -73,7 +75,6 @@ return [
              * Note: Keys should be in UPPERCASE.
              */
             'routes/web' => ['LOWER_NAME', 'STUDLY_NAME', 'PLURAL_LOWER_NAME', 'KEBAB_NAME', 'MODULE_NAMESPACE', 'CONTROLLER_NAMESPACE'],
-            'vite' => ['LOWER_NAME', 'STUDLY_NAME', 'KEBAB_NAME'],
             'json' => ['LOWER_NAME', 'STUDLY_NAME', 'KEBAB_NAME', 'MODULE_NAMESPACE', 'PROVIDER_NAMESPACE'],
             'views/index' => ['LOWER_NAME'],
             'views/master' => ['LOWER_NAME', 'STUDLY_NAME', 'KEBAB_NAME'],
@@ -188,7 +189,6 @@ return [
             'lang' => ['path' => 'resources/lang', 'generate' => false],
 
             // resource/
-            'assets' => ['path' => 'resources/assets', 'generate' => true],
             'component-view' => ['path' => 'resources/views/components', 'generate' => false],
             'views' => ['path' => 'resources/views', 'generate' => true],
 
@@ -243,8 +243,16 @@ return [
     |
     */
     'commands' => ConsoleServiceProvider::defaultCommands()
-        ->reject(fn (string $command): bool => str_contains($command, 'Inertia'))
+        ->reject(fn (string $command): bool => str_contains($command, 'Inertia')
+            || in_array($command, [
+                VendorModuleMakeCommand::class,
+                VendorControllerMakeCommand::class,
+                VendorMiddlewareMakeCommand::class,
+            ], true))
         ->merge([
+            MakeModuleCommand::class,
+            MakeControllerCommand::class,
+            MakeMiddlewareCommand::class,
             // New commands go here
         ])->values()->toArray(),
 

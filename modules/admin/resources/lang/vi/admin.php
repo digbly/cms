@@ -5,6 +5,8 @@ return [
         'back' => 'Quay lại',
         'customizing' => 'Đang tùy biến',
         'errors' => [
+            'blocksLoadFailed' => 'Không tải được các khối của trang chủ. Vui lòng thử lại.',
+            'blocksMismatch' => 'Các khối trang chủ không khớp với trang chủ đã chọn. Hãy tải lại trình tùy biến và thử lại.',
             'failed' => 'Không thể lưu cấu hình giao diện.',
             'saveFailed' => 'Không xuất bản được cấu hình giao diện.',
         ],
@@ -14,6 +16,7 @@ return [
             'addBlock' => 'Thêm khối',
             'blockDescription' => 'Mô tả',
             'blockTitle' => 'Tiêu đề',
+            'loading' => 'Đang tải các khối...',
             'noBlocks' => 'Chưa có khối nào.',
             'select' => '-- Chọn một trang --',
             'templateBlocks' => 'Khối theo mẫu',
@@ -27,6 +30,7 @@ return [
         ],
         'panel' => 'Bảng',
         'publish' => 'Xuất bản',
+        'reload' => 'Tải lại bản xem trước',
         'section' => 'Mục',
         'site' => [
             'description' => 'Mô tả site',
@@ -111,6 +115,7 @@ return [
             'uploading' => 'Đang tải {{count}} tệp...',
         ],
         'empty' => 'Không có media nào khớp bộ lọc.',
+        'emptyHint' => 'Tải tệp lên hoặc điều chỉnh bộ lọc.',
         'errors' => [
             'copyFailed' => 'Sao chép URL thất bại.',
             'deleteFailed' => 'Xoá media thất bại.',
@@ -168,12 +173,16 @@ return [
         ],
         'builder' => [
             'empty' => 'Chọn mục từ cột bên trái để thêm vào menu.',
+            'home' => 'Mục trang chủ',
             'indent' => 'Tăng cấp',
             'level' => 'Cấp {{level}}',
+            'moveDown' => 'Di chuyển xuống',
+            'moveUp' => 'Di chuyển lên',
             'navigationLabel' => 'Nhãn điều hướng',
             'newWindow' => 'Cửa sổ mới (_blank)',
             'outdent' => 'Giảm cấp',
             'remove' => 'Xóa mục',
+            'reorder' => 'Kéo để sắp xếp lại',
             'sameWindow' => 'Cùng cửa sổ (_self)',
             'target' => 'Target',
             'toggle' => 'Bật/tắt chi tiết',
@@ -197,6 +206,7 @@ return [
         'empty' => 'Chưa có menu nào. Hãy tạo menu đầu tiên để bắt đầu.',
         'errors' => [
             'deleteFailed' => 'Không xóa được menu.',
+            'invalidContent' => 'Nội dung phải là mảng JSON gồm các mục menu.',
             'saveFailed' => 'Không lưu được menu.',
         ],
         'loading' => 'Đang tải...',
@@ -240,10 +250,16 @@ return [
             'title' => 'Xóa trang',
         ],
         'empty' => 'Chưa có trang nào. Hãy tạo trang đầu tiên.',
+        'emptyHint' => 'Hãy tạo trang đầu tiên để bắt đầu.',
         'errors' => [
             'deleteFailed' => 'Không thể xóa trang.',
             'notFound' => 'Không tìm thấy trang.',
             'saveFailed' => 'Không thể lưu trang.',
+        ],
+        'filters' => [
+            'allStatuses' => 'Tất cả trạng thái',
+            'search' => 'Tìm kiếm',
+            'searchPlaceholder' => 'Tìm trang...',
         ],
         'form' => [
             'cancel' => 'Hủy',
@@ -267,6 +283,9 @@ return [
         'status' => [
             'draft' => 'Bản nháp',
             'published' => 'Đã xuất bản',
+        ],
+        'table' => [
+            'created' => 'Ngày tạo',
         ],
         'subtitle' => 'Tạo và quản lý các trang dùng trên website của bạn.',
         'title' => 'Trang',
@@ -351,6 +370,7 @@ return [
             'title' => 'Xóa người dùng',
         ],
         'empty' => 'Không có người dùng nào khớp với bộ lọc.',
+        'emptyHint' => 'Thử điều chỉnh từ khóa tìm kiếm hoặc bộ lọc.',
         'errors' => [
             'deleteFailed' => 'Xóa người dùng thất bại.',
             'loadFailed' => 'Không tải được danh sách người dùng.',
@@ -371,6 +391,9 @@ return [
             'all' => 'Tất cả người dùng',
             'allRoles' => 'Tất cả vai trò',
             'deleted' => 'Chỉ đã xóa',
+            'onlyTrashed' => 'Chỉ đã xóa',
+            'search' => 'Tìm kiếm',
+            'withTrashed' => 'Gồm cả đã xóa',
         ],
         'form' => [
             'back' => 'Về danh sách người dùng',
@@ -441,8 +464,11 @@ return [
         'table' => [
             'actions' => 'Thao tác',
             'joined' => 'Ngày tham gia',
+            'name' => 'Họ tên',
             'role' => 'Vai trò',
+            'roles' => 'Vai trò',
             'status' => 'Trạng thái',
+            'superAdmin' => 'Quản trị tối cao',
             'user' => 'Người dùng',
         ],
         'title' => 'Người dùng',

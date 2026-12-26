@@ -24,6 +24,7 @@ export function registerMediaPicker(Alpine) {
         page: 1,
         callback: null,
         error: null,
+        requestId: 0,
 
         get listUrl() {
             return this.$el.dataset.listUrl ?? '/admin/media/list';
@@ -42,9 +43,15 @@ export function registerMediaPicker(Alpine) {
         close() {
             this.open = false;
             this.callback = null;
+            // Invalidate any in-flight request so a late response cannot
+            // repopulate the picker after it has been closed.
+            this.requestId += 1;
+            this.loading = false;
         },
 
         async load() {
+            const requestId = ++this.requestId;
+
             this.loading = true;
             this.error = null;
 
@@ -73,18 +80,28 @@ export function registerMediaPicker(Alpine) {
 
                 const payload = await response.json();
 
+                if (requestId !== this.requestId) {
+                    return;
+                }
+
                 this.items = payload.data ?? [];
                 this.meta = payload.meta ?? null;
 
                 await this.$nextTick();
                 refreshIcons();
             } catch (error) {
+                if (requestId !== this.requestId) {
+                    return;
+                }
+
                 console.error('Failed to load media.', error);
                 this.items = [];
                 this.meta = null;
                 this.error = 'Failed to load media.';
             } finally {
-                this.loading = false;
+                if (requestId === this.requestId) {
+                    this.loading = false;
+                }
             }
         },
 

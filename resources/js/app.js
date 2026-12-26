@@ -129,8 +129,9 @@ window.addEventListener('storage', (event) => {
 
 const boot = () => {
     // Convert icon placeholders before Alpine boots so its directives
-    // (x-show, @click, ...) attach to the final SVG nodes rather than the
-    // placeholder elements that Lucide replaces.
+    // attach to the final SVG nodes rather than the placeholder elements
+    // Lucide replaces. Icon placeholders must sit inside stable wrappers
+    // (never be x-if/x-for roots or carry Alpine directives themselves).
     observeIcons();
 
     Alpine.start();

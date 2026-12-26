@@ -14,6 +14,7 @@ return [
             'title' => 'Xóa danh mục',
         ],
         'empty' => 'Chưa có danh mục nào.',
+        'emptyHint' => 'Hãy tạo danh mục đầu tiên để sắp xếp bài viết.',
         'filters' => [
             'search' => 'Tìm kiếm',
         ],
@@ -76,6 +77,7 @@ return [
             'title' => 'Xóa bình luận',
         ],
         'empty' => 'Không có bình luận nào phù hợp.',
+        'emptyHint' => 'Bình luận mới sẽ xuất hiện ở đây để kiểm duyệt.',
         'errors' => [
             'deleteFailed' => 'Không xóa được bình luận.',
             'loadFailed' => 'Không tải được bình luận.',
@@ -125,6 +127,7 @@ return [
             'title' => 'Xóa bài viết',
         ],
         'empty' => 'Không có bài viết nào phù hợp.',
+        'emptyHint' => 'Thử từ khóa tìm kiếm hoặc bộ lọc trạng thái khác.',
         'errors' => [
             'deleteFailed' => 'Không xóa được bài viết.',
             'loadFailed' => 'Không tải được bài viết.',
@@ -170,10 +173,12 @@ return [
         'subtitle' => 'Viết, xuất bản và quản lý bài viết của bạn.',
         'table' => [
             'actions' => 'Thao tác',
+            'author' => 'Tác giả',
             'categories' => 'Danh mục',
             'created' => 'Ngày tạo',
             'post' => 'Bài viết',
             'status' => 'Trạng thái',
+            'views' => 'Lượt xem',
         ],
         'title' => 'Bài viết',
     ],

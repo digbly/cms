@@ -20,11 +20,19 @@ function loadCKEditor() {
     }
 
     loaderPromise = new Promise((resolve, reject) => {
+        const fail = (error) => {
+            loaderPromise = null;
+            // Remove the failed script so a later retry can inject a fresh
+            // tag instead of waiting forever on load/error events that have
+            // already fired.
+            document.getElementById(CKEDITOR_SCRIPT_ID)?.remove();
+            reject(error);
+        };
         const existing = document.getElementById(CKEDITOR_SCRIPT_ID);
 
         if (existing) {
             existing.addEventListener('load', () => resolve(window.ClassicEditor));
-            existing.addEventListener('error', () => reject(new Error('Failed to load CKEditor.')));
+            existing.addEventListener('error', () => fail(new Error('Failed to load CKEditor.')));
 
             return;
         }
@@ -34,7 +42,7 @@ function loadCKEditor() {
         script.src = CKEDITOR_SCRIPT_SRC;
         script.async = true;
         script.onload = () => resolve(window.ClassicEditor);
-        script.onerror = () => reject(new Error('Failed to load CKEditor.'));
+        script.onerror = () => fail(new Error('Failed to load CKEditor.'));
         document.body.appendChild(script);
     });
 
@@ -53,6 +61,9 @@ function editorConfig(root) {
             ],
         },
         toolbar: [
+            // Only the features exposed by the CDN Classic build are listed;
+            // unsupported items (underline, alignment, ...) make CKEditor log
+            // toolbar-unavailable warnings and render dead slots.
             'heading',
             '|',
             'bold',
@@ -88,11 +99,17 @@ function initRoot(root) {
     loadCKEditor()
         .then((ClassicEditor) => {
             if (!ClassicEditor) {
-                return null;
+                throw new Error('CKEditor failed to initialize.');
             }
 
             return ClassicEditor.create(target, editorConfig(root)).then((editor) => {
                 root.__editor = editor;
+                root.dataset.richEditorReady = '1';
+
+                // Clear the plain-textarea fallback if a retry succeeded.
+                source.classList.add('hidden');
+                target.classList.remove('hidden');
+                root.querySelector('[data-rich-editor-error]')?.remove();
 
                 if (root.__pendingValue !== undefined) {
                     source.value = root.__pendingValue;
@@ -111,7 +128,52 @@ function initRoot(root) {
         .catch((error) => {
             console.error('CKEditor initialization error:', error);
             root.dataset.richEditorReady = '0';
+            showFallback(root, source);
         });
+}
+
+/**
+ * When CKEditor cannot be loaded from the CDN, expose the underlying textarea
+ * so the author can still edit and submit the raw HTML content.
+ */
+function showFallback(root, source) {
+    if (!source) {
+        return;
+    }
+
+    source.classList.remove('hidden');
+    source.classList.add(
+        'w-full',
+        'rounded-xl',
+        'border',
+        'border-slate-200',
+        'bg-white',
+        'px-3.5',
+        'py-2.5',
+        'font-mono',
+        'text-xs',
+        'text-slate-900',
+        'dark:border-white/[0.08]',
+        'dark:bg-slate-900/60',
+        'dark:text-white'
+    );
+    source.rows = 12;
+
+    const target = root.querySelector('[data-rich-editor-target]');
+
+    if (target) {
+        target.classList.add('hidden');
+    }
+
+    if (root.querySelector('[data-rich-editor-error]')) {
+        return;
+    }
+
+    const alert = document.createElement('p');
+    alert.dataset.richEditorError = '';
+    alert.className = 'mt-2 text-xs text-rose-500';
+    alert.textContent = 'The rich text editor could not be loaded. You can still edit the HTML content below.';
+    root.appendChild(alert);
 }
 
 /**

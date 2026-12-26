@@ -77,6 +77,10 @@
             sidebars: toList(boot.sidebarDefinitions),
             values: { setting: {}, theme_setting: {} },
             homeBlocks: {},
+            homeBlocksPageId: '',
+            homeBlocksLoading: false,
+            homeBlocksError: '',
+            homeBlocksRequestId: 0,
             widgetItems: {},
             expanded: {},
             view: 'main',
@@ -96,6 +100,7 @@
                     theme_setting: toMap(settings.theme_setting),
                 };
                 this.homeBlocks = normalizeBlocks(boot.homePageBlocks);
+                this.homeBlocksPageId = this.homePageValue();
                 this.widgetItems = normalizeWidgets(boot.sidebarWidgets);
             },
 
@@ -182,16 +187,23 @@
             },
 
             async onHomePageChange(pageId) {
-                this.setSetting(homePageKey, pageId === null || pageId === undefined ? '' : String(pageId), homePageIsTheme);
+                const targetId = pageId === null || pageId === undefined ? '' : String(pageId);
+                const requestId = ++this.homeBlocksRequestId;
 
-                if (!pageId) {
-                    this.homeBlocks = {};
+                this.setSetting(homePageKey, targetId, homePageIsTheme);
+                this.homeBlocks = {};
+                this.homeBlocksPageId = '';
+                this.homeBlocksError = '';
+                this.homeBlocksLoading = false;
 
+                if (!targetId) {
                     return;
                 }
 
+                this.homeBlocksLoading = true;
+
                 try {
-                    const url = String(boot.routes.pageBlocks).replace('__PAGE__', encodeURIComponent(pageId));
+                    const url = String(boot.routes.pageBlocks).replace('__PAGE__', encodeURIComponent(targetId));
                     const response = await fetch(url, {
                         headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
                         credentials: 'same-origin',
@@ -203,10 +215,38 @@
 
                     const payload = await response.json();
 
+                    if (requestId !== this.homeBlocksRequestId) {
+                        return;
+                    }
+
                     this.homeBlocks = normalizeBlocks(payload && payload.blocks ? payload.blocks : {});
+                    this.homeBlocksPageId = targetId;
                 } catch (error) {
-                    this.homeBlocks = {};
+                    if (requestId !== this.homeBlocksRequestId) {
+                        return;
+                    }
+
+                    // Leave homeBlocksPageId empty and the error visible so
+                    // Publish stays disabled and the server never receives an
+                    // empty block tree for the newly selected page.
+                    this.homeBlocksError = boot.i18n.blocksLoadFailed;
+                } finally {
+                    if (requestId === this.homeBlocksRequestId) {
+                        this.homeBlocksLoading = false;
+                    }
                 }
+            },
+
+            blocksReady() {
+                const targetId = this.homePageValue();
+
+                if (!targetId) {
+                    return true;
+                }
+
+                return !this.homeBlocksLoading
+                    && !this.homeBlocksError
+                    && this.homeBlocksPageId === targetId;
             },
 
             selectedPage() {
@@ -488,6 +528,12 @@
                     return;
                 }
 
+                if (!this.blocksReady()) {
+                    this.showNotice('error', boot.i18n.blocksLoadFailed);
+
+                    return;
+                }
+
                 this.isSaving = true;
                 this.notice = null;
 
@@ -506,6 +552,7 @@
                             setting: this.values.setting,
                             theme_setting: this.values.theme_setting,
                             blocks: this.blocksPayload(),
+                            blocks_page_id: this.homeBlocksPageId || null,
                             widgets: this.widgetsPayload(),
                         }),
                     });

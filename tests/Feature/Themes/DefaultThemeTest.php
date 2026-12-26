@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Themes;
 
+use App\Facades\PageBlock;
 use App\Facades\Setting;
+use App\Facades\Widget;
 use App\Models\Menus\Menu;
 use App\Models\Pages\Page;
 use App\Themes\FileRepository;
@@ -196,6 +198,56 @@ class DefaultThemeTest extends TestCase
         ]);
     }
 
+    public function test_comment_form_and_redirect_keep_the_locale_prefix(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+
+        $post = $this->makePost(['title' => 'Xin chao', 'slug' => 'xin-chao']);
+        $action = url('/vi/posts/'.$post->id.'/comments');
+
+        $this->get('/vi/posts/xin-chao')
+            ->assertOk()
+            ->assertSee('action="'.$action.'"', false);
+
+        $this->post('/vi/posts/'.$post->id.'/comments', [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'content' => 'Nice article!',
+        ])->assertRedirect(url('/vi/posts/xin-chao'));
+
+        $this->assertDatabaseHas('comments', [
+            'post_id' => $post->getKey(),
+            'name' => 'Jane Doe',
+            'content' => 'Nice article!',
+        ]);
+    }
+
+    public function test_home_renders_accessible_pagination_links(): void
+    {
+        $base = now();
+
+        foreach (range(1, 10) as $index) {
+            $number = str_pad((string) $index, 2, '0', STR_PAD_LEFT);
+            $this->makePost(
+                ['title' => "Article {$number}", 'slug' => "article-{$number}"],
+                ['created_at' => $base->copy()->subSeconds($index), 'updated_at' => $base->copy()->subSeconds($index)],
+            );
+        }
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('aria-label="Pagination"', false)
+            ->assertSee('href="'.url('/').'?page=2"', false)
+            ->assertSeeInOrder(['href="'.url('/').'?page=1"', 'aria-current="page"'], false);
+
+        $this->get('/?page=2')
+            ->assertOk()
+            ->assertSee('aria-label="Pagination"', false)
+            ->assertSee('href="'.url('/').'?page=1"', false)
+            ->assertSeeInOrder(['href="'.url('/').'?page=2"', 'aria-current="page"'], false);
+    }
+
     public function test_comment_requires_valid_input(): void
     {
         $post = $this->makePost(['title' => 'Validated', 'slug' => 'validated']);
@@ -289,6 +341,40 @@ class DefaultThemeTest extends TestCase
             ->assertViewHas('heading', 'About us');
     }
 
+    public function test_page_content_is_sanitized_before_rendering(): void
+    {
+        $page = Page::create(['status' => 'published']);
+        $page->translations()->create([
+            'locale' => 'en',
+            'title' => 'Unsafe page',
+            'slug' => 'unsafe-page',
+            'content' => '<p onclick="evil()">Safe body</p><script>alert(1)</script>',
+        ]);
+
+        $this->get('/unsafe-page')
+            ->assertOk()
+            ->assertSee('Unsafe page')
+            ->assertSee('Safe body')
+            ->assertDontSee('alert(1)', false)
+            ->assertDontSee('onclick', false);
+    }
+
+    public function test_post_content_is_sanitized_before_rendering(): void
+    {
+        $post = $this->makePost([
+            'title' => 'Unsafe post',
+            'slug' => 'unsafe-post',
+            'content' => '<p onclick="evil()">Safe body</p><script>alert(1)</script>',
+        ]);
+
+        $this->get('/posts/unsafe-post')
+            ->assertOk()
+            ->assertSee('Unsafe post')
+            ->assertSee('Safe body')
+            ->assertDontSee('alert(1)', false)
+            ->assertDontSee('onclick', false);
+    }
+
     public function test_draft_page_is_not_publicly_visible(): void
     {
         $page = Page::create(['status' => 'draft']);
@@ -352,6 +438,81 @@ class DefaultThemeTest extends TestCase
             ->assertViewHas('navMenu.1.label', 'About')
             ->assertViewHas('navMenu.1.children.0.label', 'Team')
             ->assertViewHas('navMenu.1.children.0.url', '/about/team');
+    }
+
+    public function test_custom_menu_links_with_dangerous_schemes_are_not_rendered_as_links(): void
+    {
+        Setting::set('sitename', 'My Site');
+
+        $menu = Menu::create(['name' => 'Main']);
+
+        $unsafe = $menu->items()->create([
+            'box_key' => 'custom',
+            'link' => 'javascript:alert(1)',
+            'display_order' => 0,
+            'is_home' => false,
+        ]);
+        $unsafe->translations()->create(['locale' => 'en', 'label' => 'Unsafe link']);
+
+        $safe = $menu->items()->create([
+            'box_key' => 'custom',
+            'link' => 'https://example.com/docs',
+            'target' => '_blank',
+            'display_order' => 1,
+            'is_home' => false,
+        ]);
+        $safe->translations()->create(['locale' => 'en', 'label' => 'Docs']);
+
+        Setting::set('nav_location', ['primary' => $menu->getKey()]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Unsafe link</span>', false)
+            ->assertDontSee('javascript:', false)
+            ->assertSee('href="https://example.com/docs"', false)
+            ->assertSee('rel="noreferrer"', false);
+    }
+
+    public function test_home_page_renders_view_backed_custom_block_and_widget(): void
+    {
+        $page = Page::create([
+            'status' => 'published',
+            'template' => 'landing',
+        ]);
+
+        $page->translateOrNew('en')->title = 'Home';
+        $page->translateOrNew('en')->slug = 'home';
+        $page->save();
+
+        $block = $page->blocks()->create([
+            'block' => 'promo',
+            'container' => 'content',
+            'display_order' => 1,
+            'data' => ['title' => 'Custom view block'],
+        ]);
+        $block->translateOrNew('en')->label = 'Promo';
+        $block->save();
+
+        PageBlock::make('promo', fn () => [
+            'label' => 'Promo block',
+            'view' => 'default::components.blocks.hero',
+        ]);
+
+        Widget::make('notice', fn () => [
+            'label' => 'Notice widget',
+            'view' => 'default::components.widgets.recent-posts',
+            'only' => ['sidebar'],
+            'data' => fn (): array => ['posts' => []],
+        ]);
+
+        theme_setting()->set('home_page', $page->id);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertViewIs('default::pages.home')
+            ->assertSee('Custom view block')
+            ->assertSee('Notice widget')
+            ->assertSee('No posts yet.');
     }
 
     public function test_home_page_renders_configured_blocks(): void
