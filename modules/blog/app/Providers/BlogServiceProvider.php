@@ -2,11 +2,11 @@
 
 namespace Modules\Blog\Providers;
 
-use App\Facades\AdminTranslation;
-use App\Facades\Menu;
-use App\Facades\MenuBox;
-use App\Facades\Sitemap;
-use App\Support\MenuRepository;
+use Digbly\Core\Facades\AdminTranslation;
+use Digbly\Core\Facades\Menu;
+use Digbly\Core\Facades\MenuBox;
+use Digbly\Core\Facades\Sitemap;
+use Digbly\Core\Support\MenuRepository;
 use Modules\Blog\Enums\Permission;
 use Modules\Blog\Models\Category;
 use Modules\Blog\Models\CategoryTranslation;

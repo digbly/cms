@@ -2,11 +2,11 @@
 
 namespace Modules\Admin\Http\Controllers\Web;
 
-use App\Contracts\Sitemap as SitemapContract;
-use App\Contracts\Sitemapable;
-use App\Http\Controllers\Controller;
-use App\Models\Language;
-use App\Models\Pages\Page;
+use Digbly\Core\Contracts\Sitemap as SitemapContract;
+use Digbly\Core\Contracts\Sitemapable;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\Language;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Http\Response;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\SitemapIndex;

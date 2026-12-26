@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Resources;
 
-use App\Contracts\Widget as WidgetContract;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Contracts\Widget as WidgetContract;
+use Digbly\Core\Models\ThemeSidebar;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;

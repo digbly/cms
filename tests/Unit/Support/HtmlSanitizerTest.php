@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Support;
 
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Support\HtmlSanitizer;
 use PHPUnit\Framework\TestCase;
 
 class HtmlSanitizerTest extends TestCase

@@ -8,8 +8,8 @@ module contributes nothing.
 ## Register a sidebar entry
 
 ```php
-use App\Facades\Menu;
-use App\Support\MenuRepository;
+use Digbly\Core\Facades\Menu;
+use Digbly\Core\Support\MenuRepository;
 use Modules\Reports\Enums\Permission;
 
 Menu::make('reports', fn () => [
@@ -32,14 +32,14 @@ Menu::make('reports', fn () => [
   `resources/js/icons.js`; add the icon there if it is not already included.
   Unknown icons fall back to a plain circle.
 
-The registry is `App\Support\MenuRepository`, exposed through the
-`App\Facades\Menu` facade (`make()`, `get()`, `getByPosition()`, `tree()`,
+The registry is `Digbly\Core\Support\MenuRepository`, exposed through the
+`Digbly\Core\Facades\Menu` facade (`make()`, `get()`, `getByPosition()`, `tree()`,
 `all()`).
 
 ## Navigation contract
 
 The sidebar tree is built server-side by `Menu::tree('admin')` and filtered in
-`App\Http\Middleware\ShareAdminViewData::adminMenu()` against the user's
+`Digbly\Core\Http\Middleware\ShareAdminViewData::adminMenu()` against the user's
 permissions (super admins see everything). Each item has the shape:
 
 ```php

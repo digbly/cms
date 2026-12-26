@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use Digbly\Core\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

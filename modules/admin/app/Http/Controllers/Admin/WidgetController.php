@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Facades\Sidebar;
-use App\Http\Controllers\Controller;
+use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;

@@ -2,11 +2,11 @@
 
 namespace Modules\Admin\Actions\Customize;
 
-use App\Contracts\Setting as SettingContract;
-use App\Contracts\ThemeSetting as ThemeSettingContract;
-use App\Facades\PageBlock;
-use App\Facades\Sidebar;
-use App\Models\Pages\Page;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Contracts\ThemeSetting as ThemeSettingContract;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Validation\ValidationException;
 use Modules\Admin\Actions\Widget\UpdateSidebarWidgets;
 

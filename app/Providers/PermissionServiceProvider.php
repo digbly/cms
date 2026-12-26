@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Support\PermissionRegistry;
+use Digbly\Core\Support\PermissionRegistry;
 use Illuminate\Support\ServiceProvider;
 use Modules\Admin\Enums\DashboardPermission;
 use Modules\Admin\Enums\LanguagePermission;
@@ -17,11 +17,6 @@ use Modules\Blog\Enums\Permission as BlogPermission;
 
 class PermissionServiceProvider extends ServiceProvider
 {
-    public function register(): void
-    {
-        $this->app->singleton(PermissionRegistry::class);
-    }
-
     public function boot(): void
     {
         $this->app->make(PermissionRegistry::class)->register([

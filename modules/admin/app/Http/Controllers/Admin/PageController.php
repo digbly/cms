@@ -2,10 +2,10 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Enums\PageStatus;
-use App\Http\Controllers\Controller;
-use App\Models\Pages\Page;
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;

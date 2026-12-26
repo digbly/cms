@@ -2,7 +2,7 @@
 
 namespace Modules\Blog\Http\Controllers\Concerns;
 
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Model;
 
 trait SyncsTranslations

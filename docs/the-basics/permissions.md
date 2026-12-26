@@ -35,7 +35,7 @@ enum Permission: string
 ## Register permissions
 
 Register the enum in `App\Providers\PermissionServiceProvider::boot()` by
-spreading its `values()` into `App\Support\PermissionRegistry`:
+spreading its `values()` into `Digbly\Core\Support\PermissionRegistry`:
 
 ```php
 use Modules\Reports\Enums\Permission as ReportsPermission;

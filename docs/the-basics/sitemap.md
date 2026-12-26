@@ -5,8 +5,8 @@ single **sitemap index** (`sitemap.xml`) points at one sub-sitemap per content
 source, so the index stays small even when a provider holds thousands of rows.
 
 Content sources are **registered in code** by the owning module or the front end through
-the `App\Facades\Sitemap` facade, and each source is an Eloquent model that
-implements the `App\Contracts\Sitemapable` interface.
+the `Digbly\Core\Facades\Sitemap` facade, and each source is an Eloquent model that
+implements the `Digbly\Core\Contracts\Sitemapable` interface.
 
 ## Routes
 
@@ -55,7 +55,7 @@ For each registered provider the controller:
 Register the **model class** from a service provider's `boot()`:
 
 ```php
-use App\Facades\Sitemap;
+use Digbly\Core\Facades\Sitemap;
 use Modules\Blog\Models\PostTranslation;
 
 protected function registerSitemaps(): void
@@ -75,17 +75,17 @@ The repository is bound as a singleton in `AppServiceProvider`:
 $this->app->singleton(SitemapContract::class, SitemapRepository::class);
 ```
 
-`App\Support\SitemapRepository` stores the `key => class` map and exposes
+`Digbly\Core\Support\SitemapRepository` stores the `key => class` map and exposes
 `register()`, `all()` and `get()`.
 
 ## Make a model sitemapable
 
-A provider model implements `App\Contracts\Sitemapable` (which extends Spatie's
-contract) and uses the `App\Traits\HasSitemap` trait:
+A provider model implements `Digbly\Core\Contracts\Sitemapable` (which extends Spatie's
+contract) and uses the `Digbly\Core\Traits\HasSitemap` trait:
 
 ```php
-use App\Contracts\Sitemapable;
-use App\Traits\HasSitemap;
+use Digbly\Core\Contracts\Sitemapable;
+use Digbly\Core\Traits\HasSitemap;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 

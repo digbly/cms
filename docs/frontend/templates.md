@@ -8,9 +8,9 @@ Register the page templates and the blocks they accept from
 `FrontendServiceProvider::boot()`:
 
 ```php
-use App\Facades\PageBlock;
-use App\Facades\PageTemplate;
-use App\Models\Pages\PageBlock as PageBlockModel;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Facades\PageTemplate;
+use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
 
 protected function registerPageTemplates(): void
 {
@@ -46,7 +46,7 @@ and a compatibility `component` key for its built-in blocks.
 
 ## Rendering blocks
 
-`App\Support\PageBlockRenderer::payload($page)` groups a page's blocks by
+`Digbly\Core\Support\PageBlockRenderer::payload($page)` groups a page's blocks by
 container and resolves each into `{ id, key, label, view, component, data }`:
 
 ```php

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Http\Controllers\Controller;
 use App\Support\Frontend\BrandData;
 use App\Support\Frontend\NavigationData;
-use App\Support\SidebarRenderer;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Contracts\View\View;
 
 abstract class FrontendController extends Controller

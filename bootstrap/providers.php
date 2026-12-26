@@ -1,13 +1,17 @@
 <?php
 
-use App\Modules\ModulesServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\FrontendServiceProvider;
 use App\Providers\PermissionServiceProvider;
+use Digbly\Core\Modules\ModulesServiceProvider;
+use Digbly\Core\Providers\CoreServiceProvider;
 use Modules\Admin\Providers\AdminServiceProvider;
 use Modules\Auth\Providers\AuthServiceProvider;
 
 return [
+    // Registries, core config and migrations; every provider below relies on it.
+    CoreServiceProvider::class,
+
     AppServiceProvider::class,
     ModulesServiceProvider::class,
 

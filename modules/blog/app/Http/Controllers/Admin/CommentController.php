@@ -2,7 +2,7 @@
 
 namespace Modules\Blog\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use Digbly\Core\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;

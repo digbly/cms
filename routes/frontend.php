@@ -5,7 +5,7 @@ use App\Http\Controllers\Frontend\CommentController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PostController;
-use App\Http\Middleware\SetLocale;
+use Digbly\Core\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
 /*

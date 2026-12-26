@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Requests\Admin\Customize;
 
-use App\Contracts\Setting as SettingContract;
-use App\Contracts\ThemeSetting as ThemeSettingContract;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Contracts\ThemeSetting as ThemeSettingContract;
 use Illuminate\Foundation\Http\FormRequest;
 use OpenApi\Attributes as OA;
 

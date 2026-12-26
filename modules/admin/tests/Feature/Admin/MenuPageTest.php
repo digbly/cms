@@ -2,9 +2,9 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Facades\Setting;
-use App\Models\Menus\Menu;
-use App\Models\Menus\MenuItem;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Menus\Menu;
+use Digbly\Core\Models\Menus\MenuItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;

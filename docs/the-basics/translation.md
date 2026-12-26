@@ -28,7 +28,7 @@ Rules:
   `Page::fillTranslation()`).
 - `resolvedTranslation($locale)` resolves a translation with a fallback to the
   first available locale.
-- The set of locales comes from `config/locales.php`; the admin language lines
+- The set of locales comes from `packages/core/config/locales.php`; the admin language lines
   are stored in the `Language` / `LanguageLine` models via
   `spatie/laravel-translation-loader`.
 
@@ -50,7 +50,7 @@ browser.
 
 Prefer `__()` for strings that exist in the language files. When a view reuses
 a key that may not exist in every locale yet, `trans_or('admin.some.key', 'English fallback')`
-from `app/Support/helpers.php` returns the translation when present and the
+from `packages/core/src/Support/helpers.php` returns the translation when present and the
 literal fallback otherwise.
 
 ### Registering namespaces and locales
@@ -59,7 +59,7 @@ Each module registers its admin translation directory from its service provider
 so locale discovery stays in sync:
 
 ```php
-use App\Facades\AdminTranslation;
+use Digbly\Core\Facades\AdminTranslation;
 
 AdminTranslation::make($this->nameLower, fn (): array => [
     'path' => module_path($this->name, 'resources/lang'),
@@ -68,7 +68,7 @@ AdminTranslation::make($this->nameLower, fn (): array => [
 
 When `path` is omitted the convention
 `modules/<Studly(namespace)>/resources/lang` is used.
-`App\Support\AdminTranslations::locales()` lists every locale that ships admin
+`Digbly\Core\Support\AdminTranslations::locales()` lists every locale that ships admin
 translations across the application and modules; the settings screen uses it to
 build per-language tabs.
 

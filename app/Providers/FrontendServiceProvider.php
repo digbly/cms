@@ -2,18 +2,18 @@
 
 namespace App\Providers;
 
-use App\Facades\Customize;
-use App\Facades\PageBlock;
-use App\Facades\PageTemplate;
-use App\Facades\Sidebar;
-use App\Facades\ThemeSetting;
-use App\Facades\Widget;
-use App\Models\Pages\PageBlock as PageBlockModel;
-use App\Models\ThemeSidebar;
-use App\Support\Customizes\Customize as CustomizeBuilder;
-use App\Support\Customizes\CustomizeControl;
 use App\Support\Frontend\PostPresenter;
 use App\Support\Frontend\SidebarData;
+use Digbly\Core\Facades\Customize;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Facades\PageTemplate;
+use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Facades\ThemeSetting;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
+use Digbly\Core\Models\ThemeSidebar;
+use Digbly\Core\Support\Customizes\Customize as CustomizeBuilder;
+use Digbly\Core\Support\Customizes\CustomizeControl;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;

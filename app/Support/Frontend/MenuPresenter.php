@@ -2,7 +2,7 @@
 
 namespace App\Support\Frontend;
 
-use App\Models\Menus\MenuItem;
+use Digbly\Core\Models\Menus\MenuItem;
 use Illuminate\Support\Collection;
 
 /**

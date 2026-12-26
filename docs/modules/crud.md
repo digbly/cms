@@ -13,7 +13,7 @@ php artisan module:make Reports
 The module gets a service provider (extending
 `Nwidart\Modules\Support\ModuleServiceProvider`) and a `RouteServiceProvider`
 that maps `routes/web.php`. Add the module to the activator (or enable it) so
-`App\Modules\ModulesServiceProvider` boots it. `Admin` and `Auth` are core and
+`Digbly\Core\Modules\ModulesServiceProvider` boots it. `Admin` and `Auth` are core and
 always loaded from `bootstrap/providers.php`.
 
 ## 2. Add the routes

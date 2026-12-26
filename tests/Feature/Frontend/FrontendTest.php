@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Frontend;
 
-use App\Facades\PageBlock;
-use App\Facades\Setting;
-use App\Facades\Widget;
-use App\Models\Menus\Menu;
-use App\Models\Pages\Page;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\Menus\Menu;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Blog\Enums\CommentStatus;
 use Modules\Blog\Enums\PostStatus;

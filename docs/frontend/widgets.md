@@ -8,9 +8,9 @@ themselves, then renders them.
 Register sidebars and widgets from `FrontendServiceProvider::boot()`:
 
 ```php
-use App\Facades\Sidebar;
-use App\Facades\Widget;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\ThemeSidebar;
 
 protected function registerSidebars(): void
 {
@@ -43,7 +43,7 @@ compatibility `component` key; the renderer prefers the view.
 
 ## Render widgets
 
-`App\Support\SidebarRenderer::payload('sidebar')` returns the configured (or
+`Digbly\Core\Support\SidebarRenderer::payload('sidebar')` returns the configured (or
 default) widgets, each with `key`, `label`, `view`,
 `component` and resolved `data`. The front end controllers pass that array to the
 layout as `$sidebarWidgets`, where `components/sidebar.blade.php` delegates each

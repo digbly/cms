@@ -2,7 +2,7 @@
 
 namespace Modules\Auth\Http\Controllers\Web;
 
-use App\Http\Controllers\Controller;
+use Digbly\Core\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Password;

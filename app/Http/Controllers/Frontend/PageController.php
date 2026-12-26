@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Enums\PageStatus;
-use App\Facades\PageTemplate;
-use App\Models\Pages\Page;
-use App\Support\HtmlSanitizer;
-use App\Support\PageBlockRenderer;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Facades\PageTemplate;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Support\HtmlSanitizer;
+use Digbly\Core\Support\PageBlockRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 

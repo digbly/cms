@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Actions\Menu;
 
-use App\Models\Menus\Menu;
+use Digbly\Core\Models\Menus\Menu;
 use Illuminate\Support\Facades\DB;
 
 /**

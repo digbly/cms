@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Http\Requests\Admin;
 
-use App\Contracts\Setting as SettingContract;
+use Digbly\Core\Contracts\Setting as SettingContract;
 use Illuminate\Foundation\Http\FormRequest;
 use OpenApi\Attributes as OA;
 

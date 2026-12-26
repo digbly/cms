@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Requests\Admin;
 
-use App\Enums\PageStatus;
-use App\Models\Pages\Page;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use OpenApi\Attributes as OA;

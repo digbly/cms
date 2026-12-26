@@ -13,10 +13,17 @@
         "digbly"
     ],
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/core"
+        }
+    ],
     "require": {
         "php": "^8.2",
         "astrotomic/laravel-translatable": "^11.17",
         "darkaonline/l5-swagger": "^11.1",
+        "digbly/core": "@dev",
         "doctrine/dbal": "^4.4",
         "laravel/framework": "^12.0",
         "laravel/passport": "^13.7",
@@ -43,10 +50,7 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        },
-        "files": [
-            "app/Support/helpers.php"
-        ]
+        }
     },
     "autoload-dev": {
         "psr-4": {

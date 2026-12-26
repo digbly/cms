@@ -15,7 +15,7 @@ There are two collaborating registries:
 Register definitions from `FrontendServiceProvider::boot()`:
 
 ```php
-use App\Facades\ThemeSetting;
+use Digbly\Core\Facades\ThemeSetting;
 
 ThemeSetting::make('home_page')
     ->type('string')
@@ -23,7 +23,7 @@ ThemeSetting::make('home_page')
     ->add();
 ```
 
-`ThemeSetting::make($key)` returns an `App\Support\Entities\ThemeSetting`
+`ThemeSetting::make($key)` returns an `Digbly\Core\Support\Entities\ThemeSetting`
 builder with `label()`, `type()`, `default()`, `showApi()` and `add()`. There is no `translatable()` and no `rules()` —
 validation is owned by the customizer request.
 
@@ -51,13 +51,13 @@ theme_setting()->set('home_page', $pageId);
 ## Customizer
 
 The customizer is a backend-authored UI tree rendered by the admin. The front end (and
-modules) contribute to it through the `App\Facades\Customize` facade, which
-wraps `App\Support\Customizes\CustomizeRegistry`.
+modules) contribute to it through the `Digbly\Core\Facades\Customize` facade, which
+wraps `Digbly\Core\Support\Customizes\CustomizeRegistry`.
 
 ```php
-use App\Facades\Customize;
-use App\Support\Customizes\Customize as CustomizeBuilder;
-use App\Support\Customizes\CustomizeControl;
+use Digbly\Core\Facades\Customize;
+use Digbly\Core\Support\Customizes\Customize as CustomizeBuilder;
+use Digbly\Core\Support\Customizes\CustomizeControl;
 
 Customize::register(function (CustomizeBuilder $customize): void {
     $customize->addSection('home_page_settings', [
@@ -106,7 +106,7 @@ The front end pairs a `home_page` theme setting with the
 `homepage` control type. The chosen page id is read back by `Page::home()`:
 
 ```php
-// app/Models/Pages/Page.php
+// packages/core/src/Models/Pages/Page.php
 public static function home(): ?self
 {
     if ($homeId = theme_setting('home_page')) {

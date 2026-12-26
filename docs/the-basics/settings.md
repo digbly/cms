@@ -2,11 +2,11 @@
 
 Application settings are **defined in code** and **stored in the database**. A
 module or the front end registers setting definitions once at boot through the
-`App\Facades\Setting` facade; the `SettingRepository` reads them back, resolves
+`Digbly\Core\Facades\Setting` facade; the `SettingRepository` reads them back, resolves
 values from the `settings` table (with cache) and exposes typed accessors.
 
 This replaces the previous `config('settings')` approach: definitions live in
-the in-memory `App\Support\SettingsRegistry`, values live in the database and the
+the in-memory `Digbly\Core\Support\SettingsRegistry`, values live in the database and the
 admin validation request is derived from the same definitions.
 
 ## Register a setting
@@ -14,7 +14,7 @@ admin validation request is derived from the same definitions.
 Register definitions from a service provider's `boot()`:
 
 ```php
-use App\Facades\Setting;
+use Digbly\Core\Facades\Setting;
 
 Setting::make('title')
     ->default((string) config('app.name'))
@@ -24,7 +24,7 @@ Setting::make('title')
     ->add();
 ```
 
-`Setting::make($key)` returns an `App\Support\Entities\Setting` builder. Calling
+`Setting::make($key)` returns an `Digbly\Core\Support\Entities\Setting` builder. Calling
 `add()` writes the definition into the `SettingsRegistry`; if you do not call it
 explicitly, the entity's destructor adds it for you.
 
@@ -45,7 +45,7 @@ explicitly, the entity's destructor adds it for you.
 Resolve the repository from the container or the facade:
 
 ```php
-use App\Facades\Setting;
+use Digbly\Core\Facades\Setting;
 
 Setting::get('title');                 // mixed
 Setting::boolean('user_registration'); // ?bool

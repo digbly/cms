@@ -2,8 +2,8 @@
 
 namespace App\Support\Frontend;
 
-use App\Facades\Setting;
-use App\Models\MediaItem;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\MediaItem;
 
 /**
  * Resolves the site brand (name and logo) from the application settings.

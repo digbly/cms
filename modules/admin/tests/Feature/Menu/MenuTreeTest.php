@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Menu;
 
-use App\Support\MenuRepository;
+use Digbly\Core\Support\MenuRepository;
 use Modules\Admin\Tests\TestCase;
 
 class MenuTreeTest extends TestCase

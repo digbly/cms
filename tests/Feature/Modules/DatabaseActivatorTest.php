@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Modules;
 
-use App\Contracts\Setting as SettingContract;
-use App\Modules\DatabaseActivator;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Modules\DatabaseActivator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Mockery;
 use RuntimeException;

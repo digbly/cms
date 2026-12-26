@@ -11,7 +11,7 @@ Register the locations a menu can be assigned to from
 defaults; the front end may add its own through the same facade:
 
 ```php
-use App\Facades\NavMenu;
+use Digbly\Core\Facades\NavMenu;
 
 protected function registerMenuLocations(): void
 {
@@ -25,7 +25,7 @@ protected function registerMenuLocations(): void
 }
 ```
 
-Locations are read back by `App\Support\NavMenuRepository`. 
+Locations are read back by `Digbly\Core\Support\NavMenuRepository`. 
 
 ## Render the assigned menu
 
@@ -33,8 +33,8 @@ The front end reads the assigned menu and renders its resolved tree. Fetch the m
 with its nested, translated, linkable items:
 
 ```php
-use App\Models\Menus\Menu;
-use App\Facades\Setting;
+use Digbly\Core\Models\Menus\Menu;
+use Digbly\Core\Facades\Setting;
 
 $menuId = Setting::get('nav_location')['primary'] ?? null;
 $menu = $menuId ? Menu::withDataItems()->find($menuId) : null;

@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Contracts\Setting as SettingContract;
-use App\Models\MediaItem;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Models\MediaItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Enums\SocialProvider;

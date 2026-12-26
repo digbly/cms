@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Facades\PageTemplate;
 use App\Http\Controllers\Frontend\Concerns\ListsPosts;
-use App\Models\Pages\Page;
 use App\Support\Frontend\PostPresenter;
-use App\Support\PageBlockRenderer;
+use Digbly\Core\Facades\PageTemplate;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Support\PageBlockRenderer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;

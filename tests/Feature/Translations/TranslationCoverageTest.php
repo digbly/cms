@@ -53,6 +53,7 @@ class TranslationCoverageTest extends TestCase
             base_path('resources/views'),
             base_path('modules'),
             base_path('app'),
+            base_path('packages/core/src'),
         ];
 
         $files = [];

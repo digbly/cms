@@ -2,9 +2,9 @@
 
 namespace Modules\Admin\Tests\Feature\Setting;
 
-use App\Contracts\Setting as SettingContract;
-use App\Models\Setting as SettingModel;
-use App\Support\SettingsRegistry;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Models\Setting as SettingModel;
+use Digbly\Core\Support\SettingsRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 

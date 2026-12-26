@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Enums\PageStatus;
-use App\Models\Pages\Page;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Admin\Tests\TestCase;

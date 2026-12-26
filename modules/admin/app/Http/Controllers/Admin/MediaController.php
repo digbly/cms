@@ -2,12 +2,12 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\IndexMediaRequest;
-use App\Http\Requests\Admin\StoreMediaRequest;
-use App\Http\Requests\Admin\UpdateMediaRequest;
-use App\Http\Resources\MediaResource;
-use App\Models\MediaItem;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Http\Requests\Admin\IndexMediaRequest;
+use Digbly\Core\Http\Requests\Admin\StoreMediaRequest;
+use Digbly\Core\Http\Requests\Admin\UpdateMediaRequest;
+use Digbly\Core\Http\Resources\MediaResource;
+use Digbly\Core\Models\MediaItem;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;

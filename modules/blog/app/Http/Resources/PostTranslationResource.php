@@ -2,7 +2,7 @@
 
 namespace Modules\Blog\Http\Resources;
 
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Blog\Models\PostTranslation;

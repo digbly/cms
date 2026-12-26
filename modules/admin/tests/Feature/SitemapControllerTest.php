@@ -2,11 +2,11 @@
 
 namespace Modules\Admin\Tests\Feature;
 
-use App\Contracts\Sitemap as SitemapContract;
-use App\Contracts\Sitemapable;
-use App\Enums\PageStatus;
-use App\Facades\Setting;
-use App\Models\Pages\Page;
+use Digbly\Core\Contracts\Sitemap as SitemapContract;
+use Digbly\Core\Contracts\Sitemapable;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;

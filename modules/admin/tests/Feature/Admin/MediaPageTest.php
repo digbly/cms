@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Models\MediaItem;
+use Digbly\Core\Models\MediaItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;

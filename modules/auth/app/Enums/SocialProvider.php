@@ -2,7 +2,7 @@
 
 namespace Modules\Auth\Enums;
 
-use App\Contracts\Setting as SettingContract;
+use Digbly\Core\Contracts\Setting as SettingContract;
 
 enum SocialProvider: string
 {

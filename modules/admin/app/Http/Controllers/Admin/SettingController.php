@@ -2,10 +2,10 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Contracts\Setting as SettingContract;
-use App\Http\Controllers\Controller;
-use App\Models\Language;
-use App\Support\AdminTranslations;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\Language;
+use Digbly\Core\Support\AdminTranslations;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

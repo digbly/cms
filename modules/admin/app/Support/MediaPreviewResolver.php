@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Support;
 
-use App\Http\Resources\MediaResource;
-use App\Models\MediaItem;
+use Digbly\Core\Http\Resources\MediaResource;
+use Digbly\Core\Models\MediaItem;
 
 /**
  * Resolve media ids into serialisable previews for forms that render a

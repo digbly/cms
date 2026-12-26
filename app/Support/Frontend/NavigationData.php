@@ -2,8 +2,8 @@
 
 namespace App\Support\Frontend;
 
-use App\Facades\Setting;
-use App\Models\Menus\Menu;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Menus\Menu;
 
 class NavigationData
 {

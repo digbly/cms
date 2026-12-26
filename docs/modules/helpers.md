@@ -47,7 +47,7 @@ adding Tailwind classes in Blade views.
 
 ## PHP helpers
 
-From `app/Support/helpers.php`:
+From `packages/core/src/Support/helpers.php`:
 
 | Helper | Description |
 | --- | --- |

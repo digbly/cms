@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Menu;
 
-use App\Contracts\NavMenu as NavMenuContract;
+use Digbly\Core\Contracts\NavMenu as NavMenuContract;
 use Modules\Admin\Tests\TestCase;
 
 class NavMenuRepositoryTest extends TestCase

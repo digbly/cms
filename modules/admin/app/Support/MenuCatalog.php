@@ -2,10 +2,10 @@
 
 namespace Modules\Admin\Support;
 
-use App\Facades\MenuBox;
-use App\Facades\NavMenu;
-use App\Facades\Setting;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
+use Digbly\Core\Facades\MenuBox;
+use Digbly\Core\Facades\NavMenu;
+use Digbly\Core\Facades\Setting;
 
 /**
  * Read model for the menu builder: the content sources ("boxes") a menu can

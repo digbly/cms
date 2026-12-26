@@ -7,10 +7,10 @@ and rendered in Blade.
 
 ## Page model
 
-`App\Models\Pages\Page` is UUID-keyed and translatable.
+`Digbly\Core\Models\Pages\Page` is UUID-keyed and translatable.
 
 ```php
-$page->status;     // App\Enums\PageStatus (cast)
+$page->status;     // Digbly\Core\Enums\PageStatus (cast)
 $page->template;   // registered template key, or null
 $page->blocks();   // HasMany PageBlock
 Page::home();      // the page assigned as homepage, or null
@@ -26,7 +26,7 @@ writes.
 ## Register a page template
 
 ```php
-use App\Facades\PageTemplate;
+use Digbly\Core\Facades\PageTemplate;
 
 PageTemplate::make('landing', fn () => [
     'label' => __('frontend.page_template_landing'),
@@ -37,14 +37,14 @@ PageTemplate::make('landing', fn () => [
 ```
 
 `blocks` maps a **container key** to its human label. A page's blocks are
-placed into one of these containers. `App\Support\PageTemplateRepository`
-returns `App\Support\Entities\PageTemplate` objects (`key`, `label`, `blocks`).
+placed into one of these containers. `Digbly\Core\Support\PageTemplateRepository`
+returns `Digbly\Core\Support\Entities\PageTemplate` objects (`key`, `label`, `blocks`).
 
 ## Register a page block
 
 ```php
-use App\Facades\PageBlock;
-use App\Models\Pages\PageBlock as PageBlockModel;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
 
 PageBlock::make('posts', fn () => [
     'label' => __('frontend.page_block_posts'),
@@ -55,7 +55,7 @@ PageBlock::make('posts', fn () => [
 ]);
 ```
 
-`App\Support\Entities\PageBlock` options:
+`Digbly\Core\Support\Entities\PageBlock` options:
 
 | Option | Description |
 | --- | --- |
@@ -67,7 +67,7 @@ PageBlock::make('posts', fn () => [
 
 ## PageBlock model
 
-`App\Models\Pages\PageBlock` stores each placed block:
+`Digbly\Core\Models\Pages\PageBlock` stores each placed block:
 
 ```php
 $block->page_id;
@@ -82,7 +82,7 @@ Translated attributes: `label`, `fields`. It requires the matching
 
 ## Rendering
 
-`App\Support\PageBlockRenderer::payload(Page $page)` groups a page's blocks by
+`Digbly\Core\Support\PageBlockRenderer::payload(Page $page)` groups a page's blocks by
 container and resolves each one into `{ id, key, label, view, component, data }`:
 
 ```php

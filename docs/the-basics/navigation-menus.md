@@ -18,8 +18,8 @@ Menu ───┴── MenuItem (tree: parent_id, display_order)
                  └── MenuBox (registered content source defining the model)
 ```
 
-- **`App\Models\Menus\Menu`** — a named menu (`name`), with `items()`.
-- **`App\Models\Menus\MenuItem`** — a translatable node with `link`, `icon`,
+- **`Digbly\Core\Models\Menus\Menu`** — a named menu (`name`), with `items()`.
+- **`Digbly\Core\Models\Menus\MenuItem`** — a translatable node with `link`, `icon`,
   `target`, `display_order`, `box_key`, `is_home`, an optional polymorphic
   `menuable`, and self-referencing `parent`/`children` for nesting.
 - **`NavMenu`** — the registry of locations a menu can be assigned to.
@@ -32,14 +32,14 @@ Register the locations a menu can be assigned to. The `Admin` module registers
 `primary` and `footer`; the front end may add more through the same facade.
 
 ```php
-use App\Facades\NavMenu;
+use Digbly\Core\Facades\NavMenu;
 
 NavMenu::make('primary', fn () => [
     'label' => __('admin.navMenu.primary'),
 ]);
 ```
 
-Locations are read back by `App\Support\NavMenuRepository`. The current
+Locations are read back by `Digbly\Core\Support\NavMenuRepository`. The current
 assignment is stored in the application setting `nav_location` (an array of
 `location => menu id`).
 
@@ -48,7 +48,7 @@ assignment is stored in the application setting `nav_location` (an array of
 Register a model as a source of menu items:
 
 ```php
-use App\Facades\MenuBox;
+use Digbly\Core\Facades\MenuBox;
 
 MenuBox::make('posts', Post::class, fn () => [
     'label' => __('blog.nav.blogPosts'),
@@ -58,7 +58,7 @@ MenuBox::make('posts', Post::class, fn () => [
 ]);
 ```
 
-`App\Support\MenuBoxRepository::all()` sorts boxes by `priority`.
+`Digbly\Core\Support\MenuBoxRepository::all()` sorts boxes by `priority`.
 `Modules\Admin\Support\MenuCatalog::boxItems($box, $search)` feeds the admin
 builder's item picker: it queries the box's model (handling translatable models
 via their `translations` relation and the configured `field`) and returns

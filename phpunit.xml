@@ -22,6 +22,7 @@
     <source>
         <include>
             <directory>app</directory>
+            <directory>packages/core/src</directory>
         </include>
     </source>
     <php>

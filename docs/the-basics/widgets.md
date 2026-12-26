@@ -8,7 +8,7 @@ widgets per sidebar, and the front end renders them with Blade.
 ## Register a sidebar
 
 ```php
-use App\Facades\Sidebar;
+use Digbly\Core\Facades\Sidebar;
 
 Sidebar::make('sidebar', fn () => [
     'label' => __('frontend.sidebar_main'),
@@ -16,14 +16,14 @@ Sidebar::make('sidebar', fn () => [
 ]);
 ```
 
-`App\Support\SidebarRepository` returns `App\Support\Entities\Sidebar` objects
+`Digbly\Core\Support\SidebarRepository` returns `Digbly\Core\Support\Entities\Sidebar` objects
 (`getKey()`, `label`, `description`).
 
 ## Register a widget
 
 ```php
-use App\Facades\Widget;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\ThemeSidebar;
 
 Widget::make('recent-posts', fn () => [
     'label' => __('frontend.widget_recent_posts'),
@@ -39,7 +39,7 @@ Widget::make('recent-posts', fn () => [
 ]);
 ```
 
-`App\Support\Entities\Widget` options:
+`Digbly\Core\Support\Entities\Widget` options:
 
 | Option | Description |
 | --- | --- |
@@ -52,14 +52,14 @@ Widget::make('recent-posts', fn () => [
 
 ## Storage
 
-Configured widgets live in `theme_sidebars` (`App\Models\ThemeSidebar`): one row
+Configured widgets live in `theme_sidebars` (`Digbly\Core\Models\ThemeSidebar`): one row
 per placed widget with `widget`, `sidebar`, `data` (cast to array),
 `display_order` and translatable `label`/`fields`. This is why `ThemeSidebar`
 requires the matching `ThemeSidebarTranslation` model.
 
 ## Rendering
 
-`App\Support\SidebarRenderer` resolves a sidebar. When nothing is configured yet
+`Digbly\Core\Support\SidebarRenderer` resolves a sidebar. When nothing is configured yet
 it falls back to every widget registered for that sidebar so a fresh install
 still renders.
 

@@ -59,13 +59,13 @@ provider, routes (`routes/web.php`), migrations, language files, tests and Blade
 views under `resources/views`. Modules are registered through their `module.json`
 manifest. `Admin` and `Auth` are core and always loaded from
 `bootstrap/providers.php`; every other module is loaded by
-`App\Modules\ModulesServiceProvider` from the activator settings.
+`Digbly\Core\Modules\ModulesServiceProvider` from the activator settings.
 
 See [Make CRUD](crud.md) for the end-to-end walkthrough of adding a module.
 
 ## Shared view data
 
-`App\Http\Middleware\ShareAdminViewData` shares the following with every Blade
+`Digbly\Core\Http\Middleware\ShareAdminViewData` shares the following with every Blade
 view (see `bootstrap/app.php`):
 
 | Variable | Description |

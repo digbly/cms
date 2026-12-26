@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Resources;
 
-use App\Models\Pages\Page;
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;

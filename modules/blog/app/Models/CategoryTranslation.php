@@ -2,8 +2,8 @@
 
 namespace Modules\Blog\Models;
 
-use App\Contracts\Sitemapable;
-use App\Traits\HasSitemap;
+use Digbly\Core\Contracts\Sitemapable;
+use Digbly\Core\Traits\HasSitemap;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

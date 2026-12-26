@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Enums\PageStatus;
-use App\Facades\Setting;
-use App\Models\Menus\Menu;
-use App\Models\Pages\Page;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Enums\PageStatus;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Menus\Menu;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Models\ThemeSidebar;
 use Illuminate\Database\Seeder;
 
 class SiteDemoSeeder extends Seeder

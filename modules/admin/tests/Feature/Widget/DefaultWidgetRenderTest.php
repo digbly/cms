@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Widget;
 
-use App\Models\ThemeSidebar;
+use Digbly\Core\Models\ThemeSidebar;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Blog\Models\Post;

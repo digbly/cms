@@ -2,9 +2,9 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\MediaItem;
-use App\Models\Pages\Page;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\MediaItem;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Contracts\View\View;
 use Modules\Auth\Models\User;
 

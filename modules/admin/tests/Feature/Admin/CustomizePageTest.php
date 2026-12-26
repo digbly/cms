@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Models\Pages\Page;
+use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;

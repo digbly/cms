@@ -45,7 +45,7 @@
 
         if (! $initialRemoveThumb) {
             if (! empty($initialThumbId)) {
-                $thumbUrl = \App\Models\MediaItem::query()->find($initialThumbId)?->getFirstMedia()?->getUrl();
+                $thumbUrl = \Digbly\Core\Models\MediaItem::query()->find($initialThumbId)?->getFirstMedia()?->getUrl();
             } else {
                 $thumbUrl = $post['thumb_url'] ?? null;
             }

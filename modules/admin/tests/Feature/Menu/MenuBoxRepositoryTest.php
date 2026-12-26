@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Menu;
 
-use App\Contracts\MenuBox as MenuBoxContract;
+use Digbly\Core\Contracts\MenuBox as MenuBoxContract;
 use Modules\Admin\Tests\TestCase;
 
 class MenuBoxRepositoryTest extends TestCase

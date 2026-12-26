@@ -2,7 +2,7 @@
 
 namespace Modules\Auth\Providers;
 
-use App\Facades\AdminTranslation;
+use Digbly\Core\Facades\AdminTranslation;
 use Illuminate\Support\Facades\Gate;
 use Modules\Auth\Models\User;
 use Nwidart\Modules\Support\ModuleServiceProvider;

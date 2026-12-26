@@ -31,18 +31,22 @@ A new module that ships tests needs its own `<testsuite>` in `phpunit.xml`, othe
 
 ## Architecture
 
+### Core package
+
+Shared code lives in `packages/core` (`digbly/core`, namespace `Digbly\Core\`): module loader, registries, facades, shared models, core migrations and config. It is a separate git repository that this one ignores, installed through a Composer path repository. `app/` only holds application wiring and the public site. Core code must not depend on `App\` or `Modules\`. To override a core config file, run `php artisan vendor:publish --tag=core-config`.
+
 ### Modules and boot order
 
 Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.json` files are merged into the root autoload by `wikimedia/composer-merge-plugin`.
 
-- `bootstrap/providers.php` order matters. `Admin` and `Auth` are core and registered there directly. Other modules are booted by `App\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
-- The default activator is `App\Modules\DatabaseActivator` (statuses stored in settings). Tests use `TestingActivator` (`MODULES_ACTIVATOR=testing`), which treats every module as enabled.
+- `bootstrap/providers.php` order matters: `CoreServiceProvider` comes first. `Admin` and `Auth` are core and registered there directly. Other modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
+- The default activator is `Digbly\Core\Modules\DatabaseActivator` (statuses stored in settings). Tests use `TestingActivator` (`MODULES_ACTIVATOR=testing`), which treats every module as enabled.
 - Migrations of **all** modules run regardless of activation. Activation only gates providers, routes and translations. `Auth` owns the `users` table and `User` model.
 - `FrontendServiceProvider` is registered last and loads `routes/frontend.php` in `booted()`, because that file ends with a catch-all `/{slug}`. Public routes belong there, above the catch-all. Locale-prefixed routes are registered before the unprefixed ones.
 
 ### Registries
 
-Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `app/Facades` over a contract in `app/Contracts`, bound in `AppServiceProvider` to a repository in `app/Support`. Extend the system by registering with these, not by editing shared views. `modules/blog/app/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
+Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `packages/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `modules/blog/app/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
 
 ### Admin requests
 

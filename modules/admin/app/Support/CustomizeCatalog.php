@@ -2,15 +2,15 @@
 
 namespace Modules\Admin\Support;
 
-use App\Contracts\Setting as SettingContract;
-use App\Contracts\ThemeSetting as ThemeSettingContract;
-use App\Facades\PageBlock;
-use App\Facades\PageTemplate;
-use App\Models\Pages\Page;
-use App\Models\Pages\PageBlock as PageBlockModel;
-use App\Support\Customizes\Customize;
-use App\Support\Customizes\CustomizeControl;
-use App\Support\Customizes\CustomizeRegistry;
+use Digbly\Core\Contracts\Setting as SettingContract;
+use Digbly\Core\Contracts\ThemeSetting as ThemeSettingContract;
+use Digbly\Core\Facades\PageBlock;
+use Digbly\Core\Facades\PageTemplate;
+use Digbly\Core\Models\Pages\Page;
+use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
+use Digbly\Core\Support\Customizes\Customize;
+use Digbly\Core\Support\Customizes\CustomizeControl;
+use Digbly\Core\Support\Customizes\CustomizeRegistry;
 use Illuminate\Support\Collection;
 
 /**

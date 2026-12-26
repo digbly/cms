@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\Role;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\Role;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

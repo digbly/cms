@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Tests\Feature\Admin;
 
-use App\Models\Role;
+use Digbly\Core\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Hash;

@@ -2,9 +2,9 @@
 
 namespace Modules\Blog\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Models\MediaItem;
-use App\Support\AdminTranslations;
+use Digbly\Core\Http\Controllers\Controller;
+use Digbly\Core\Models\MediaItem;
+use Digbly\Core\Support\AdminTranslations;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;

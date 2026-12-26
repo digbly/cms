@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Actions\Menu;
 
-use App\Facades\Setting;
-use App\Models\Menus\Menu;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Menus\Menu;
 
 /**
  * Assign a menu to the given theme locations, detaching it from the locations

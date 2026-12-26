@@ -2,7 +2,7 @@
 
 namespace App\Support\Frontend;
 
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Support\HtmlSanitizer;
 use Modules\Blog\Models\Category;
 use Modules\Blog\Models\Comment;
 use Modules\Blog\Models\Post;

@@ -2,7 +2,7 @@
 
 namespace Modules\Admin\Http\Resources;
 
-use App\Models\Menus\Menu;
+use Digbly\Core\Models\Menus\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;

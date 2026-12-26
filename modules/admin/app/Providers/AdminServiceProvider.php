@@ -2,13 +2,13 @@
 
 namespace Modules\Admin\Providers;
 
-use App\Facades\AdminTranslation;
-use App\Facades\Menu;
-use App\Facades\NavMenu;
-use App\Facades\Setting;
-use App\Facades\Sitemap;
-use App\Models\Pages\PageTranslation;
-use App\Support\MenuRepository;
+use Digbly\Core\Facades\AdminTranslation;
+use Digbly\Core\Facades\Menu;
+use Digbly\Core\Facades\NavMenu;
+use Digbly\Core\Facades\Setting;
+use Digbly\Core\Facades\Sitemap;
+use Digbly\Core\Models\Pages\PageTranslation;
+use Digbly\Core\Support\MenuRepository;
 use Modules\Admin\Enums\DashboardPermission;
 use Modules\Admin\Enums\MediaPermission;
 use Modules\Admin\Enums\MenuPermission;

@@ -2,8 +2,8 @@
 
 namespace Modules\Admin\Actions\Widget;
 
-use App\Facades\Widget;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\ThemeSidebar;
 use Illuminate\Support\Facades\DB;
 
 /**

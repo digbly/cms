@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Auth;
 
-use App\Models\Role;
+use Digbly\Core\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Auth\Models\User;
 use Tests\TestCase;

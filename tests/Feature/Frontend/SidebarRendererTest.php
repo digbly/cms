@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Frontend;
 
-use App\Facades\Widget;
-use App\Support\SidebarRenderer;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

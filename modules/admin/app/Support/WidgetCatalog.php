@@ -2,9 +2,9 @@
 
 namespace Modules\Admin\Support;
 
-use App\Facades\Sidebar;
-use App\Facades\Widget;
-use App\Models\ThemeSidebar;
+use Digbly\Core\Facades\Sidebar;
+use Digbly\Core\Facades\Widget;
+use Digbly\Core\Models\ThemeSidebar;
 use Modules\Admin\Http\Resources\SidebarResource;
 use Modules\Admin\Http\Resources\SidebarWidgetResource;
 use Modules\Admin\Http\Resources\WidgetResource;

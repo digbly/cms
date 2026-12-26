@@ -2,9 +2,9 @@
 
 namespace Modules\Admin\Actions\Menu;
 
-use App\Facades\MenuBox;
-use App\Models\Menus\Menu;
-use App\Support\HtmlSanitizer;
+use Digbly\Core\Facades\MenuBox;
+use Digbly\Core\Models\Menus\Menu;
+use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Support\Arr;
 
 /**
