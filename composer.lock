@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "678d90396ff60415561bf67c85b66ea8",
+    "content-hash": "60a0dbeb681fde67a2ebac6dca87c854",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -521,11 +521,11 @@
         },
         {
             "name": "digbly/core",
-            "version": "dev-develop",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "packages/core",
-                "reference": "b2b3100294b3f89c3caedbfe6904be797993fc80"
+                "reference": "d1bfa21e8cb3155c1a02620f2431ee9390a2a54a"
             },
             "require": {
                 "astrotomic/laravel-translatable": "^11.17",

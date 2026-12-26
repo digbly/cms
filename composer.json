@@ -21,20 +21,12 @@
     ],
     "require": {
         "php": "^8.2",
-        "astrotomic/laravel-translatable": "^11.17",
-        "darkaonline/l5-swagger": "^11.1",
         "digbly/core": "@dev",
         "doctrine/dbal": "^4.4",
         "laravel/framework": "^12.0",
         "laravel/passport": "^13.7",
         "laravel/socialite": "^5.29",
         "laravel/tinker": "^2.10.1",
-        "nwidart/laravel-modules": "^12.0",
-        "spatie/laravel-activitylog": "^4.12",
-        "spatie/laravel-medialibrary": "^11.23",
-        "spatie/laravel-permission": "^6.25",
-        "spatie/laravel-sitemap": "^8.0",
-        "spatie/laravel-translation-loader": "^2.8",
         "wikimedia/composer-merge-plugin": "^2.1"
     },
     "require-dev": {
