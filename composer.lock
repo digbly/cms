@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "70245aedba2339b9e77de1a665e6899d",
+    "content-hash": "f73f88afbe7425524080875415c1ea70",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -521,16 +521,16 @@
         },
         {
             "name": "digbly/core",
-            "version": "dev-main",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/digbly/cms-core.git",
-                "reference": "e741cfcc1b5e2edede6063eacf9e0e1661555508"
+                "reference": "105538de76d42874e5c9134071c8adefca949607"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/digbly/cms-core/zipball/e741cfcc1b5e2edede6063eacf9e0e1661555508",
-                "reference": "e741cfcc1b5e2edede6063eacf9e0e1661555508",
+                "url": "https://api.github.com/repos/digbly/cms-core/zipball/105538de76d42874e5c9134071c8adefca949607",
+                "reference": "105538de76d42874e5c9134071c8adefca949607",
                 "shasum": ""
             },
             "require": {
@@ -552,7 +552,6 @@
                 "orchestra/testbench": "^10.0",
                 "phpunit/phpunit": "^11.5.50"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -575,15 +574,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "MIT"
+                "CPAL-1.0"
             ],
             "description": "Core of Digbly CMS: module loader, registries, facades and shared models.",
             "support": {
                 "issues": "https://github.com/digbly/cms-core/issues",
-                "source": "https://github.com/digbly/cms-core/tree/main"
+                "source": "https://github.com/digbly/cms-core/tree/v1.0.0"
             },
-            "time": "2026-12-26T10:03:32+00:00",
-            "published-time": "2026-12-26T10:04:15+00:00"
+            "time": "2026-12-26T10:53:08+00:00",
+            "published-time": "2026-12-26T10:54:44+00:00"
         },
         {
             "name": "doctrine/dbal",
@@ -11567,9 +11566,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "digbly/core": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

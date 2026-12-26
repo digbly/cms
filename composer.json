@@ -15,7 +15,7 @@
     "license": "CPAL-1.0",
     "require": {
         "php": "^8.2",
-        "digbly/core": "dev-main",
+        "digbly/core": "^1.0",
         "doctrine/dbal": "^4.4",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
