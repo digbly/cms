@@ -5,17 +5,8 @@
          colors="true"
 >
     <testsuites>
-        <testsuite name="Unit">
-            <directory>tests/Unit</directory>
-        </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
-        </testsuite>
-        <testsuite name="AdminModule">
-            <directory>tests/Admin</directory>
-        </testsuite>
-        <testsuite name="BlogModule">
-            <directory>tests/Blog</directory>
         </testsuite>
     </testsuites>
     <source>

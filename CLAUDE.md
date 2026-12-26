@@ -18,9 +18,9 @@ pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin a
 composer dev                   # serve + queue listener + Vite dev server
 
 php artisan test                                        # all suites
-php artisan test --testsuite=AdminModule                # Unit | Feature | AdminModule | BlogModule
-php artisan test tests/Admin/Feature/Admin/PagePageTest.php
-php artisan test --filter=test_super_admin_can_view_pages
+php artisan test --testsuite=Feature                    # the only suite here
+php artisan test tests/Feature/Frontend/FrontendTest.php
+php artisan test --filter=FrontendTest
 
 vendor/bin/pint {path}         # CI runs `vendor/bin/pint --test` on the whole repo
 php artisan make:user --super-admin
@@ -37,7 +37,7 @@ Shared code lives in the `digbly/core` package ( namespace `Digbly\Core\`): modu
 
 ### Built-in features
 
-Admin, Auth and Blog are always on and live in the core package: code in `src/{Admin,Auth,Blog}` (`Digbly\Core\<Feature>\`), views and lang in `resources/{admin,auth,blog}`, routes in `routes/{admin,auth,blog}.php`, migrations in `database/migrations`. `CoreServiceProvider` registers their providers and permissions. View namespaces (`admin::`, `auth::`, `blog::`) and route names are unchanged. Their integration tests live here in `tests/Admin` and `tests/Blog`; the core's own unit tests live in its repository.
+Admin, Auth and Blog are always on and live in the core package: code in `src/{Admin,Auth,Blog}` (`Digbly\Core\<Feature>\`), views and lang in `resources/{admin,auth,blog}`, routes in `routes/{admin,auth,blog}.php`, migrations in `database/migrations`. `CoreServiceProvider` registers their providers and permissions. View namespaces (`admin::`, `auth::`, `blog::`) and route names are unchanged. Tests of anything in the core, Auth included, live in the core repository (`tests/`, run with `vendor/bin/phpunit` there); this repository only tests the public site and application wiring.
 
 ### Modules and boot order
 

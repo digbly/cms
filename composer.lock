@@ -525,12 +525,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/digbly/cms-core.git",
-                "reference": "8e33e39673290df5ddc37b5c952eeb09616694f1"
+                "reference": "e741cfcc1b5e2edede6063eacf9e0e1661555508"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/digbly/cms-core/zipball/8e33e39673290df5ddc37b5c952eeb09616694f1",
-                "reference": "8e33e39673290df5ddc37b5c952eeb09616694f1",
+                "url": "https://api.github.com/repos/digbly/cms-core/zipball/e741cfcc1b5e2edede6063eacf9e0e1661555508",
+                "reference": "e741cfcc1b5e2edede6063eacf9e0e1661555508",
                 "shasum": ""
             },
             "require": {
@@ -582,8 +582,8 @@
                 "issues": "https://github.com/digbly/cms-core/issues",
                 "source": "https://github.com/digbly/cms-core/tree/main"
             },
-            "time": "2026-12-26T09:43:05+00:00",
-            "published-time": "2026-12-26T09:48:02+00:00"
+            "time": "2026-12-26T10:03:32+00:00",
+            "published-time": "2026-12-26T10:04:15+00:00"
         },
         {
             "name": "doctrine/dbal",

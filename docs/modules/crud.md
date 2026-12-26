@@ -141,7 +141,7 @@ class or icon to the core and rebuild it (see
 ## Verify
 
 ```bash
-php artisan test       # AdminModule / BlogModule suites
+php artisan test       # add a testsuite for the module in phpunit.xml
 vendor/bin/pint        # PHP code style
 ```
 

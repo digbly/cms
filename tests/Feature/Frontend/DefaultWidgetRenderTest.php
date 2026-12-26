@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Admin\Feature\Widget;
+namespace Tests\Feature\Frontend;
 
 use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Models\ThemeSidebar;
