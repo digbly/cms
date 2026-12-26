@@ -124,7 +124,7 @@ class AdminServiceProvider extends ModuleServiceProvider
             'icon' => 'images',
             'permission' => MediaPermission::MediaView->value,
             'position' => $position,
-            'priority' => 40,
+            'priority' => 30,
         ]);
 
         Menu::make('users', fn () => [
@@ -133,7 +133,7 @@ class AdminServiceProvider extends ModuleServiceProvider
             'icon' => 'users',
             'permission' => UserPermission::Manage->value,
             'position' => $position,
-            'priority' => 50,
+            'priority' => 60,
         ]);
 
         Menu::make('settings', fn () => [
@@ -142,14 +142,14 @@ class AdminServiceProvider extends ModuleServiceProvider
             'icon' => 'settings',
             'permission' => SettingPermission::Manage->value,
             'position' => $position,
-            'priority' => 60,
+            'priority' => 70,
         ]);
 
         Menu::make('appearance', fn () => [
             'label' => __('admin.nav.appearance'),
             'icon' => 'palette',
             'position' => $position,
-            'priority' => 90,
+            'priority' => 50,
         ]);
 
         Menu::make('menus', fn () => [
@@ -159,7 +159,7 @@ class AdminServiceProvider extends ModuleServiceProvider
             'permission' => MenuPermission::View->value,
             'parent' => 'appearance',
             'position' => $position,
-            'priority' => 10,
+            'priority' => 30,
         ]);
 
         Menu::make('widgets', fn () => [
@@ -179,7 +179,7 @@ class AdminServiceProvider extends ModuleServiceProvider
             'permission' => ThemePermission::View->value,
             'parent' => 'appearance',
             'position' => $position,
-            'priority' => 30,
+            'priority' => 10,
         ]);
 
         Menu::make('pages', fn () => [
@@ -187,7 +187,6 @@ class AdminServiceProvider extends ModuleServiceProvider
             'to' => '/pages',
             'icon' => 'file-text',
             'permission' => PagePermission::View->value,
-            'parent' => 'appearance',
             'position' => $position,
             'priority' => 40,
         ]);

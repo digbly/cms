@@ -41,6 +41,28 @@ class AdminDashboardTest extends TestCase
             ->assertSee(admin_url('pages'), false);
     }
 
+    public function test_admin_menu_follows_wordpress_order(): void
+    {
+        $user = User::factory()->create(['is_super_admin' => true]);
+
+        $this->actingAs($user, 'web')
+            ->get('/admin')
+            ->assertViewHas('adminMenu', function (mixed $adminMenu): bool {
+                $menu = collect(value($adminMenu));
+
+                $this->assertSame(
+                    ['dashboard', 'blog', 'media', 'pages', 'appearance', 'users', 'settings'],
+                    $menu->pluck('key')->all()
+                );
+                $this->assertSame(
+                    ['customize', 'widgets', 'menus'],
+                    collect($menu->firstWhere('key', 'appearance')['children'])->pluck('key')->all()
+                );
+
+                return true;
+            });
+    }
+
     public function test_user_with_dashboard_permission_can_view_dashboard(): void
     {
         $role = Role::findOrCreate('dashboard-viewer', 'api');
