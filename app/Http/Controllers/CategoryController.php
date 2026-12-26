@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Frontend\Concerns\ListsPosts;
-use App\Support\Frontend\PostPresenter;
+use App\Http\Controllers\Concerns\ListsPosts;
+use App\Support\PostPresenter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Blog\Models\Category;

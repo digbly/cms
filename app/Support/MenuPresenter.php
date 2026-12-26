@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Frontend;
+namespace App\Support;
 
 use Digbly\Core\Models\Menus\MenuItem;
 use Illuminate\Support\Collection;

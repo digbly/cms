@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCommentRequest;
 use Illuminate\Http\RedirectResponse;

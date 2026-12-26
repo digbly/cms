@@ -1,5 +1,5 @@
 @php
-    $siteName = $siteName ?? app(\App\Support\Frontend\BrandData::class)->name();
+    $siteName = $siteName ?? app(\App\Support\BrandData::class)->name();
     $siteLogo = $siteLogo ?? null;
     $messages = $messages ?? trans('frontend');
     $navMenu = $navMenu ?? [];

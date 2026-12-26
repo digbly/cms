@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Frontend;
+namespace App\Support;
 
 use Digbly\Core\Support\HtmlSanitizer;
 use Modules\Blog\Models\Category;

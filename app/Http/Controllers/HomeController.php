@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Frontend\Concerns\ListsPosts;
-use App\Support\Frontend\PostPresenter;
+use App\Http\Controllers\Concerns\ListsPosts;
+use App\Support\PostPresenter;
 use Digbly\Core\Facades\PageTemplate;
 use Digbly\Core\Models\Pages\Page;
 use Digbly\Core\Support\PageBlockRenderer;

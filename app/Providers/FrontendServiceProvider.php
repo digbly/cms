@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Support\Frontend\PostPresenter;
-use App\Support\Frontend\SidebarData;
+use App\Support\PostPresenter;
+use App\Support\SidebarData;
 use Digbly\Core\Facades\Customize;
 use Digbly\Core\Facades\PageBlock;
 use Digbly\Core\Facades\PageTemplate;

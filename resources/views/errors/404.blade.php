@@ -1,10 +1,10 @@
 @php
-    $brand = app(\App\Support\Frontend\BrandData::class);
+    $brand = app(\App\Support\BrandData::class);
 
     $siteName = $brand->name();
     $siteLogo = $brand->logoUrl();
     $messages = trans('frontend');
-    $navMenu = app(\App\Support\Frontend\NavigationData::class)->menu('primary');
+    $navMenu = app(\App\Support\NavigationData::class)->menu('primary');
     $sidebarWidgets = [];
 @endphp
 @extends('frontend.layout')

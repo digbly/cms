@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Frontend;
+namespace App\Support;
 
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;

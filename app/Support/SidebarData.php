@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Frontend;
+namespace App\Support;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;

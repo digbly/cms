@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend\Concerns;
+namespace App\Http\Controllers\Concerns;
 
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Blog\Models\Post;

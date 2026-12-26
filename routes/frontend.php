@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\Frontend\CategoryController;
-use App\Http\Controllers\Frontend\CommentController;
-use App\Http\Controllers\Frontend\HomeController;
-use App\Http\Controllers\Frontend\PageController;
-use App\Http\Controllers\Frontend\PostController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PostController;
 use Digbly\Core\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 

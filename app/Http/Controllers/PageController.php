@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers;
 
 use Digbly\Core\Enums\PageStatus;
 use Digbly\Core\Facades\PageTemplate;

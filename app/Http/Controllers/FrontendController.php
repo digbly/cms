@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers;
 
-use App\Support\Frontend\BrandData;
-use App\Support\Frontend\NavigationData;
+use App\Support\BrandData;
+use App\Support\NavigationData;
 use Digbly\Core\Http\Controllers\Controller;
 use Digbly\Core\Support\SidebarRenderer;
 use Illuminate\Contracts\View\View;
