@@ -1,7 +1,7 @@
 # Settings
 
 Application settings are **defined in code** and **stored in the database**. A
-module or theme registers setting definitions once at boot through the
+module or the front end registers setting definitions once at boot through the
 `App\Facades\Setting` facade; the `SettingRepository` reads them back, resolves
 values from the `settings` table (with cache) and exposes typed accessors.
 
@@ -63,7 +63,7 @@ Setting::locale('vi')->get('title');
 The repository resolves values in this order: stored database value → the
 definition's `default` → the provided fallback.
 
-> Note: theme-scoped settings use a different registry and the `theme_setting()`
+> Note: theme settings use a different registry and the `theme_setting()`
 > helper — see [Theme Settings](theme-settings.md).
 
 ## Translatable settings
@@ -105,7 +105,7 @@ media previews, and persists submitted data in a transaction through
 
 ## Conventions
 
-- Define settings in the owning module or theme service provider, never in a
+- Define settings in the owning module or frontend service provider, never in a
   central config file.
 - Always provide `rules()` so the admin request can validate the value.
 - Use `translatable()` only for values that genuinely differ per locale.

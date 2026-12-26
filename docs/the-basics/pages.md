@@ -1,9 +1,9 @@
 # Pages, Templates & Blocks
 
-Themes can build dynamic pages from a template plus a list of **blocks**. A
+The site can build dynamic pages from a template plus a list of **blocks**. A
 `Page` is a translatable content record with a `status` and a `template`; its
 `PageBlock` rows are placed into named **containers** defined by that template
-and rendered by the theme in Blade.
+and rendered in Blade.
 
 ## Page model
 
@@ -29,9 +29,9 @@ writes.
 use App\Facades\PageTemplate;
 
 PageTemplate::make('landing', fn () => [
-    'label' => __('default::messages.page_template_landing'),
+    'label' => __('frontend.page_template_landing'),
     'blocks' => [
-        'content' => __('default::messages.page_container_content'),
+        'content' => __('frontend.page_container_content'),
     ],
 ]);
 ```
@@ -47,8 +47,8 @@ use App\Facades\PageBlock;
 use App\Models\Pages\PageBlock as PageBlockModel;
 
 PageBlock::make('posts', fn () => [
-    'label' => __('default::messages.page_block_posts'),
-    'view' => 'default::components.blocks.posts',   // Blade view used by the theme
+    'label' => __('frontend.page_block_posts'),
+    'view' => 'frontend.components.blocks.posts',   // Blade view used to render
     'data' => fn (PageBlockModel $block, array $data): array => [
         'posts' => $this->presentPosts($this->postsForBlock($data)),
     ],
@@ -62,7 +62,7 @@ PageBlock::make('posts', fn () => [
 | `label` | Shown in the admin block picker. |
 | `form` | Optional Blade form used to edit the block's `data`. |
 | `view` | Blade view rendered for the block. |
-| `component` | Optional frontend component key (kept for backwards compatibility; Blade themes use `view`). |
+| `component` | Optional frontend component key (kept for backwards compatibility; Blade views use `view`). |
 | `data` | Resolver `(PageBlockModel $block, array $data) => array`. |
 
 ## PageBlock model
@@ -73,7 +73,6 @@ PageBlock::make('posts', fn () => [
 $block->page_id;
 $block->block;            // registered block key
 $block->data;             // array cast
-$block->theme;            // owning theme alias
 $block->container;        // template container key
 $block->display_order;
 ```
@@ -88,7 +87,7 @@ container and resolves each one into `{ id, key, label, view, component, data }`
 
 ```php
 $containers = app(PageBlockRenderer::class)->payload($page);
-// ['content' => [ ['id' => ..., 'key' => 'posts', 'view' => 'default::components.blocks.posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
+// ['content' => [ ['id' => ..., 'key' => 'posts', 'view' => 'frontend.components.blocks.posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
 ```
 
 `schema()` on the same service returns the registered block definitions. A theme
@@ -112,33 +111,32 @@ mapping rows for the view. Block editing happens through the customizer
 
 ## Frontend contract
 
-A Blade theme renders each block through its registered `view` or built-in
-dispatcher. The bundled `default` theme uses
-`themes/default/resources/views/components/block-renderer.blade.php`:
+The front end renders each block through its registered `view` or built-in
+dispatcher. The front end uses
+`resources/views/frontend/components/block-renderer.blade.php`:
 
 ```blade
 @foreach ($blocks as $block)
-    @include('default::components.block-renderer', ['block' => $block])
+    @include('frontend.components.block-renderer', ['block' => $block])
 @endforeach
 ```
 
 The renderer includes `$block['view']` when set (passing `['block' => $block, 'data' => $block['data'] ?? []]`),
 otherwise it matches `key`/`component` for the bundled `hero` and `posts` blocks.
-For a `landing` template the theme loops over each container in
+For a `landing` template the page view loops over each container in
 `$template['blocks']`, renders the blocks in `$blocks[$container]` inside a
 wrapper, and falls back to the regular post listing when the homepage has no
 template or no blocks.
 
-The bundled `default` theme ships `hero` and `posts` blocks
+The front end ships `hero` and `posts` blocks
 (`components/blocks/hero.blade.php`, `components/blocks/posts.blade.php`), each
 registered with both `view` and a compatibility `component` key, plus a `landing`
 template exposing a `content` container.
 
 ## Conventions
 
-- Register templates and blocks from the theme provider — they are theme
-  concerns and must disappear when the theme is inactive.
-- Keep block keys in sync with the theme's `BlockRenderer` partials.
+- Register templates and blocks from `FrontendServiceProvider`.
+- Keep block keys in sync with the `block-renderer` partial.
 - Resolve content in the `data` callback (server-side) so payloads stay
   serialisable and views stay simple.
 - Prefer a template + blocks for composed landing pages; use a plain `content`

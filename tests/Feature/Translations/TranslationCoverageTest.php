@@ -52,7 +52,6 @@ class TranslationCoverageTest extends TestCase
         $paths = [
             base_path('resources/views'),
             base_path('modules'),
-            base_path('themes'),
             base_path('app'),
         ];
 

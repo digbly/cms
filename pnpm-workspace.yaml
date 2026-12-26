@@ -1,5 +1,2 @@
-packages:
-    - 'themes/*'
-
 allowBuilds:
     esbuild: true

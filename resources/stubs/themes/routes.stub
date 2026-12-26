@@ -1,7 +1,0 @@
-<?php
-
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', fn () => view('{{ alias }}::pages.home', [
-    'siteName' => config('app.name'),
-]))->name('{{ alias }}.home');

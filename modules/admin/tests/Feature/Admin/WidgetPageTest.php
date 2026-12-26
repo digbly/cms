@@ -3,12 +3,9 @@
 namespace Modules\Admin\Tests\Feature\Admin;
 
 use App\Models\ThemeSidebar;
-use App\Themes\FileRepository;
-use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
-use Themes\Default\Providers\ThemeServiceProvider;
 
 class WidgetPageTest extends TestCase
 {
@@ -21,10 +18,6 @@ class WidgetPageTest extends TestCase
         $this->withoutVite();
         $this->artisan('permission:generate');
 
-        $this->app->register(ThemeServiceProvider::class);
-        $this->app->make(ThemeManager::class)->activate(
-            $this->app->make(FileRepository::class)->findOrFail('Default')
-        );
     }
 
     protected function admin(): User
@@ -47,7 +40,6 @@ class WidgetPageTest extends TestCase
             ->assertViewHas('widgets', fn ($widgets): bool => count($widgets) > 0)
             ->assertViewHas('sidebars', fn ($sidebars): bool => count($sidebars) > 0)
             ->assertViewHas('sidebar_widgets', fn ($sidebarWidgets): bool => is_array($sidebarWidgets))
-            ->assertViewHas('theme', 'default')
             ->assertViewHas('abilities', fn ($abilities): bool => array_key_exists('update', $abilities) && $abilities['update'] === true)
             ->assertSee('id="widgets-editor"', false)
             ->assertSee('Available widgets', false)
@@ -66,7 +58,6 @@ class WidgetPageTest extends TestCase
             'sidebar' => 'sidebar',
             'widget' => 'recent-posts',
             'data' => ['limit' => 4],
-            'theme' => 'default',
             'display_order' => 1,
         ]);
         $item->translateOrNew('en')->label = 'Fresh';
@@ -134,53 +125,6 @@ class WidgetPageTest extends TestCase
         $this->assertSame(1, ThemeSidebar::query()->where('sidebar', 'sidebar')->count());
         $this->assertDatabaseMissing('theme_sidebars', ['widget' => 'categories']);
         $this->assertSame(5, $recent->fresh()->data['limit']);
-    }
-
-    public function test_update_does_not_hijack_widgets_from_another_theme(): void
-    {
-        $foreign = ThemeSidebar::create([
-            'sidebar' => 'sidebar',
-            'widget' => 'recent-posts',
-            'data' => ['limit' => 1],
-            'theme' => 'other',
-            'display_order' => 1,
-        ]);
-
-        $this->actingAs($this->admin(), 'web')
-            ->put($this->base().'/sidebar', [
-                'locale' => 'en',
-                'content' => [
-                    ['id' => $foreign->id, 'widget' => 'recent-posts', 'label' => 'Hijack', 'data' => ['limit' => 9]],
-                ],
-            ])
-            ->assertRedirect();
-
-        $this->assertSame('other', $foreign->fresh()->theme);
-        $this->assertSame(1, $foreign->fresh()->data['limit']);
-        $this->assertSame(2, ThemeSidebar::query()->where('widget', 'recent-posts')->count());
-    }
-
-    public function test_update_claims_legacy_null_theme_widgets_instead_of_duplicating(): void
-    {
-        $legacy = ThemeSidebar::create([
-            'sidebar' => 'sidebar',
-            'widget' => 'recent-posts',
-            'data' => ['limit' => 1],
-            'theme' => null,
-            'display_order' => 1,
-        ]);
-
-        $this->actingAs($this->admin(), 'web')
-            ->put($this->base().'/sidebar', [
-                'locale' => 'en',
-                'content' => [
-                    ['id' => $legacy->id, 'widget' => 'recent-posts', 'label' => 'Legacy', 'data' => ['limit' => 7]],
-                ],
-            ])
-            ->assertRedirect();
-
-        $this->assertSame(1, ThemeSidebar::query()->where('widget', 'recent-posts')->count());
-        $this->assertSame(7, $legacy->fresh()->data['limit']);
     }
 
     public function test_update_rejects_unknown_sidebar(): void

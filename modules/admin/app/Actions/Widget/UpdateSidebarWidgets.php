@@ -18,9 +18,9 @@ class UpdateSidebarWidgets
     /**
      * @param  array<int, array<string, mixed>>  $contents
      */
-    public function handle(string $sidebar, array $contents, string $locale, ?string $theme): void
+    public function handle(string $sidebar, array $contents, string $locale): void
     {
-        DB::transaction(function () use ($sidebar, $contents, $locale, $theme): void {
+        DB::transaction(function () use ($sidebar, $contents, $locale): void {
             $order = 1;
             $keptIds = [];
 
@@ -40,14 +40,12 @@ class UpdateSidebarWidgets
                     'sidebar' => $sidebar,
                     'widget' => $widgetKey,
                     'data' => $content['data'] ?? [],
-                    'theme' => $theme,
                     'display_order' => $order,
                 ];
 
                 $existing = ! empty($content['id'])
                     ? ThemeSidebar::query()
                         ->where('sidebar', $sidebar)
-                        ->where(fn ($query) => $query->where('theme', $theme)->orWhereNull('theme'))
                         ->find($content['id'])
                     : null;
 
@@ -67,7 +65,6 @@ class UpdateSidebarWidgets
 
             ThemeSidebar::query()
                 ->whereSidebar($sidebar)
-                ->where(fn ($query) => $query->where('theme', $theme)->orWhereNull('theme'))
                 ->whereNotIn('id', $keptIds)
                 ->delete();
         });

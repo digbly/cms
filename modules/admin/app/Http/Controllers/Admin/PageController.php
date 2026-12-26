@@ -96,7 +96,7 @@ class PageController extends Controller
 
     /**
      * Sanitize rich-text content against the shared allowlist before storage so
-     * page HTML cannot execute scripts when rendered by the theme.
+     * page HTML cannot execute scripts when rendered publicly.
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>

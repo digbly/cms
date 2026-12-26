@@ -1,18 +1,18 @@
 # Theme Settings & Customizer
 
-Theme settings are application settings that are **scoped to a theme**. They are
-defined in code by the theme's service provider, stored per theme in the
-database, and surfaced to the frontend through the customizer.
+Theme settings hold the appearance options of the public site. They are
+defined in `FrontendServiceProvider`, stored in the `theme_settings` table, and
+edited through the customizer.
 
 There are two collaborating registries:
 
-- **Theme settings** — the typed key/value options a theme reads at runtime.
+- **Theme settings** — the typed key/value options the site reads at runtime.
 - **Customizer** — the panels, sections and controls that let an editor change
   those settings (and page blocks and widgets) from the admin.
 
 ## Theme settings
 
-Register definitions from the theme service provider's `boot()`:
+Register definitions from `FrontendServiceProvider::boot()`:
 
 ```php
 use App\Facades\ThemeSetting;
@@ -24,8 +24,7 @@ ThemeSetting::make('home_page')
 ```
 
 `ThemeSetting::make($key)` returns an `App\Support\Entities\ThemeSetting`
-builder with `label()`, `type()`, `default()`, `showApi()` and `add()`. Because
-theme settings are theme-scoped, there is no `translatable()` and no `rules()` —
+builder with `label()`, `type()`, `default()`, `showApi()` and `add()`. There is no `translatable()` and no `rules()` —
 validation is owned by the customizer request.
 
 ### Reading values
@@ -33,14 +32,14 @@ validation is owned by the customizer request.
 Use the `theme_setting()` helper or the facade:
 
 ```php
-theme_setting('home_page');              // ?string — current theme's value
+theme_setting('home_page');              // ?string — stored value
 theme_setting();                         // the repository instance
 theme_setting('home_page', 'default');   // with fallback
 ```
 
-Values resolve as: stored value for the **active theme** → the definition's
-`default` → the fallback. `ThemeSettingRepository` is keyed by `theme_name()`
-and caches under `theme_settings.configs.<theme>`.
+Values resolve as: stored value → the definition's
+`default` → the fallback. `ThemeSettingRepository` caches
+the stored values under `theme_settings.values`.
 
 The repository also exposes `boolean()`, `integer()`, `float()`, `gets()` and
 `set()` mirroring the application [Settings](settings.md) API.
@@ -51,7 +50,7 @@ theme_setting()->set('home_page', $pageId);
 
 ## Customizer
 
-The customizer is a backend-authored UI tree rendered by the admin. Themes (and
+The customizer is a backend-authored UI tree rendered by the admin. The front end (and
 modules) contribute to it through the `App\Facades\Customize` facade, which
 wraps `App\Support\Customizes\CustomizeRegistry`.
 
@@ -88,7 +87,7 @@ A `Customize` instance holds four ordered collections:
 Controls are created with `new CustomizeControl($key, $args)`. Common args are
 `label`, `section`, `settings`, `type` and `is_theme`. The `type` selects the
 frontend editor widget (`homepage`, `widgets`, `site_identity`, ...); a control
-with `is_theme => true` writes to the active theme's settings, otherwise it
+with `is_theme => true` writes to theme settings, otherwise it
 writes to application settings.
 
 ### Admin integration
@@ -103,7 +102,7 @@ respective actions.
 
 ## Homepage control
 
-The bundled `default` theme pairs a `home_page` theme setting with the
+The front end pairs a `home_page` theme setting with the
 `homepage` control type. The chosen page id is read back by `Page::home()`:
 
 ```php
@@ -120,8 +119,7 @@ public static function home(): ?self
 
 ## Conventions
 
-- Register theme settings and customizer panels from the theme service provider,
-  so a disabled/inactive theme contributes nothing.
-- Route a value to `ThemeSetting` (not `Setting`) when it only makes sense for
-  the active theme, e.g. the homepage selection.
+- Register theme settings and customizer panels from `FrontendServiceProvider`.
+- Route a value to `ThemeSetting` (not `Setting`) when it only concerns
+  the public site appearance, e.g. the homepage selection.
 - Keep control `type` values in sync with the admin customizer frontend.

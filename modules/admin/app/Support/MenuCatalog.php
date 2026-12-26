@@ -9,7 +9,7 @@ use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 
 /**
  * Read model for the menu builder: the content sources ("boxes") a menu can
- * pull items from, the theme locations a menu can be assigned to, and the
+ * pull items from, the locations a menu can be assigned to, and the
  * items available inside a single box.
  */
 class MenuCatalog

@@ -1,10 +1,9 @@
 # Laravel CMS
 
-**A modular, theme-driven CMS platform for Laravel 12 — build once, extend forever.**
+**A modular CMS platform for Laravel 12 — build once, extend forever.**
 
 Ship a full admin panel, a public website, and any feature you can imagine without
-forking a monolith. Features are pluggable modules, presentation is swappable
-themes, and every screen is a server-rendered Blade view enhanced with Alpine.js
+forking a monolith. Features are pluggable modules, and every screen is a server-rendered Blade view enhanced with Alpine.js
 — all wired together by their own auto-discovering registries.
 
 > Laravel 12 · PHP 8.2+ · Blade + Alpine.js · Tailwind CSS 4 · Vite 7
@@ -18,8 +17,8 @@ your will. This one gives you both an opinionated foundation **and** clean seams
 
 - **Drop-in modules** — add a capability as a self-contained package in `modules/`;
   it registers its own routes, migrations, views, translations and admin pages.
-- **Swappable themes** — package an entire front end (Blade views, assets, config,
-  routes, translations) in `themes/` and activate it at runtime.
+- **Blade front end** — the public site (views, routes, widgets, page blocks)
+  lives in the application and is ready to customize.
 - **One Blade shell, many contributors** — the admin is a single server-rendered
   layout where each enabled module contributes its own Blade views and sidebar
   entries. No client-side SPA router or JSON page protocol.
@@ -49,9 +48,8 @@ Turn features on and off from a single registry:
 - **Authentication & identity** — session login, registration, email verification,
   password reset and profile management, plus Google / Facebook / GitHub social
   login via Socialite and Passport for OAuth2 / token infrastructure.
-- **Themes** — full theme packages (`theme.json`, Blade views, assets, translations,
-  config, routes), modelled after `nwidart/laravel-modules`. The bundled
-  `default` theme ships its own Blade + Alpine.js front end.
+- **Front end** — a Blade + Alpine.js public site with widgets, menus, page
+  templates and a customizer.
 - **Blog module** — posts, categories and comments with fully translatable content.
 - **Appearance tools** — pages and page blocks, navigation menus, widgets,
   sidebars and a live customizer. Drag-and-drop powered by SortableJS.
@@ -66,11 +64,9 @@ Turn features on and off from a single registry:
 ### Developer experience
 - **OpenAPI schema annotations** — API resources and form requests annotated for
   `darkaonline/l5-swagger`.
-- **Codegen scaffolding** — module and theme generators to skip the boilerplate.
-- **Theme CLI** — `make`, `enable`, `disable`, `list`, `build` and `publish`
-  commands for the full theme lifecycle.
-- **Helper functions** — `theme()`, `theme_setting()`, `theme_asset()`,
-  `admin_url()` and friends to keep module/theme code terse.
+- **Codegen scaffolding** — module generators to skip the boilerplate.
+- **Helper functions** — `theme_setting()`, `home_url()`,
+  `admin_url()` and friends to keep module code terse.
 
 ---
 
@@ -99,13 +95,10 @@ php artisan migrate --seed
 # 4. Generate the permissions registry
 php artisan permission:generate
 
-# 5. Install front-end dependencies (root and themes share one node_modules
-#    via pnpm workspaces) and build the admin Blade assets (CSS + Alpine.js)
+# 5. Install front-end dependencies and build the admin and public
+#    assets (CSS + Alpine.js)
 pnpm install
 pnpm run build
-
-# 6. Build the default theme front end
-php artisan theme:build default
 ```
 
 Then start the application:
@@ -129,13 +122,6 @@ Run the server, queue listener and Vite dev server together:
 composer dev
 ```
 
-To hot-reload the public theme as well, run its own Vite server in another
-terminal:
-
-```bash
-php artisan theme:build default --dev
-```
-
 ---
 
 ## Project structure
@@ -143,8 +129,7 @@ php artisan theme:build default --dev
 ```
 app/            Core application code and support helpers
 modules/        Pluggable features (Admin, Auth, Blog, …)
-themes/         Swappable front ends (default, …)
-docs/           In-depth guides for the basics, modules and themes
+docs/           In-depth guides for the basics, modules and the front end
 ```
 
 ---
@@ -169,15 +154,11 @@ docs/           In-depth guides for the basics, modules and themes
 - [Helpers](docs/modules/helpers.md)
 - [Commands](docs/modules/commands.md)
 
-**Themes**
-- [Information](docs/themes/information.md)
-- [Asset Compilation](docs/themes/assets.md)
-- [Theme Commands](docs/themes/commands.md)
-- [Theme Helpers](docs/themes/helpers.md)
-- [Theme Configs](docs/themes/settings.md)
-- [Nav Menus](docs/themes/menus.md)
-- [Templates & Blocks](docs/themes/templates.md)
-- [Widgets](docs/themes/widgets.md)
+**Frontend**
+- [Structure](docs/frontend/structure.md)
+- [Nav Menus](docs/frontend/menus.md)
+- [Templates & Blocks](docs/frontend/templates.md)
+- [Widgets](docs/frontend/widgets.md)
 
 ---
 

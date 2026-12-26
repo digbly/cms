@@ -10,8 +10,8 @@ use Modules\Admin\Http\Resources\SidebarWidgetResource;
 use Modules\Admin\Http\Resources\WidgetResource;
 
 /**
- * Read model for the widget manager: the widgets available for the active
- * theme, the sidebars they can be attached to, and the current assignments.
+ * Read model for the widget manager: the widgets available on the
+ * site, the sidebars they can be attached to, and the current assignments.
  */
 class WidgetCatalog
 {
@@ -20,8 +20,7 @@ class WidgetCatalog
      *     widgets: array<int, array<string, mixed>>,
      *     sidebars: array<int, array<string, mixed>>,
      *     sidebar_widgets: array<string, array<int, array<string, mixed>>>,
-     *     locale: string,
-     *     theme: string|null
+     *     locale: string
      * }
      */
     public function payload(): array
@@ -63,7 +62,6 @@ class WidgetCatalog
             'sidebars' => SidebarResource::collection($sidebars)->resolve(),
             'sidebar_widgets' => $sidebarWidgets->all(),
             'locale' => app()->getLocale(),
-            'theme' => theme_name(),
         ];
     }
 }

@@ -45,8 +45,8 @@ browser.
 - Read them in Blade with `__('admin.nav.dashboard')`,
   `__('admin_auth.login.emailLabel')`, `__('blog.posts.title')` or
   `__('common.shell.viewSite')`.
-- Theme strings live in `themes/<theme>/resources/lang/{en,vi}/messages.php`
-  and are read through the theme namespace, e.g. `__('default::messages.latest_posts')`.
+- Front end strings live in `resources/lang/{en,vi}/frontend.php`
+  and are read with, e.g. `__('frontend.latest_posts')`.
 
 Prefer `__()` for strings that exist in the language files. When a view reuses
 a key that may not exist in every locale yet, `trans_or('admin.some.key', 'English fallback')`
@@ -78,7 +78,7 @@ build per-language tabs.
 | `admin` | `modules/admin/resources/lang/{en,vi}/admin.php` (also holds backend menu labels) |
 | `admin_auth` | `modules/auth/resources/lang/{en,vi}/admin_auth.php` |
 | `blog` | `modules/blog/resources/lang/{en,vi}/blog.php` |
-| `default::messages` | `themes/default/resources/lang/{en,vi}/messages.php` |
+| `frontend` | `resources/lang/{en,vi}/frontend.php` |
 
 Do **not** hardcode user-facing strings in Blade; add them to the owning
 language file (both `en` and `vi` where practical) and reference them with `__()`.

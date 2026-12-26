@@ -12,7 +12,7 @@ trait SyncsTranslations
      * no longer present in the payload.
      *
      * Rich-text `content` is sanitized against an allowlist before storage so
-     * stored markup cannot execute scripts when rendered by the theme.
+     * stored markup cannot execute scripts when rendered publicly.
      *
      * @param  array<int, array<string, mixed>>  $translations
      */

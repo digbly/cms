@@ -84,7 +84,7 @@ class AdminServiceProvider extends ModuleServiceProvider
     /**
      * Register the navigation menu locations a menu can be assigned to.
      *
-     * These live here rather than in the theme because the admin API must
+     * These live here rather than in the front end because the admin API must
      * expose them even when no theme is booted for the current request. Themes
      * may register additional locations through the same facade.
      */

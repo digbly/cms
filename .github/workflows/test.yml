@@ -83,6 +83,3 @@ jobs:
 
     - name: Build assets
       run: pnpm run build
-
-    - name: Build default theme assets
-      run: pnpm --dir themes/default run build

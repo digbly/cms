@@ -3,12 +3,9 @@
 namespace Modules\Admin\Tests\Feature\Admin;
 
 use App\Models\Pages\Page;
-use App\Themes\FileRepository;
-use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
-use Themes\Default\Providers\ThemeServiceProvider;
 
 class CustomizePageTest extends TestCase
 {
@@ -21,10 +18,6 @@ class CustomizePageTest extends TestCase
         $this->withoutVite();
         $this->artisan('permission:generate');
 
-        $this->app->register(ThemeServiceProvider::class);
-        $this->app->make(ThemeManager::class)->activate(
-            $this->app->make(FileRepository::class)->findOrFail('Default')
-        );
     }
 
     protected function admin(): User
@@ -67,8 +60,7 @@ class CustomizePageTest extends TestCase
             ->assertViewHas('widgets')
             ->assertViewHas('sidebars')
             ->assertViewHas('sidebarWidgets')
-            ->assertViewHas('abilities', fn (array $abilities) => array_key_exists('update', $abilities))
-            ->assertViewHas('theme', 'default');
+            ->assertViewHas('abilities', fn (array $abilities) => array_key_exists('update', $abilities));
     }
 
     public function test_super_admin_can_save_settings_blocks_and_widgets(): void

@@ -11,7 +11,6 @@
             'widgets' => $widgets,
             'sidebars' => $sidebars,
             'sidebarWidgets' => $sidebarWidgets,
-            'theme' => $theme ?? null,
             'locale' => $locale ?? app()->getLocale(),
             'canUpdate' => $canUpdate,
             'updateUrls' => collect($sidebars)
@@ -28,7 +27,7 @@
     <div class="mb-6">
         <h1 class="truncate text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{{ $title }}</h1>
         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {{ trans_or('admin.widgets.subtitle', 'Manage the widgets displayed in your theme sidebars.') }}
+            {{ trans_or('admin.widgets.subtitle', 'Manage the widgets displayed in your site sidebars.') }}
         </p>
     </div>
 
@@ -39,7 +38,7 @@
             const config = @js($widgetEditorConfig);
             const generateTempKey = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
             const normalize = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-            const limitForms = ['default::recentposts', 'default::popularposts'];
+            const limitForms = ['recentposts', 'popularposts'];
             const toNumber = (value, fallback) => {
                 const parsed = Number(value);
 
@@ -71,7 +70,6 @@
             return {
                 widgets: config.widgets ?? [],
                 sidebars: config.sidebars ?? [],
-                theme: config.theme ?? null,
                 locale: config.locale ?? 'en',
                 canUpdate: !!config.canUpdate,
                 updateUrls: config.updateUrls ?? {},
@@ -137,9 +135,7 @@
                 },
 
                 hasLimit(item) {
-                    const key = normalize(this.theme ?? '') + '::' + normalize(item.widget);
-
-                    return limitForms.includes(key);
+                    return limitForms.includes(normalize(item.widget));
                 },
 
                 limitValue(item) {
@@ -255,7 +251,7 @@
                 <div class="space-y-3 p-4">
                     @if (count($widgets) === 0)
                         <p class="text-sm text-slate-500 dark:text-slate-400">
-                            {{ trans_or('admin.widgets.noWidgets', 'No widgets are registered for the active theme.') }}
+                            {{ trans_or('admin.widgets.noWidgets', 'No widgets are registered yet.') }}
                         </p>
                     @endif
 

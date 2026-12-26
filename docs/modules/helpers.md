@@ -1,6 +1,6 @@
 # Modules — Helpers
 
-Blade/Alpine helpers shared by every admin page (and available to theme front
+Blade/Alpine helpers shared by every admin page (and available to front
 ends), plus the PHP helpers modules commonly use.
 
 ## Frontend helpers
@@ -54,11 +54,7 @@ From `app/Support/helpers.php`:
 | `admin_url(?string $uri = null)` | Builds a URL under the admin prefix. |
 | `home_url(?string $uri = null, ?string $locale = null)` | Builds a public-site URL, honouring `multiple_language` prefix mode. |
 | `trans_or(string $key, string $fallback = '')` | Translates a key, returning the literal fallback only when the key is missing. |
-| `theme()` | The active `App\Themes\Theme`, or `null`. |
-| `theme_name()` | The active theme alias (falls back to `themes.default`). |
 | `theme_setting(?string $key, $default)` | A [theme setting](../the-basics/theme-settings.md). |
-| `theme_path(string $theme, string $path = '')` | Absolute path inside a theme. |
-| `theme_asset(string $asset, ?string $theme)` | URL to a published theme asset. |
 | `is_json(mixed $value)` | Whether a string is valid JSON. |
 
 Module code also has `module_path($name, $path)` from
@@ -66,5 +62,4 @@ Module code also has `module_path($name, $path)` from
 
 ## See also
 
-- [Theme Helpers](../themes/helpers.md)
 - [Information](information.md)

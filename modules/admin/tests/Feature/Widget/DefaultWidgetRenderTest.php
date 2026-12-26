@@ -3,12 +3,9 @@
 namespace Modules\Admin\Tests\Feature\Widget;
 
 use App\Models\ThemeSidebar;
-use App\Themes\FileRepository;
-use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Admin\Tests\TestCase;
 use Modules\Blog\Models\Post;
-use Themes\Default\Providers\ThemeServiceProvider;
 
 class DefaultWidgetRenderTest extends TestCase
 {
@@ -20,10 +17,6 @@ class DefaultWidgetRenderTest extends TestCase
 
         $this->withoutVite();
 
-        $this->app->register(ThemeServiceProvider::class);
-        $this->app->make(ThemeManager::class)->activate(
-            $this->app->make(FileRepository::class)->findOrFail('Default')
-        );
     }
 
     protected function makePost(string $title, string $slug): Post
@@ -44,7 +37,6 @@ class DefaultWidgetRenderTest extends TestCase
             'sidebar' => 'sidebar',
             'widget' => 'recent-posts',
             'data' => $data,
-            'theme' => 'default',
             'display_order' => 1,
         ]);
 
@@ -64,7 +56,7 @@ class DefaultWidgetRenderTest extends TestCase
             ->assertOk()
             ->assertSee('Fresh news')
             ->assertSee('Newest article')
-            ->assertViewIs('default::pages.home')
+            ->assertViewIs('frontend.pages.home')
             ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 1)
             ->assertViewHas('sidebarWidgets.0.label', 'Fresh news')
             ->assertViewHas('sidebarWidgets.0.data.posts', fn ($posts) => count($posts) === 2);
@@ -80,7 +72,7 @@ class DefaultWidgetRenderTest extends TestCase
             ->assertSee('Recent posts')
             ->assertSee('Popular posts')
             ->assertSee('Default article')
-            ->assertViewIs('default::pages.home')
+            ->assertViewIs('frontend.pages.home')
             ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 3)
             ->assertViewHas('sidebarWidgets.0.label', 'Categories')
             ->assertViewHas('sidebarWidgets.1.label', 'Recent posts')

@@ -34,5 +34,4 @@ vendor/bin/pint                         # Format PHP (PSR-12)
 
 ## See also
 
-- [Theme Commands](../themes/commands.md)
 - [Make CRUD](crud.md)

@@ -192,25 +192,6 @@ importers:
         specifier: ^7.0.7
         version: 7.3.8(jiti@2.7.0)(lightningcss@1.32.0)
 
-  themes/default:
-    dependencies:
-      alpinejs:
-        specifier: ^3.17.6
-        version: 3.17.6
-    devDependencies:
-      '@tailwindcss/vite':
-        specifier: ^4.0.0
-        version: 4.3.3(vite@7.3.8(jiti@2.7.0)(lightningcss@1.32.0))
-      laravel-vite-plugin:
-        specifier: ^2.0.0
-        version: 2.1.0(vite@7.3.8(jiti@2.7.0)(lightningcss@1.32.0))
-      tailwindcss:
-        specifier: ^4.0.0
-        version: 4.3.3
-      vite:
-        specifier: ^7.0.7
-        version: 7.3.8(jiti@2.7.0)(lightningcss@1.32.0)
-
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':

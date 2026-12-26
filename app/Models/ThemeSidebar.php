@@ -18,7 +18,6 @@ class ThemeSidebar extends Model implements TranslatableContract
         'sidebar',
         'widget',
         'data',
-        'theme',
         'display_order',
     ];
 

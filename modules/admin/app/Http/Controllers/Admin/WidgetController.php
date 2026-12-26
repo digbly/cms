@@ -36,7 +36,6 @@ class WidgetController extends Controller
             $sidebar,
             $request->input('content', []),
             $request->validated('locale') ?? app()->getLocale(),
-            theme_name(),
         );
 
         return back()->with('success', __('admin.widgets.notices.saved'));

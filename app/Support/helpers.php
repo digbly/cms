@@ -2,9 +2,6 @@
 
 use App\Contracts\Setting as SettingContract;
 use App\Contracts\ThemeSetting as ThemeSettingContract;
-use App\Themes\FileRepository;
-use App\Themes\Theme;
-use App\Themes\ThemeManager;
 
 if (! function_exists('trans_or')) {
     /**
@@ -35,32 +32,6 @@ if (! function_exists('is_json')) {
     }
 }
 
-if (! function_exists('theme')) {
-    function theme(): ?Theme
-    {
-        if (! app()->bound(ThemeManager::class)) {
-            return null;
-        }
-
-        return app(ThemeManager::class)->current();
-    }
-}
-
-if (! function_exists('theme_name')) {
-    function theme_name(): ?string
-    {
-        if (app()->bound(ThemeManager::class)) {
-            $name = app(ThemeManager::class)->name();
-
-            if ($name !== null) {
-                return $name;
-            }
-        }
-
-        return config('themes.default');
-    }
-}
-
 if (! function_exists('theme_setting')) {
     /**
      * Get a theme setting value, or the theme setting repository when called
@@ -76,17 +47,6 @@ if (! function_exists('theme_setting')) {
     }
 }
 
-if (! function_exists('theme_path')) {
-    function theme_path(string $theme, string $path = ''): string
-    {
-        $base = app()->bound(FileRepository::class)
-            ? app(FileRepository::class)->getThemePath($theme)
-            : config('themes.paths.themes').'/'.$theme;
-
-        return $path !== '' ? $base.'/'.ltrim($path, '/') : $base;
-    }
-}
-
 if (! function_exists('admin_url')) {
     function admin_url(?string $uri = null): string
     {
@@ -96,15 +56,6 @@ if (! function_exists('admin_url')) {
         );
 
         return url(implode('/', $segments));
-    }
-}
-
-if (! function_exists('theme_asset')) {
-    function theme_asset(string $asset, ?string $theme = null): string
-    {
-        $theme ??= theme_name();
-
-        return asset(trim(config('themes.paths.assets_url', 'themes'), '/').'/'.$theme.'/'.ltrim($asset, '/'));
     }
 }
 

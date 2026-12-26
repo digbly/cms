@@ -2,8 +2,8 @@
 
 use App\Modules\ModulesServiceProvider;
 use App\Providers\AppServiceProvider;
+use App\Providers\FrontendServiceProvider;
 use App\Providers\PermissionServiceProvider;
-use App\Themes\ThemesServiceProvider;
 use Modules\Admin\Providers\AdminServiceProvider;
 use Modules\Auth\Providers\AuthServiceProvider;
 
@@ -17,5 +17,7 @@ return [
     AuthServiceProvider::class,
 
     PermissionServiceProvider::class,
-    ThemesServiceProvider::class,
+
+    // Registered last so the catch-all page route never shadows other routes.
+    FrontendServiceProvider::class,
 ];

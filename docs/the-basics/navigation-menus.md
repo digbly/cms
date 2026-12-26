@@ -29,7 +29,7 @@ Menu ───┴── MenuItem (tree: parent_id, display_order)
 ## Locations
 
 Register the locations a menu can be assigned to. The `Admin` module registers
-`primary` and `footer`; themes may add more through the same facade.
+`primary` and `footer`; the front end may add more through the same facade.
 
 ```php
 use App\Facades\NavMenu;
@@ -97,7 +97,7 @@ selected menu id and the user's `abilities`. Updates run through
 
 ## Rendering
 
-Themes read the assigned menu and resolve its URL tree. Fetch items with the
+The front end reads the assigned menu and resolve its URL tree. Fetch items with the
 eager-loading scope on the model:
 
 ```php
@@ -110,11 +110,11 @@ expose a `getUrl()` method so the menu can derive the URL without storing it.
 
 ## Conventions
 
-- Register locations and boxes from the owning module/theme provider so they
+- Register locations and boxes from the owning module or frontend provider so they
   only exist while that package is enabled.
 - Give every linkable model a `getUrl()` method to make it usable as a menu
   item.
 - Translatable models are matched on their `translations` relation using the
   box's `field`, so keep that field a translated attribute.
-- Do not hard-code a location in a theme; read the menu assigned to it from
+- Do not hard-code a location in a view; read the menu assigned to it from
   `nav_location`.

@@ -4,7 +4,7 @@ The public site exposes an XML sitemap built on `spatie/laravel-sitemap`. A
 single **sitemap index** (`sitemap.xml`) points at one sub-sitemap per content
 source, so the index stays small even when a provider holds thousands of rows.
 
-Content sources are **registered in code** by the owning module or theme through
+Content sources are **registered in code** by the owning module or the front end through
 the `App\Facades\Sitemap` facade, and each source is an Eloquent model that
 implements the `App\Contracts\Sitemapable` interface.
 

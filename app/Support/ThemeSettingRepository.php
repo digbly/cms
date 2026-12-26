@@ -70,10 +70,7 @@ class ThemeSettingRepository implements ThemeSettingContract
     public function set(string $key, mixed $value = null): ThemeSettingModel
     {
         $model = ThemeSettingModel::updateOrCreate(
-            [
-                'code' => $key,
-                'theme' => theme_name(),
-            ],
+            ['code' => $key],
             [
                 'value' => $value,
             ]
@@ -146,7 +143,7 @@ class ThemeSettingRepository implements ThemeSettingContract
 
     protected function cacheKey(): string
     {
-        return sprintf('theme_settings.configs.%s', theme_name() ?? 'default');
+        return 'theme_settings.values';
     }
 
     protected function flushCache(): void

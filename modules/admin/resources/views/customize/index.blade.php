@@ -57,7 +57,6 @@
         'widgetDefinitions' => $widgetDefinitions,
         'sidebarDefinitions' => $sidebarDefinitions,
         'previewUrl' => $previewUrl ?? null,
-        'theme' => $theme ?? null,
         'routes' => [
             'update' => route('admin.customize.update'),
             'pageBlocks' => route('admin.customize.page-blocks', ['page' => '__PAGE__']),

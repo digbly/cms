@@ -2,20 +2,16 @@
 
 namespace App\Models;
 
-use App\Traits\HasThemeField;
 use Illuminate\Database\Eloquent\Model;
 
 class ThemeSetting extends Model
 {
-    use HasThemeField;
-
     public $timestamps = false;
 
     protected $table = 'theme_settings';
 
     protected $fillable = [
         'code',
-        'theme',
         'value',
     ];
 

@@ -136,7 +136,7 @@ class UpdateCustomize
                 continue;
             }
 
-            app(UpdateSidebarWidgets::class)->handle($sidebarKey, $contents, $locale, theme_name());
+            app(UpdateSidebarWidgets::class)->handle($sidebarKey, $contents, $locale);
         }
     }
 }

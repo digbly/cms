@@ -54,7 +54,6 @@ class CustomizeCatalog
             'availableBlocks' => $this->availableBlocksPayload(),
             'homePageBlocks' => $homePageId ? $this->pageBlocksPayload((string) $homePageId) : [],
             'previewUrl' => url('/'),
-            'theme' => theme_name(),
         ];
     }
 
@@ -78,8 +77,7 @@ class CustomizeCatalog
      *     widgets: array<int, array<string, mixed>>,
      *     sidebars: array<int, array<string, mixed>>,
      *     sidebarWidgets: array<string, array<int, array<string, mixed>>>,
-     *     locale: string,
-     *     theme: string|null
+     *     locale: string
      * }
      */
     public function widgets(): array
@@ -91,7 +89,6 @@ class CustomizeCatalog
             'sidebars' => $payload['sidebars'],
             'sidebarWidgets' => $payload['sidebar_widgets'],
             'locale' => $payload['locale'],
-            'theme' => $payload['theme'],
         ];
     }
 

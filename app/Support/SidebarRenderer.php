@@ -12,17 +12,17 @@ class SidebarRenderer
     public function __construct(protected WidgetContract $widgets) {}
 
     /**
-     * Render the widgets attached to a sidebar as HTML for Blade themes.
+     * Render the widgets attached to a sidebar as HTML for Blade views.
      *
      * When nothing has been configured yet, every widget registered for the
-     * sidebar is rendered with its default settings so the theme keeps working
+     * sidebar is rendered with its default settings so the site keeps working
      * out of the box.
      *
      * @return array<int, array{key: string, label: string, html: string}>
      */
-    public function render(string $sidebar, ?string $theme = null): array
+    public function render(string $sidebar): array
     {
-        return $this->ordered($sidebar, $theme)
+        return $this->ordered($sidebar)
             ->filter(fn (array $item) => $item['widget']->view !== null)
             ->map(fn (array $item) => [
                 'key' => $item['widget']->getKey(),
@@ -35,13 +35,13 @@ class SidebarRenderer
 
     /**
      * Resolve the widgets attached to a sidebar into renderable data instead of
-     * pre-rendered HTML, for Blade themes that render each widget themselves.
+     * pre-rendered HTML, for Blade views that render each widget themselves.
      *
      * @return array<int, array{key: string, label: string, component: string|null, view: string|null, data: array<string, mixed>}>
      */
-    public function payload(string $sidebar, ?string $theme = null): array
+    public function payload(string $sidebar): array
     {
-        return $this->ordered($sidebar, $theme)
+        return $this->ordered($sidebar)
             ->filter(fn (array $item) => $item['widget']->component !== null || $item['widget']->view !== null)
             ->map(fn (array $item) => $item['widget']->resolve($item['sidebar']))
             ->values()
@@ -49,14 +49,14 @@ class SidebarRenderer
     }
 
     /**
-     * The configured widgets for a sidebar (or the theme defaults when none are
+     * The configured widgets for a sidebar (or the defaults when none are
      * configured), paired with their registered widget definition.
      *
      * @return Collection<int, array{sidebar: ThemeSidebar, widget: Widget}>
      */
-    protected function ordered(string $sidebar, ?string $theme): Collection
+    protected function ordered(string $sidebar): Collection
     {
-        $items = $this->configured($sidebar, $theme ?? theme_name());
+        $items = $this->configured($sidebar);
 
         if ($items->isEmpty()) {
             $items = $this->defaults($sidebar);
@@ -75,16 +75,10 @@ class SidebarRenderer
     /**
      * @return Collection<int, ThemeSidebar>
      */
-    protected function configured(string $sidebar, ?string $theme): Collection
+    protected function configured(string $sidebar): Collection
     {
         return ThemeSidebar::query()
             ->whereSidebar($sidebar)
-            ->when(
-                $theme !== null,
-                fn ($query) => $query->where(
-                    fn ($query) => $query->where('theme', $theme)->orWhereNull('theme')
-                )
-            )
             ->with('translations')
             ->ordered()
             ->get();
