@@ -99,12 +99,12 @@ php artisan migrate --seed
 # 4. Generate the permissions registry
 php artisan permission:generate
 
-# 5. Build the admin Blade front end (CSS + Alpine.js)
+# 5. Install front-end dependencies (root and themes share one node_modules
+#    via npm workspaces) and build the admin Blade assets (CSS + Alpine.js)
 npm install
 npm run build
 
-# 6. Install the default theme's dependencies and build its front end
-cd themes/default && npm install && cd ../..
+# 6. Build the default theme front end
 php artisan theme:build default
 ```
 

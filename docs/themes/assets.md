@@ -53,9 +53,13 @@ Vite, place them under `resources/assets` and reference them with
 ## Production build
 
 ```bash
-cd themes/default && npm install
+npm install                            # at the project root, covers all themes
 php artisan theme:build default
 ```
+
+Themes are npm workspaces (`themes/*` in the root `package.json`), so their
+dependencies are installed into the root `node_modules`. Run `npm install` again
+after adding or removing a theme. Each `package.json` `name` must be unique.
 
 Run the theme build after changing theme Blade views or Tailwind classes so the
 compiled CSS includes the new utilities.

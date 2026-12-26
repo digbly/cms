@@ -1,6 +1,9 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
+    "workspaces": [
+        "themes/*"
+    ],
     "type": "module",
     "scripts": {
         "build": "vite build",
