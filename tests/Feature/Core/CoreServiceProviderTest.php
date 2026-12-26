@@ -40,7 +40,7 @@ class CoreServiceProviderTest extends TestCase
             'menuable_id' => (string) Str::uuid(),
         ]);
 
-        $migration = require base_path('packages/core/database/migrations/2026_12_26_000100_rename_core_model_morph_types.php');
+        $migration = require base_path('vendor/digbly/core/database/migrations/2026_12_26_000100_rename_core_model_morph_types.php');
         $migration->up();
 
         $this->assertSame(Page::class, DB::table('menu_items')->where('id', $id)->value('menuable_type'));

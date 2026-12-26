@@ -26,7 +26,7 @@ resolved in PHP before the page reaches the browser:
   `<x-ui.checkbox>`, `<x-ui.card>`, `<x-ui.alert>`, `<x-ui.badge>`,
   `<x-ui.modal>`, `<x-ui.pagination>`, `<x-ui.rich-text-editor>`,
   `<x-ui.theme-toggle>` and `<x-admin::media-field>`. Read the component file
-  under `packages/core/resources/shared/views/components/ui/` before using it.
+  under `vendor/digbly/core/resources/shared/views/components/ui/` before using it.
 - `window.openMediaPicker(callback)` opens the shared media library modal and
   calls `callback(item)` with the selected MediaResource payload
   (`id`, `url`, `thumb_url`, `title`, `alt`, `file_name`, `is_image`).
@@ -35,20 +35,19 @@ resolved in PHP before the page reaches the browser:
 - Client-side behaviour uses Alpine.js (`x-data`, `x-show`, `x-model`, `@click`,
   `@submit.prevent`, ...) and SortableJS (`window.Sortable`) where drag-and-drop
   is needed. Register reusable Alpine components with `Alpine.data('name', ...)`
-  from `packages/core/resources/assets/js/admin.js` or a module imported by it; page-specific state can
+  from the core's `resources/assets/js/admin.js` or a module imported by it; page-specific state can
   stay inline in the Blade view.
 - Icons are `<i data-lucide="pencil" class="h-4 w-4"></i>` placeholders. Add new
-  icons to `packages/core/resources/assets/js/icons.js`; unknown names fall back to a circle. Keep
+  icons to the core's `resources/assets/js/icons.js`; unknown names fall back to a circle. Keep
   placeholders inside stable wrappers — never on an `x-if`/`x-for` root or as
   the direct carrier of Alpine directives.
 
-After changing core views or assets, rebuild with `pnpm run build` inside
-`packages/core` and republish with
-`php artisan vendor:publish --tag=core-assets --force`.
+Core views and assets are changed in the `digbly/cms-core` repository; see
+[Assets](../frontend/structure.md#assets).
 
 ## PHP helpers
 
-From `packages/core/src/Support/helpers.php`:
+From `vendor/digbly/core/src/Support/helpers.php`:
 
 | Helper | Description |
 | --- | --- |

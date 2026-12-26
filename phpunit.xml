@@ -12,16 +12,15 @@
             <directory>tests/Feature</directory>
         </testsuite>
         <testsuite name="AdminModule">
-            <directory>packages/core/tests/App/Admin</directory>
+            <directory>tests/Admin</directory>
         </testsuite>
         <testsuite name="BlogModule">
-            <directory>packages/core/tests/App/Blog</directory>
+            <directory>tests/Blog</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
             <directory>app</directory>
-            <directory>packages/core/src</directory>
         </include>
     </source>
     <php>

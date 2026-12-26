@@ -106,7 +106,7 @@ The front end pairs a `home_page` theme setting with the
 `homepage` control type. The chosen page id is read back by `Page::home()`:
 
 ```php
-// packages/core/src/Models/Pages/Page.php
+// vendor/digbly/core/src/Models/Pages/Page.php
 public static function home(): ?self
 {
     if ($homeId = theme_setting('home_page')) {

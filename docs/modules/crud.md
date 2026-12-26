@@ -134,7 +134,7 @@ existing admin and blog modules.
 
 Admin pages load the CSS and JS built by `digbly/core`, so there is no build step
 for a module. That build only contains the Tailwind classes and Lucide icons used
-inside `packages/core`: stick to the `<x-ui.*>` components, or add the missing
+inside `digbly/core`: stick to the `<x-ui.*>` components, or add the missing
 class or icon to the core and rebuild it (see
 [Assets](../frontend/structure.md#assets)).
 

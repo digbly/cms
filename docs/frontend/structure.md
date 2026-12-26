@@ -32,14 +32,13 @@ pnpm run dev     # dev server with hot reload
 pnpm run build   # production build into public/build
 ```
 
-The admin assets are built and shipped by `digbly/core`:
+The admin assets are built and shipped by `digbly/core`. Change them in the
+[digbly/cms-core](https://github.com/digbly/cms-core) repository, run
+`pnpm install && pnpm run build` there and commit the result in `public/`. Then
+pull it into the application:
 
 ```bash
-cd packages/core
-pnpm install
-pnpm run build   # or `pnpm run watch`, into packages/core/public
-cd ../..
-php artisan vendor:publish --tag=core-assets --force
+composer update digbly/core   # also republishes public/vendor/core
 ```
 
 `resources/css/frontend.css` only scans `resources/views/frontend` and

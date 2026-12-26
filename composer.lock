@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "98f251dc2cd9d5a95d76bd7bc66073bb",
+    "content-hash": "70245aedba2339b9e77de1a665e6899d",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -522,10 +522,16 @@
         {
             "name": "digbly/core",
             "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/digbly/cms-core.git",
+                "reference": "8e33e39673290df5ddc37b5c952eeb09616694f1"
+            },
             "dist": {
-                "type": "path",
-                "url": "packages/core",
-                "reference": "d1a7a55a9a54fd5847ed7e2c2761eefebd3593ea"
+                "type": "zip",
+                "url": "https://api.github.com/repos/digbly/cms-core/zipball/8e33e39673290df5ddc37b5c952eeb09616694f1",
+                "reference": "8e33e39673290df5ddc37b5c952eeb09616694f1",
+                "shasum": ""
             },
             "require": {
                 "astrotomic/laravel-translatable": "^11.17",
@@ -546,6 +552,7 @@
                 "orchestra/testbench": "^10.0",
                 "phpunit/phpunit": "^11.5.50"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -558,37 +565,25 @@
                 }
             },
             "autoload": {
+                "files": [
+                    "src/Support/helpers.php"
+                ],
                 "psr-4": {
                     "Digbly\\Core\\": "src/",
                     "Digbly\\Core\\Database\\Factories\\": "database/factories/"
-                },
-                "files": [
-                    "src/Support/helpers.php"
-                ]
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Digbly\\Core\\Tests\\": "tests/"
                 }
             },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "lint": [
-                    "pint"
-                ],
-                "lint:test": [
-                    "pint --test"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Core of Digbly CMS: module loader, registries, facades and shared models.",
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/digbly/cms-core/issues",
+                "source": "https://github.com/digbly/cms-core/tree/main"
+            },
+            "time": "2026-12-26T09:43:05+00:00",
+            "published-time": "2026-12-26T09:48:02+00:00"
         },
         {
             "name": "doctrine/dbal",

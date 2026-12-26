@@ -14,12 +14,12 @@ Modular CMS on Laravel 12 (PHP 8.2+). Both the admin panel and the public site a
 composer setup                 # install, .env, key, migrate
 php artisan migrate --seed     # seeds test@example.com / password plus demo site content
 php artisan permission:generate
-pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin assets ship with packages/core
+pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin assets ship with digbly/core
 composer dev                   # serve + queue listener + Vite dev server
 
 php artisan test                                        # all suites
 php artisan test --testsuite=AdminModule                # Unit | Feature | AdminModule | BlogModule
-php artisan test packages/core/tests/App/Admin/Feature/Admin/PagePageTest.php
+php artisan test tests/Admin/Feature/Admin/PagePageTest.php
 php artisan test --filter=test_super_admin_can_view_pages
 
 vendor/bin/pint {path}         # CI runs `vendor/bin/pint --test` on the whole repo
@@ -33,11 +33,11 @@ A new module that ships tests needs its own `<testsuite>` in `phpunit.xml`, othe
 
 ### Core package
 
-Shared code lives in `packages/core` (`digbly/core`, namespace `Digbly\Core\`): module loader, registries, facades, shared models, core migrations and config, plus the built-in Admin, Auth and Blog features. It is a separate git repository that this one ignores, installed through a Composer path repository. `app/` only holds application wiring and the public site. Core code must not depend on `App\` or `Modules\` (built-in views still use the host's `<x-ui.*>` components and Vite entries). To override a core config file, run `php artisan vendor:publish --tag=core-config`.
+Shared code lives in the `digbly/core` package ( namespace `Digbly\Core\`): module loader, registries, facades, shared models, core migrations and config, plus the built-in Admin, Auth and Blog features. Its source is the separate `digbly/cms-core` repository; this one installs it from Packagist (`dev-main`) into `vendor/digbly/core`, so change core code there, not in `vendor`, then run `composer update digbly/core`. `app/` only holds application wiring and the public site. Core code must not depend on `App\` or `Modules\` (built-in views still use the host's `<x-ui.*>` components and Vite entries). To override a core config file, run `php artisan vendor:publish --tag=core-config`.
 
 ### Built-in features
 
-Admin, Auth and Blog are always on and live in the core package: code in `src/{Admin,Auth,Blog}` (`Digbly\Core\<Feature>\`), views and lang in `resources/{admin,auth,blog}`, routes in `routes/{admin,auth,blog}.php`, migrations in `database/migrations`. `CoreServiceProvider` registers their providers and permissions. View namespaces (`admin::`, `auth::`, `blog::`) and route names are unchanged. Their tests need the host app: they live in `packages/core/tests/App` and run with `php artisan test`; the other core tests run with `vendor/bin/phpunit` inside `packages/core`.
+Admin, Auth and Blog are always on and live in the core package: code in `src/{Admin,Auth,Blog}` (`Digbly\Core\<Feature>\`), views and lang in `resources/{admin,auth,blog}`, routes in `routes/{admin,auth,blog}.php`, migrations in `database/migrations`. `CoreServiceProvider` registers their providers and permissions. View namespaces (`admin::`, `auth::`, `blog::`) and route names are unchanged. Their integration tests live here in `tests/Admin` and `tests/Blog`; the core's own unit tests live in its repository.
 
 ### Modules and boot order
 
@@ -50,15 +50,15 @@ Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.j
 
 ### Registries
 
-Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `packages/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `packages/core/src/Blog/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
+Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `vendor/digbly/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `vendor/digbly/core/src/Blog/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
 
 ### Admin requests
 
-- Admin routes (`packages/core/routes/*.php`, `modules/<name>/routes/web.php`) sit under `auth:web` and `config('app.admin_prefix')`, are named `admin.<module>.<resource>.<action>` or `admin.<resource>.<action>`, and each action is guarded by `RequireAdminPermission::class.':'.<Permission>->value`.
+- Admin routes (`vendor/digbly/core/routes/*.php`, `modules/<name>/routes/web.php`) sit under `auth:web` and `config('app.admin_prefix')`, are named `admin.<module>.<resource>.<action>` or `admin.<resource>.<action>`, and each action is guarded by `RequireAdminPermission::class.':'.<Permission>->value`.
 - A permission is an enum case, spread into `PermissionRegistry` (built-in ones in `CoreServiceProvider`, module ones in the module provider), then synced with `php artisan permission:generate`. The same string is used on the route and the sidebar item. `users.is_super_admin` bypasses all checks.
 - Controllers use the `AuthorizesAdmin` trait to pass per-action `abilities` to views. Multi-step writes live in `app/Actions/`.
 - `ShareAdminViewData` (appended to the `web` group) shares `$authUser` (a lazy closure), `$flash`, the permission-filtered `$adminMenu`, `$adminPrefix` and `$locale`.
-- Views use module namespaces (`admin::`, `auth::`, `blog::`), extend `admin::layouts.app`, and reuse the `<x-ui.*>` components in `packages/core/resources/shared/views/components/ui` (a file with the same name in `resources/views/components/ui` overrides them).
+- Views use module namespaces (`admin::`, `auth::`, `blog::`), extend `admin::layouts.app`, and reuse the `<x-ui.*>` components in `vendor/digbly/core/resources/shared/views/components/ui` (a file with the same name in `resources/views/components/ui` overrides them).
 
 ### Content translation and languages
 
@@ -66,9 +66,9 @@ Translatable models use `astrotomic/laravel-translatable` with separate `*Transl
 
 ### Front end assets
 
-- Only the Lucide icons imported in `packages/core/resources/assets/js/icons.js` are bundled; add new ones there.
+- Only the Lucide icons imported in `vendor/digbly/core/resources/assets/js/icons.js` are bundled; add new ones there.
 - `resources/css/frontend.css` only scans `resources/views/frontend` and `resources/views/errors` for Tailwind classes; add an `@source` line for classes used elsewhere.
-- Admin assets are built by `packages/core` itself (`cd packages/core && pnpm install && pnpm run build`), committed in `packages/core/public` and published to `public/vendor/core` with `php artisan vendor:publish --tag=core-assets --force` (also run on `composer dump-autoload`). Rebuild and republish after changing core views or assets. Only classes and icons known to the core build are available to module views. The root Vite build covers the public site only (`resources/js/frontend.js`). Use `window.openMediaPicker(callback)` and `<x-ui.rich-text-editor>` for media and rich text.
+- Admin assets are built in the `digbly/cms-core` repository (`pnpm install && pnpm run build`), committed in its `public/` directory and published here to `public/vendor/core` with `php artisan vendor:publish --tag=core-assets --force` (also run on `composer dump-autoload`). Only classes and icons known to the core build are available to module views. The root Vite build covers the public site only (`resources/js/frontend.js`). Use `window.openMediaPicker(callback)` and `<x-ui.rich-text-editor>` for media and rich text.
 
 ## Docs
 

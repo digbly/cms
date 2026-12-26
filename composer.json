@@ -13,15 +13,9 @@
         "digbly"
     ],
     "license": "MIT",
-    "repositories": [
-        {
-            "type": "path",
-            "url": "packages/core"
-        }
-    ],
     "require": {
         "php": "^8.2",
-        "digbly/core": "@dev",
+        "digbly/core": "dev-main",
         "doctrine/dbal": "^4.4",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
@@ -44,8 +38,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/",
-            "Digbly\\Core\\Tests\\": "packages/core/tests/"
+            "Tests\\": "tests/"
         }
     },
     "scripts": {

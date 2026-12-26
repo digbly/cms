@@ -53,8 +53,8 @@ class TranslationCoverageTest extends TestCase
             base_path('resources/views'),
             base_path('modules'),
             base_path('app'),
-            base_path('packages/core/src'),
-            base_path('packages/core/resources'),
+            base_path('vendor/digbly/core/src'),
+            base_path('vendor/digbly/core/resources'),
         ];
 
         $files = [];

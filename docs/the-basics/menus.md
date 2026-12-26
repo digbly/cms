@@ -29,7 +29,7 @@ Menu::make('reports', fn () => [
 - `priority` controls ordering.
 - `icon` is a [Lucide](https://lucide.dev/icons/) icon name; the sidebar renders
   it as `<i data-lucide="file-text">`. The admin bundles a curated icon set in
-  `packages/core/resources/assets/js/icons.js`; add the icon there if it is not already included.
+  `vendor/digbly/core/resources/assets/js/icons.js`; add the icon there (in the `digbly/cms-core` repository) if it is not already included.
   Unknown icons fall back to a plain circle.
 
 The registry is `Digbly\Core\Support\MenuRepository`, exposed through the
@@ -53,10 +53,10 @@ permissions (super admins see everything). Each item has the shape:
 ]
 ```
 
-`packages/core/resources/admin/views/partials/sidebar.blade.php` renders this tree for
+`vendor/digbly/core/resources/admin/views/partials/sidebar.blade.php` renders this tree for
 both the desktop rail and the mobile drawer, highlighting the active item from
 the current request path. Collapsing/expanding groups and the desktop rail is
-handled by Alpine.js (`adminShell` in `packages/core/resources/assets/js/admin.js`).
+handled by Alpine.js (`adminShell` in `vendor/digbly/core/resources/assets/js/admin.js`).
 
 ## See also
 

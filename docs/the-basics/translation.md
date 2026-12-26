@@ -28,7 +28,7 @@ Rules:
   `Page::fillTranslation()`).
 - `resolvedTranslation($locale)` resolves a translation with a fallback to the
   first available locale.
-- The set of locales comes from `packages/core/config/locales.php`; the admin language lines
+- The set of locales comes from `vendor/digbly/core/config/locales.php`; the admin language lines
   are stored in the `Language` / `LanguageLine` models via
   `spatie/laravel-translation-loader`.
 
@@ -38,7 +38,7 @@ Admin views are rendered by Blade, so translations are resolved on the server
 with Laravel's translator — there is no translation payload shipped to the
 browser.
 
-- Shared shell strings live in `packages/core/resources/shared/lang/{en,vi}/common.php` (override in
+- Shared shell strings live in `vendor/digbly/core/resources/shared/lang/{en,vi}/common.php` (override in
   `resources/lang`) and are read
   with `__('common.layout.brand')`.
 - Each module owns its strings in `modules/<Module>/resources/lang/{en,vi}/`:
@@ -51,7 +51,7 @@ browser.
 
 Prefer `__()` for strings that exist in the language files. When a view reuses
 a key that may not exist in every locale yet, `trans_or('admin.some.key', 'English fallback')`
-from `packages/core/src/Support/helpers.php` returns the translation when present and the
+from `vendor/digbly/core/src/Support/helpers.php` returns the translation when present and the
 literal fallback otherwise.
 
 ### Registering namespaces and locales
@@ -75,10 +75,10 @@ build per-language tabs.
 
 | Group | Stored in |
 | --- | --- |
-| `common` | `packages/core/resources/shared/lang/{en,vi}/common.php` (shell) |
-| `admin` | `packages/core/resources/admin/lang/{en,vi}/admin.php` (also holds backend menu labels) |
-| `admin_auth` | `packages/core/resources/auth/lang/{en,vi}/admin_auth.php` |
-| `blog` | `packages/core/resources/blog/lang/{en,vi}/blog.php` |
+| `common` | `vendor/digbly/core/resources/shared/lang/{en,vi}/common.php` (shell) |
+| `admin` | `vendor/digbly/core/resources/admin/lang/{en,vi}/admin.php` (also holds backend menu labels) |
+| `admin_auth` | `vendor/digbly/core/resources/auth/lang/{en,vi}/admin_auth.php` |
+| `blog` | `vendor/digbly/core/resources/blog/lang/{en,vi}/blog.php` |
 | `frontend` | `resources/lang/{en,vi}/frontend.php` |
 
 Do **not** hardcode user-facing strings in Blade; add them to the owning

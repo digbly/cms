@@ -49,7 +49,7 @@ return [
                  */
                 'annotations' => [
                     base_path('app'),
-                    base_path('packages/core/src'),
+                    base_path('vendor/digbly/core/src'),
                     base_path('modules'),
                 ],
             ],

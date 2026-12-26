@@ -10,18 +10,18 @@ There is no client-side SPA router and no JSON page protocol. Features are
 
 - The admin assets belong to `digbly/core`: its own Vite config builds
   `resources/assets/js/admin.js` (Alpine.js, SortableJS, Lucide icons, the shared
-  media picker and the CKEditor helper) into `packages/core/public`, which is
+  media picker and the CKEditor helper) into the core's `public/` directory, which is
   published to `public/vendor/core`. The root `vite.config.js` only builds the
   public site.
 - Shared Blade components live in
-  `packages/core/resources/shared/views/components/ui/*` (alerts, badges,
+  `vendor/digbly/core/resources/shared/views/components/ui/*` (alerts, badges,
   buttons, cards, inputs, selects, checkboxes, modals, pagination, rich text
   editor, theme toggle). A file with the same name in
   `resources/views/components/ui` overrides the core one. The admin layout and
-  sidebar live in `packages/core/resources/admin/views/layouts/app.blade.php` and
-  `packages/core/resources/admin/views/partials/`.
+  sidebar live in `vendor/digbly/core/resources/admin/views/layouts/app.blade.php` and
+  `vendor/digbly/core/resources/admin/views/partials/`.
 - Module views live in `modules/<name>/resources/views` (the built-in features use
-  `packages/core/resources/<name>/views`) and are loaded under their view
+  `vendor/digbly/core/resources/<name>/views`) and are loaded under their view
   namespace, for example `view('admin::users.index')`,
   `view('auth::auth.login')` and `view('blog::posts.index')`.
 - Views extend the shared layouts: `admin::layouts.app` for admin pages and
@@ -29,12 +29,12 @@ There is no client-side SPA router and no JSON page protocol. Features are
 - Icons use Lucide placeholders — `<i data-lucide="pencil" class="h-4 w-4"></i>`
   — which are rendered to inline SVG automatically.
 - The core build only contains the Tailwind classes and icons used inside
-  `packages/core`, so module views are limited to those.
+  `digbly/core`, so module views are limited to those.
 
 ## Directory layout
 
 ```
-packages/core/
+vendor/digbly/core/
   resources/
     assets/css/admin.css      # Tailwind entry + shared small styles
     assets/js/                # admin.js, media-picker.js, ckeditor.js, icons.js
@@ -59,7 +59,7 @@ provider, routes (`routes/web.php`), migrations, language files, tests and Blade
 views under `resources/views`. Modules are registered through their `module.json`
 manifest and are loaded by `Digbly\Core\Modules\ModulesServiceProvider` from the
 activator settings. Admin, Auth and Blog are not modules: they live in
-`packages/core` and are always loaded by its `CoreServiceProvider`.
+`digbly/core` and are always loaded by its `CoreServiceProvider`.
 
 See [Make CRUD](crud.md) for the end-to-end walkthrough of adding a module.
 
@@ -93,12 +93,12 @@ document title and page heading.
 - Keep module views free of cross-module PHP imports and reuse the shared
   `<x-ui.*>` components and `admin::` partials.
 - Strings live in the backend language files: the shared shell in
-  `packages/core/resources/shared/lang/{en,vi}/common.php` (the application can
+  `vendor/digbly/core/resources/shared/lang/{en,vi}/common.php` (the application can
   override keys in `resources/lang`), and each module's own strings in that
   module's `resources/lang/` directory. Use `__('admin.key')` or
   `trans_or('admin.key', 'Fallback')`.
 - Icons use Lucide placeholders such as `<i data-lucide="pencil">`. Only the
-  curated set imported in `packages/core/resources/assets/js/icons.js` is bundled; add a new import
+  curated set imported in `vendor/digbly/core/resources/assets/js/icons.js` is bundled; add a new import
   and map entry there when a view needs another icon (unknown names render as a
   plain circle instead of breaking).
 - Use `<x-ui.input>`, `<x-ui.select>`, `<x-ui.checkbox>` etc. so old input,
