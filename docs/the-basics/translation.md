@@ -38,7 +38,8 @@ Admin views are rendered by Blade, so translations are resolved on the server
 with Laravel's translator — there is no translation payload shipped to the
 browser.
 
-- Shared shell strings live in `resources/lang/{en,vi}/common.php` and are read
+- Shared shell strings live in `packages/core/resources/shared/lang/{en,vi}/common.php` (override in
+  `resources/lang`) and are read
   with `__('common.layout.brand')`.
 - Each module owns its strings in `modules/<Module>/resources/lang/{en,vi}/`:
   `admin.php` (admin), `admin_auth.php` (auth), `blog.php` (blog).
@@ -74,7 +75,7 @@ build per-language tabs.
 
 | Group | Stored in |
 | --- | --- |
-| `common` | `resources/lang/{en,vi}/common.php` (shell) |
+| `common` | `packages/core/resources/shared/lang/{en,vi}/common.php` (shell) |
 | `admin` | `packages/core/resources/admin/lang/{en,vi}/admin.php` (also holds backend menu labels) |
 | `admin_auth` | `packages/core/resources/auth/lang/{en,vi}/admin_auth.php` |
 | `blog` | `packages/core/resources/blog/lang/{en,vi}/blog.php` |

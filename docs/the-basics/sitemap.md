@@ -69,7 +69,7 @@ The first argument is the provider key used in the URL
 (`/sitemap/posts/page-1.xml`); the second is a `Sitemapable` model. Keys must be
 globally unique — prefix them when a name could collide across modules.
 
-The repository is bound as a singleton in `AppServiceProvider`:
+The repository is bound as a singleton in `CoreServiceProvider`:
 
 ```php
 $this->app->singleton(SitemapContract::class, SitemapRepository::class);

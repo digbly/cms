@@ -25,11 +25,21 @@ routes. Put public routes in that file, above the catch-all, not in
 
 ## Assets
 
-Both the admin and the front end are built by the root `vite.config.js`:
+The root `vite.config.js` builds the public site:
 
 ```bash
 pnpm run dev     # dev server with hot reload
 pnpm run build   # production build into public/build
+```
+
+The admin assets are built and shipped by `digbly/core`:
+
+```bash
+cd packages/core
+pnpm install
+pnpm run build   # or `pnpm run watch`, into packages/core/public
+cd ../..
+php artisan vendor:publish --tag=core-assets --force
 ```
 
 `resources/css/frontend.css` only scans `resources/views/frontend` and

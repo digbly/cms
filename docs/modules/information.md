@@ -8,13 +8,17 @@ There is no client-side SPA router and no JSON page protocol. Features are
 
 ## How the admin is assembled
 
-- The root Vite config (`vite.config.js`) builds `resources/js/app.js`, which
-  imports `resources/css/app.css`, registers Alpine.js, SortableJS, Lucide icons,
-  the shared media picker and the CKEditor helper, then starts Alpine.
-- Shared Blade components live in `resources/views/components/ui/*` (alerts,
-  badges, buttons, cards, inputs, selects, checkboxes, modals, pagination, rich
-  text editor, theme toggle). The admin layout and sidebar live in
-  `packages/core/resources/admin/views/layouts/app.blade.php` and
+- The admin assets belong to `digbly/core`: its own Vite config builds
+  `resources/assets/js/admin.js` (Alpine.js, SortableJS, Lucide icons, the shared
+  media picker and the CKEditor helper) into `packages/core/public`, which is
+  published to `public/vendor/core`. The root `vite.config.js` only builds the
+  public site.
+- Shared Blade components live in
+  `packages/core/resources/shared/views/components/ui/*` (alerts, badges,
+  buttons, cards, inputs, selects, checkboxes, modals, pagination, rich text
+  editor, theme toggle). A file with the same name in
+  `resources/views/components/ui` overrides the core one. The admin layout and
+  sidebar live in `packages/core/resources/admin/views/layouts/app.blade.php` and
   `packages/core/resources/admin/views/partials/`.
 - Module views live in `modules/<name>/resources/views` (the built-in features use
   `packages/core/resources/<name>/views`) and are loaded under their view
@@ -24,33 +28,28 @@ There is no client-side SPA router and no JSON page protocol. Features are
   `auth::layouts.auth` for guest auth pages.
 - Icons use Lucide placeholders — `<i data-lucide="pencil" class="h-4 w-4"></i>`
   — which are rendered to inline SVG automatically.
-- Vite refreshes when any Blade view under `resources/views` or
-  `modules/*/resources/views` changes.
+- The core build only contains the Tailwind classes and icons used inside
+  `packages/core`, so module views are limited to those.
 
 ## Directory layout
 
 ```
-resources/
-  css/app.css                 # Tailwind entry + shared small styles
-  js/
-    app.js                    # Alpine bootstrap, theme + admin shell components
-    media-picker.js           # Shared media picker store
-    ckeditor.js               # Lazy CKEditor 5 loader + RichEditor helper
-    icons.js                  # Lucide auto-renderer
-  views/
-    components/ui/            # Shared Blade UI components
-    components/ui/...         # alert, badge, button, card, checkbox, input, ...
+packages/core/
+  resources/
+    assets/css/admin.css      # Tailwind entry + shared small styles
+    assets/js/                # admin.js, media-picker.js, ckeditor.js, icons.js
+    shared/views/components/ui/  # Shared Blade UI components
+    shared/lang/{en,vi}/      # common.php (admin shell strings)
+    admin/views/
+      layouts/app.blade.php   # Admin shell
+      partials/sidebar.blade.php  # Permission-filtered navigation tree
+      partials/media-picker.blade.php
+  public/                     # Built admin.css and admin.js (committed)
 modules/<name>/resources/
   views/
     <area>/index.blade.php    # List pages
     <area>/form.blade.php     # Create/edit pages
-    layouts/                  # Module layouts (admin, auth)
-    partials/                 # Layout fragments (sidebar, media picker, ...)
   lang/{en,vi}/               # Backend + view translations
-packages/core/resources/admin/views/
-  layouts/app.blade.php       # Admin shell
-  partials/sidebar.blade.php  # Permission-filtered navigation tree
-  partials/media-picker.blade.php
 ```
 
 ## Module registration
@@ -92,13 +91,14 @@ document title and page heading.
   `config('app.admin_prefix')`; build URLs with `route()` in Blade, never by
   hand.
 - Keep module views free of cross-module PHP imports and reuse the shared
-  components under `resources/views/components/ui` and `admin::` partials.
+  `<x-ui.*>` components and `admin::` partials.
 - Strings live in the backend language files: the shared shell in
-  `resources/lang/{en,vi}/common.php`, and each module's own strings in that
+  `packages/core/resources/shared/lang/{en,vi}/common.php` (the application can
+  override keys in `resources/lang`), and each module's own strings in that
   module's `resources/lang/` directory. Use `__('admin.key')` or
   `trans_or('admin.key', 'Fallback')`.
 - Icons use Lucide placeholders such as `<i data-lucide="pencil">`. Only the
-  curated set imported in `resources/js/icons.js` is bundled; add a new import
+  curated set imported in `packages/core/resources/assets/js/icons.js` is bundled; add a new import
   and map entry there when a view needs another icon (unknown names render as a
   plain circle instead of breaking).
 - Use `<x-ui.input>`, `<x-ui.select>`, `<x-ui.checkbox>` etc. so old input,

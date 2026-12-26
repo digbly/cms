@@ -14,7 +14,7 @@ Modular CMS on Laravel 12 (PHP 8.2+). Both the admin panel and the public site a
 composer setup                 # install, .env, key, migrate
 php artisan migrate --seed     # seeds test@example.com / password plus demo site content
 php artisan permission:generate
-pnpm install && pnpm run build # admin and front end assets (use pnpm, not npm)
+pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin assets ship with packages/core
 composer dev                   # serve + queue listener + Vite dev server
 
 php artisan test                                        # all suites
@@ -58,7 +58,7 @@ Core exposes registries that modules fill from their provider's `boot()`: `Menu`
 - A permission is an enum case, spread into `PermissionRegistry` (built-in ones in `CoreServiceProvider`, module ones in the module provider), then synced with `php artisan permission:generate`. The same string is used on the route and the sidebar item. `users.is_super_admin` bypasses all checks.
 - Controllers use the `AuthorizesAdmin` trait to pass per-action `abilities` to views. Multi-step writes live in `app/Actions/`.
 - `ShareAdminViewData` (appended to the `web` group) shares `$authUser` (a lazy closure), `$flash`, the permission-filtered `$adminMenu`, `$adminPrefix` and `$locale`.
-- Views use module namespaces (`admin::`, `auth::`, `blog::`), extend `admin::layouts.app`, and reuse `resources/views/components/ui/*`.
+- Views use module namespaces (`admin::`, `auth::`, `blog::`), extend `admin::layouts.app`, and reuse the `<x-ui.*>` components in `packages/core/resources/shared/views/components/ui` (a file with the same name in `resources/views/components/ui` overrides them).
 
 ### Content translation and languages
 
@@ -66,9 +66,9 @@ Translatable models use `astrotomic/laravel-translatable` with separate `*Transl
 
 ### Front end assets
 
-- Only the Lucide icons imported in `resources/js/icons.js` are bundled; add new ones there.
+- Only the Lucide icons imported in `packages/core/resources/assets/js/icons.js` are bundled; add new ones there.
 - `resources/css/frontend.css` only scans `resources/views/frontend` and `resources/views/errors` for Tailwind classes; add an `@source` line for classes used elsewhere.
-- Admin JS entry is `resources/js/app.js`, public entry is `resources/js/frontend.js`. Use `window.openMediaPicker(callback)` and `<x-ui.rich-text-editor>` for media and rich text.
+- Admin assets are built by `packages/core` itself (`cd packages/core && pnpm install && pnpm run build`), committed in `packages/core/public` and published to `public/vendor/core` with `php artisan vendor:publish --tag=core-assets --force` (also run on `composer dump-autoload`). Rebuild and republish after changing core views or assets. Only classes and icons known to the core build are available to module views. The root Vite build covers the public site only (`resources/js/frontend.js`). Use `window.openMediaPicker(callback)` and `<x-ui.rich-text-editor>` for media and rich text.
 
 ## Docs
 

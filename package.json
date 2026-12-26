@@ -15,8 +15,6 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
-        "alpinejs": "^3.17.6",
-        "lucide": "^1.96.0",
-        "sortablejs": "^1.15.7"
+        "alpinejs": "^3.17.6"
     }
 }

@@ -130,20 +130,17 @@ existing admin and blog modules.
   module provider's `boot()`, and run `permission:generate`; see
   [Permissions](../the-basics/permissions.md).
 
-## 6. Build
+## 6. Styles and icons
 
-```bash
-pnpm run build
-```
-
-Tailwind scans Blade views, so a newly added view or utility class is only
-included in the compiled CSS after the admin assets are rebuilt (or while the
-Vite dev server is running).
+Admin pages load the CSS and JS built by `digbly/core`, so there is no build step
+for a module. That build only contains the Tailwind classes and Lucide icons used
+inside `packages/core`: stick to the `<x-ui.*>` components, or add the missing
+class or icon to the core and rebuild it (see
+[Assets](../frontend/structure.md#assets)).
 
 ## Verify
 
 ```bash
-pnpm run build          # compile admin CSS + JS
 php artisan test       # AdminModule / BlogModule suites
 vendor/bin/pint        # PHP code style
 ```
@@ -158,7 +155,7 @@ vendor/bin/pint        # PHP code style
 - [ ] Sidebar item registered via `Menu::make()` with `to`, `icon`, `permission` and `priority`
 - [ ] Translation group added under `resources/lang/{en,vi}/<group>.php`
 - [ ] New permission (if any) added to a permission enum and registered from the module provider's `boot()`, then `php artisan permission:generate`
-- [ ] `pnpm run build` and `php artisan test` pass
+- [ ] `php artisan test` passes
 
 ## See also
 
