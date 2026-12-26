@@ -5,7 +5,7 @@ namespace Modules\Admin\Tests\Feature\Admin;
 use App\Enums\PageStatus;
 use App\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
 
@@ -36,11 +36,50 @@ class PagePageTest extends TestCase
         $this->actingAs($this->admin(), 'web')
             ->get($this->base())
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::pages/Index', false)
-                ->has('pages.data')
-                ->has('abilities')
-            );
+            ->assertViewIs('admin::pages.index')
+            ->assertViewHas('pages', fn (LengthAwarePaginator $pages): bool => $pages->total() === 0)
+            ->assertViewHas('abilities', fn ($abilities): bool => is_array($abilities)
+                && $abilities['create'] === true
+                && $abilities['update'] === true
+                && $abilities['delete'] === true)
+            ->assertViewHas('filters', fn ($filters): bool => is_array($filters)
+                && array_key_exists('search', $filters)
+                && array_key_exists('status', $filters))
+            ->assertSee(__('admin.pages.title'))
+            ->assertSee(trans_or('admin.pages.addPage', 'Add page'))
+            ->assertSee(route('admin.pages.store'), false);
+    }
+
+    public function test_failed_page_update_repopulates_old_input_and_reopens_the_form_modal(): void
+    {
+        $admin = $this->admin();
+        $page = Page::create(['status' => PageStatus::Draft->value]);
+        $page->fillTranslation('en', ['title' => 'Original', 'slug' => 'original', 'content' => '<p>old</p>', 'description' => null]);
+
+        $this->actingAs($admin, 'web')
+            ->from($this->base())
+            ->followingRedirects()
+            ->put($this->base().'/'.$page->id, [
+                'title' => 'Edited Title',
+                'slug' => 'edited-title',
+                'content' => '<p>edited body</p>',
+                'description' => str_repeat('a', 501),
+                'status' => 'draft',
+                'template' => 'landing',
+                'locale' => 'en',
+                'page_id' => $page->id,
+            ])
+            ->assertOk()
+            ->assertViewIs('admin::pages.index')
+            ->assertSee('Edited Title')
+            ->assertSee('edited-title')
+            ->assertSee('&lt;p&gt;edited body&lt;/p&gt;', false)
+            ->assertSee('landing')
+            ->assertSee(__('validation.max.string', ['attribute' => 'description', 'max' => 500]))
+            ->assertSee('formOpen: true', false)
+            ->assertSee('editing: JSON.parse', false);
+
+        $this->assertSame('Original', $page->fresh()->translate('en')->title);
     }
 
     public function test_super_admin_can_create_page(): void
@@ -118,14 +157,20 @@ class PagePageTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get($this->base().'?search=about')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->has('pages.data', 1));
+            ->assertViewIs('admin::pages.index')
+            ->assertViewHas('pages', fn (LengthAwarePaginator $pages): bool => count($pages->items()) === 1
+                && $pages->items()[0]['title'] === 'About us'
+                && $pages->items()[0]['slug'] === 'about')
+            ->assertSee('About us')
+            ->assertDontSee('Contact');
 
         $this->actingAs($admin, 'web')
             ->get($this->base().'?status=draft')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->has('pages.data', 1)
-                ->where('pages.data.0.slug', 'contact')
-            );
+            ->assertViewIs('admin::pages.index')
+            ->assertViewHas('pages', fn (LengthAwarePaginator $pages): bool => count($pages->items()) === 1
+                && $pages->items()[0]['slug'] === 'contact')
+            ->assertSee('Contact')
+            ->assertDontSee('About us');
     }
 }

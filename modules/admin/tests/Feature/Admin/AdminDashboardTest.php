@@ -4,7 +4,6 @@ namespace Modules\Admin\Tests\Feature\Admin;
 
 use App\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admin\Enums\DashboardPermission;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
@@ -33,11 +32,13 @@ class AdminDashboardTest extends TestCase
         $this->actingAs($user, 'web')
             ->get('/admin')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::dashboard/Index', false)
-                ->has('stats', 3)
-                ->has('admin_menu')
-            );
+            ->assertViewIs('admin::dashboard.index')
+            ->assertViewHas('stats', fn (array $stats): bool => count($stats) === 3)
+            ->assertViewHas('adminMenu')
+            ->assertSee(__('admin.nav.dashboard'))
+            ->assertSee(__('admin.dashboard.subtitle'))
+            ->assertSee(admin_url('users'), false)
+            ->assertSee(admin_url('pages'), false);
     }
 
     public function test_user_with_dashboard_permission_can_view_dashboard(): void
@@ -51,9 +52,8 @@ class AdminDashboardTest extends TestCase
         $this->actingAs($user, 'web')
             ->get('/admin')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::dashboard/Index', false)
-            );
+            ->assertViewIs('admin::dashboard.index')
+            ->assertViewHas('stats', fn (array $stats): bool => count($stats) === 3);
     }
 
     public function test_user_without_permission_is_forbidden(): void

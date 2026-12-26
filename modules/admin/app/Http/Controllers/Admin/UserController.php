@@ -4,12 +4,11 @@ namespace Modules\Admin\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Role;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Enums\UserPermission;
 use Modules\Admin\Http\Requests\Admin\IndexUserRequest;
 use Modules\Admin\Http\Requests\Admin\ResetUserPasswordRequest;
@@ -19,11 +18,11 @@ use Modules\Admin\Http\Resources\UserResource;
 use Modules\Auth\Models\User;
 
 /**
- * Inertia-facing user management.
+ * Admin user management.
  */
 class UserController extends Controller
 {
-    public function index(IndexUserRequest $request): Response
+    public function index(IndexUserRequest $request): View
     {
         $filters = $request->validated() + [
             'search' => null,
@@ -49,11 +48,12 @@ class UserController extends Controller
             )
             ->orderBy($filters['sort'], $filters['direction'])
             ->paginate((int) $request->validated('per_page', 15))
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (User $user): array => UserResource::make($user)->resolve());
 
-        return Inertia::render('Admin::users/Index', [
+        return view('admin::users.index', [
             'title' => __('admin.nav.users'),
-            'users' => UserResource::collection($users),
+            'users' => $users,
             'filters' => [
                 'search' => $filters['search'],
                 'role' => $filters['role'],
@@ -65,13 +65,14 @@ class UserController extends Controller
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request): View
     {
-        return Inertia::render('Admin::users/Form', [
+        return view('admin::users.form', [
             'title' => __('admin.users.form.createTitle'),
             'user' => null,
             'roles' => $this->roleNames(),
             'canManageSuperAdmin' => $request->user()->isSuperAdmin(),
+            'selfId' => $request->user()->getKey(),
         ]);
     }
 
@@ -102,13 +103,14 @@ class UserController extends Controller
             ->with('success', __('admin.users.notices.created'));
     }
 
-    public function edit(Request $request, User $user): Response
+    public function edit(Request $request, User $user): View
     {
-        return Inertia::render('Admin::users/Form', [
+        return view('admin::users.form', [
             'title' => __('admin.users.form.editTitle'),
             'user' => UserResource::make($user->load($this->resourceRelations()))->resolve(),
             'roles' => $this->roleNames(),
             'canManageSuperAdmin' => $request->user()->isSuperAdmin(),
+            'selfId' => $request->user()->getKey(),
         ]);
     }
 
@@ -131,7 +133,9 @@ class UserController extends Controller
         DB::transaction(function () use ($request, $user, $data, $actor): void {
             $user->update(['name' => $data['name'], 'email' => $data['email']]);
 
-            if ($request->has('roles')) {
+            // Native HTML forms cannot submit an empty array. The Blade form
+            // sends a `roles_present` marker so clearing every role still syncs.
+            if ($request->has('roles') || $request->boolean('roles_present')) {
                 $user->syncRoles($data['roles'] ?? []);
             }
 

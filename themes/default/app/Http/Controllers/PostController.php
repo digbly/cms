@@ -2,8 +2,8 @@
 
 namespace Themes\Default\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use Inertia\Response;
 use Modules\Blog\Jobs\IncrementPostViews;
 use Themes\Default\Http\Controllers\Concerns\ListsPosts;
 use Themes\Default\Support\PostPresenter;
@@ -12,7 +12,7 @@ class PostController extends Controller
 {
     use ListsPosts;
 
-    public function show(string $slug): Response
+    public function show(string $slug): View
     {
         $post = $this->publishedPostsQuery()
             ->whereHas('translations', fn (Builder $query) => $query->where('slug', $slug))
@@ -30,9 +30,10 @@ class PostController extends Controller
             ->latest()
             ->paginate((int) config('default.per_page', 20))
             ->withQueryString()
-            ->through(fn ($comment) => PostPresenter::comment($comment));
+            ->through(fn ($comment) => PostPresenter::comment($comment))
+            ->toArray();
 
-        return $this->render('Post', [
+        return $this->render('default::pages.post', [
             'post' => PostPresenter::post($post, true),
             'comments' => $comments,
             'commentStatus' => session('comment_status'),

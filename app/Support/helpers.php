@@ -6,6 +6,18 @@ use App\Themes\FileRepository;
 use App\Themes\Theme;
 use App\Themes\ThemeManager;
 
+if (! function_exists('trans_or')) {
+    /**
+     * Translate a key and fall back to a literal when no translation exists.
+     */
+    function trans_or(string $key, string $fallback = ''): string
+    {
+        $line = __($key);
+
+        return is_string($line) && $line !== $key ? $line : $fallback;
+    }
+}
+
 if (! function_exists('is_json')) {
     function is_json(mixed $value): bool
     {

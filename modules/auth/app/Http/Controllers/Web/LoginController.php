@@ -3,11 +3,10 @@
 namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Enums\SocialProvider;
 use Modules\Auth\Http\Requests\Web\LoginRequest;
 use Modules\Auth\Traits\HasSafeRedirect;
@@ -16,9 +15,9 @@ class LoginController extends Controller
 {
     use HasSafeRedirect;
 
-    public function show(Request $request): Response
+    public function show(Request $request): View
     {
-        return Inertia::render('Auth::auth/Login', [
+        return view('auth::auth.login', [
             'title' => 'Sign in',
             'providers' => collect(SocialProvider::configured())
                 ->map(fn (SocialProvider $provider): array => [
@@ -37,7 +36,7 @@ class LoginController extends Controller
 
         if (! Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withInput($request->only('email', 'redirect'))
+                ->withInput($request->only('email', 'redirect', 'remember'))
                 ->withErrors(['email' => 'These credentials do not match our records.']);
         }
 

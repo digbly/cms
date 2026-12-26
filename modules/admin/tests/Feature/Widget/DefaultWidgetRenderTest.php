@@ -6,7 +6,6 @@ use App\Models\ThemeSidebar;
 use App\Themes\FileRepository;
 use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admin\Tests\TestCase;
 use Modules\Blog\Models\Post;
 use Themes\Default\Providers\ThemeServiceProvider;
@@ -65,11 +64,10 @@ class DefaultWidgetRenderTest extends TestCase
             ->assertOk()
             ->assertSee('Fresh news')
             ->assertSee('Newest article')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Home', false)
-                ->has('sidebarWidgets', 1)
-                ->where('sidebarWidgets.0.label', 'Fresh news')
-                ->has('sidebarWidgets.0.data.posts', 2));
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 1)
+            ->assertViewHas('sidebarWidgets.0.label', 'Fresh news')
+            ->assertViewHas('sidebarWidgets.0.data.posts', fn ($posts) => count($posts) === 2);
     }
 
     public function test_widgets_fall_back_to_defaults_when_none_configured(): void
@@ -82,8 +80,10 @@ class DefaultWidgetRenderTest extends TestCase
             ->assertSee('Recent posts')
             ->assertSee('Popular posts')
             ->assertSee('Default article')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Home', false)
-                ->has('sidebarWidgets', 3));
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('sidebarWidgets', fn ($widgets) => count($widgets) === 3)
+            ->assertViewHas('sidebarWidgets.0.label', 'Categories')
+            ->assertViewHas('sidebarWidgets.1.label', 'Recent posts')
+            ->assertViewHas('sidebarWidgets.2.label', 'Popular posts');
     }
 }

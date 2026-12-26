@@ -4,13 +4,13 @@ namespace Modules\Blog\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\MediaItem;
+use App\Support\AdminTranslations;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
 use Modules\Blog\Enums\Permission;
 use Modules\Blog\Http\Controllers\Concerns\SyncsTranslations;
@@ -23,14 +23,14 @@ use Modules\Blog\Models\Category;
 use Modules\Blog\Models\Post;
 
 /**
- * Inertia-facing post management.
+ * Admin post management.
  */
 class PostController extends Controller
 {
     use AuthorizesAdmin;
     use SyncsTranslations;
 
-    public function index(IndexPostRequest $request): Response
+    public function index(IndexPostRequest $request): View
     {
         $filters = $request->validated();
 
@@ -58,9 +58,11 @@ class PostController extends Controller
             ->paginate((int) ($filters['per_page'] ?? 10))
             ->withQueryString();
 
-        return Inertia::render('Blog::posts/Index', [
+        $posts->through(fn (Post $post) => PostResource::make($post)->resolve());
+
+        return view('blog::posts.index', [
             'title' => __('blog.posts.title'),
-            'posts' => PostResource::collection($posts),
+            'posts' => $posts,
             'filters' => [
                 'search' => $filters['search'] ?? null,
                 'status' => $filters['status'] ?? null,
@@ -69,21 +71,23 @@ class PostController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(): View
     {
-        return Inertia::render('Blog::posts/Form', [
+        return view('blog::posts.form', [
             'title' => __('blog.posts.form.createTitle'),
             'post' => null,
             'categories' => CategoryResource::collection($this->categoryOptions())->resolve(),
+            'locales' => $this->locales(),
         ]);
     }
 
-    public function edit(Post $post): Response
+    public function edit(Post $post): View
     {
-        return Inertia::render('Blog::posts/Form', [
+        return view('blog::posts.form', [
             'title' => __('blog.posts.form.editTitle'),
             'post' => PostResource::make($post->load($this->resourceRelations()))->resolve(),
             'categories' => CategoryResource::collection($this->categoryOptions())->resolve(),
+            'locales' => $this->locales(),
         ]);
     }
 
@@ -130,7 +134,7 @@ class PostController extends Controller
                 $this->syncTranslations($post, $data['translations']);
             }
 
-            if ($request->has('categories')) {
+            if ($request->has('categories') || $request->boolean('categories_present')) {
                 $post->categories()->sync($data['categories'] ?? []);
             }
         });
@@ -193,5 +197,15 @@ class PostController extends Controller
     protected function resourceRelations(): array
     {
         return ['translations', 'categories.translations', 'author', 'media'];
+    }
+
+    /**
+     * Locales that ship admin translations, used to build the translation tabs.
+     *
+     * @return list<string>
+     */
+    protected function locales(): array
+    {
+        return app(AdminTranslations::class)->locales() ?: ['en', 'vi'];
     }
 }

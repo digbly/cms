@@ -5,8 +5,7 @@ namespace Modules\Admin\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\MediaItem;
 use App\Models\Pages\Page;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\Contracts\View\View;
 use Modules\Auth\Models\User;
 
 class DashboardController extends Controller
@@ -14,9 +13,9 @@ class DashboardController extends Controller
     /**
      * Display the admin dashboard.
      */
-    public function index(): Response
+    public function index(): View
     {
-        return Inertia::render('Admin::dashboard/Index', [
+        return view('admin::dashboard.index', [
             'title' => __('admin.nav.dashboard'),
             'stats' => [
                 ['label' => __('admin.nav.users'), 'value' => $this->userCount()],

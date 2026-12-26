@@ -5,8 +5,8 @@ namespace Modules\Admin\Http\Controllers\Admin\Concerns;
 use Illuminate\Http\Request;
 
 /**
- * Inertia admin pages expose per-action abilities so the UI can hide controls
- * the current user cannot use. Super admins implicitly hold every permission.
+ * Admin views receive per-action abilities so the UI can hide controls the
+ * current user cannot use. Super admins implicitly hold every permission.
  */
 trait AuthorizesAdmin
 {

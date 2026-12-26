@@ -9,8 +9,7 @@ use App\Support\AdminTranslations;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 use Modules\Admin\Http\Requests\Admin\SettingRequest;
 use Modules\Admin\Support\MediaPreviewResolver;
 use Modules\Auth\Enums\SocialProvider;
@@ -26,11 +25,11 @@ class SettingController extends Controller
     /**
      * Show the settings form.
      */
-    public function edit(AdminTranslations $translations): Response
+    public function edit(AdminTranslations $translations): View
     {
         $settings = $this->payload();
 
-        return Inertia::render('Admin::settings/Index', [
+        return view('admin::settings.index', [
             'title' => __('admin.nav.settings'),
             'settings' => $settings,
             'locales' => $translations->locales(),

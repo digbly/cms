@@ -6,13 +6,14 @@ Provided by `nwidart/laravel-modules`:
 
 ```bash
 php artisan module:list                 # List modules
-php artisan module:make <name>          # Scaffold a module
+php artisan module:make <name>          # Scaffold a Blade module
 php artisan module:enable <name>        # Enable a module
 php artisan module:disable <name>       # Disable a module
 ```
 
 Module activation is persisted by the configured activator
-(`MODULES_ACTIVATOR`, default `database`).
+(`MODULES_ACTIVATOR`, default `database`). Scaffolded modules generate Blade
+views, a plain controller and Vite assets.
 
 ## Application commands
 
@@ -24,7 +25,7 @@ php artisan permission:generate         # Sync permissions from the registry
 ## Build, test, style
 
 ```bash
-npm run build                           # Build the admin Inertia front end
+npm run build                           # Build the admin Blade assets (CSS + Alpine.js)
 php artisan test                        # Run the test suites
 vendor/bin/pint                         # Format PHP (PSR-12)
 ```

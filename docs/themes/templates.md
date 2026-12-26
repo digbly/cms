@@ -1,32 +1,30 @@
 # Themes — Templates & Blocks
 
-A theme may ship its own self-contained Inertia (React) front end instead of
-Blade pages. The bundled `default` theme is the reference implementation.
+Themes are Blade applications. A theme supplies its own layout, pages and
+components under `themes/<theme>/resources/views`; the bundled `default` theme is
+the reference implementation.
 
-## Inertia front end
+## Blade front end
 
 ```
 themes/default/
   resources/
     views/
-      theme.blade.php            # Inertia root, guarded @vite('resources/views/app.tsx', 'themes/default')
-      app.tsx                    # createInertiaApp entry (client)
-      ssr.tsx                    # Inertia SSR server entry
-      lib/resolve-page.ts        # resolves pages/**/*.tsx
-      lib/route.ts               # SSR-safe route() helper
-      pages/                     # Home, Category, Post, Search, NotFound
-      layouts/ components/       # layout, sidebar, widgets, blocks, comments
-    assets/css/app.css           # Tailwind entry (imported by app.tsx)
+      theme.blade.php            # full HTML layout (header, flash, content, sidebar, footer)
+      pages/                     # home, post, category, page, search
+      components/                # post card, nav menu, comments, widgets, blocks
+      errors/404.blade.php       # themed 404 page
+    assets/
+      js/app.js                  # Alpine bootstrap (imports ../css/app.css)
+      css/app.css                # Tailwind entry + .article-content typography
 ```
 
-Like module views, the theme keeps its React pages and components alongside its
-Blade templates under `resources/views` (`pages/**/*.tsx`). Blade only compiles
-`.blade.php`, so the two coexist safely.
-
-- Controllers return `Inertia::render('Home', [...])` and call
-  `->rootView('default::theme')` so the theme renders its own root template.
-  The theme root view uses a distinct name (`theme.blade.php`) so it never
-  shadows the application's `app` Inertia root view.
+- Theme controllers return `view('default::pages.home', [...])` etc. The
+  `default::` namespace points at the active theme's `resources/views` directory.
+- The theme layout keeps a distinct name (`theme.blade.php`) so it never shadows
+  application views, while the theme's unprefixed views are also prepended to
+  Laravel's view finder (so `view('welcome')` prefers the theme's copy when one
+  exists).
 - Build with `php artisan theme:build default` (or `--dev` for the Vite dev
   server) — see [Asset Compilation](assets.md).
 
@@ -54,12 +52,12 @@ protected function registerPageBlocks(): void
 {
     PageBlock::make('hero', fn () => [
         'label' => __('default::messages.page_block_hero'),
-        'component' => 'Blocks/Hero',
+        'view' => 'default::components.blocks.hero',
     ]);
 
     PageBlock::make('posts', fn () => [
         'label' => __('default::messages.page_block_posts'),
-        'component' => 'Blocks/Posts',
+        'view' => 'default::components.blocks.posts',
         'data' => fn (PageBlockModel $block, array $data): array => [
             'posts' => $this->presentPosts($this->postsForBlock($data)),
         ],
@@ -67,25 +65,26 @@ protected function registerPageBlocks(): void
 }
 ```
 
-A template's `blocks` maps each **container key** to its label; a block's
-`component` is the frontend key the theme's `BlockRenderer` switches on. Register
-them from the theme provider so an inactive theme contributes neither.
+A template's `blocks` maps each **container key** to its label. A block's
+`view` points at the Blade component that renders it; the optional `data`
+resolver supplies server-side data. Register them from the theme provider so an
+inactive theme contributes neither.
 
-## Blocks
+## Rendering blocks
 
-Page blocks and widgets registered with a `component` (and an optional `data`
-resolver) are resolved to a JSON payload and rendered client-side. See
-[Pages, Templates & Blocks](../the-basics/pages.md) for the backend registries
-and the `BlockRenderer` contract.
+`App\Support\PageBlockRenderer::payload($page)` groups a page's blocks by
+container and resolves each into `{ id, key, label, component, data }`:
 
 ```php
-// backend
 $containers = app(PageBlockRenderer::class)->payload($page);
 // ['content' => [ ['id' => ..., 'key' => 'posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
 ```
 
-The theme resolves each block by its `component` key in
-`resources/views/components/BlockRenderer.tsx`.
+The `default` theme's `resources/views/components/block-renderer.blade.php`
+switches on the block key/component and includes the matching partial
+(`blocks/hero.blade.php` or `blocks/posts.blade.php`), passing `$block['data']`.
+The bundled theme ships the `hero` and `posts` blocks and a `landing` template
+with a `content` container.
 
 ## See also
 

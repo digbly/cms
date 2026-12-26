@@ -22,61 +22,109 @@ See [Routing](routing.md) for the full route file. At minimum, register the
 admin routes under the admin prefix and guard each action with
 `RequireAdminPermission`.
 
-## 3. Return an Inertia page from the controller
+## 3. Return a Blade view from the controller
 
 ```php
-use Inertia\Response;
+use Illuminate\Contracts\View\View;
 
-public function index(Request $request): Response
+public function index(Request $request): View
 {
-    return Inertia::render('Reports::reports/Index', [
+    $reports = Report::query()
+        ->with('author')
+        ->paginate(15)
+        ->withQueryString();
+
+    return view('reports::reports.index', [
         'title' => __('reports.title'),
-        'reports' => ReportResource::collection(
-            Report::query()->paginate()
-        ),
+        'reports' => $reports->through(fn (Report $report) => [
+            'id' => $report->getKey(),
+            'title' => $report->title,
+            'author' => $report->author?->name,
+            'created_at' => $report->created_at?->toIso8601String(),
+        ]),
     ]);
 }
 ```
 
-Validate writes with a `FormRequest` and serialise models with an API
-`Resource`, exactly as the other modules do.
+Validate writes with a `FormRequest` and keep redirects + flash messages exactly
+like the other modules:
 
-## 4. Add the React page
-
-`modules/reports/resources/views/reports/Index.tsx`:
-
-```tsx
-import AdminLayout from '@modules/admin/resources/views/layouts/AdminLayout';
-import { useTranslation } from '@/hooks/useTranslation';
-
-interface ReportsProps {
-    title: string;
-    reports: { data: unknown[] };
-}
-
-export default function Reports({ title, reports }: ReportsProps) {
-    const { t } = useTranslation();
-
-    return (
-        <AdminLayout title={title}>
-            <h1>{t('reports.title')}</h1>
-            {/* feature UI */}
-        </AdminLayout>
-    );
-}
+```php
+return redirect()
+    ->route('admin.reports.index')
+    ->with('success', __('reports.notices.created'));
 ```
 
-Pages are default-exported components. They receive the props passed by the
-controller plus the [shared props](information.md#shared-props).
+## 4. Add the Blade view
 
-Name list pages `<area>/Index.tsx` and create/edit pages `<area>/Form.tsx`.
+`modules/reports/resources/views/reports/index.blade.php`:
+
+```blade
+@extends('admin::layouts.app')
+
+@section('content')
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{{ $title }}</h1>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ __('reports.subtitle') }}</p>
+        </div>
+
+        <x-ui.button :href="route('admin.reports.create')" icon="plus">
+            {{ __('reports.add') }}
+        </x-ui.button>
+    </div>
+
+    <x-ui.card class="overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200/80 bg-slate-50/70 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-400">
+                    <tr>
+                        <th class="px-4 py-3">{{ __('reports.table.title') }}</th>
+                        <th class="px-4 py-3">{{ __('reports.table.author') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-white/[0.06]">
+                    @forelse ($reports as $report)
+                        <tr>
+                            <td class="px-4 py-3 font-medium">{{ $report['title'] }}</td>
+                            <td class="px-4 py-3">{{ $report['author'] }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="2" class="px-4 py-10 text-center text-sm text-slate-500">
+                                {{ __('reports.empty') }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <x-ui.pagination :paginator="$reports" />
+    </x-ui.card>
+@endsection
+```
+
+Views receive the data passed by the controller plus the
+[shared view data](information.md#shared-view-data). Use the shared Blade
+components (`<x-ui.input>`, `<x-ui.select>`, `<x-ui.checkbox>`, `<x-ui.modal>`,
+`<x-ui.alert>`, `<x-ui.badge>`, `<x-ui.button>`, `<x-ui.card>`) so styling, old
+input and validation errors stay consistent.
+
+Add client-side interactivity with Alpine.js directly in the Blade markup
+(`x-data`, `x-show`, `x-model`, `@click`). Use `window.openMediaPicker(callback)`
+for media selection and `<x-ui.rich-text-editor name="content" :value="..." media />`
+for rich text. Reusable JS belongs in `resources/js/`.
+
+Name list views `<area>/index.blade.php` and create/edit views
+`<area>/form.blade.php` (or a modal inside the index) for consistency with the
+existing admin and blog modules.
 
 ## 5. Finish the cross-cutting wiring
 
 - **Sidebar entry** — register it from the module provider's `boot()`; see
   [Admin Menus](../the-basics/menus.md).
-- **Translations** — register the namespace and add
-  `resources/lang/{en,vi}/<group>.php`; see
+- **Translations** — add `resources/lang/{en,vi}/<group>.php`; see
   [Translation](../the-basics/translation.md).
 - **Permissions** — declare the enum, register it in
   `PermissionServiceProvider`, and run `permission:generate`; see
@@ -88,13 +136,14 @@ Name list pages `<area>/Index.tsx` and create/edit pages `<area>/Form.tsx`.
 npm run build
 ```
 
-The page glob is resolved by Vite at build time, so a new page is not available
-until the admin front end is rebuilt.
+Tailwind scans Blade views, so a newly added view or utility class is only
+included in the compiled CSS after the admin assets are rebuilt (or while the
+Vite dev server is running).
 
 ## Verify
 
 ```bash
-npm run build          # build the admin front end (tsc via Vite)
+npm run build          # compile admin CSS + JS
 php artisan test       # AdminModule / BlogModule suites
 vendor/bin/pint        # PHP code style
 ```
@@ -103,12 +152,11 @@ vendor/bin/pint        # PHP code style
 
 - [ ] Module scaffolded and enabled so its service provider boots
 - [ ] `routes/web.php` maps the module's admin routes under the admin prefix
-- [ ] Controller returns `Inertia::render('<Module>::<area>/<Page>', [...])`
-- [ ] `FormRequest` + `Resource` used for writes and serialisation
-- [ ] React page added under `modules/<name>/resources/views/<area>/` with a default export
+- [ ] Controller returns `view('<module>::<area>.index', [...])`
+- [ ] `FormRequest` used for validation and models mapped to plain arrays/resources
+- [ ] Blade view added under `modules/<name>/resources/views/<area>/` extending `admin::layouts.app`
 - [ ] Sidebar item registered via `Menu::make()` with `to`, `icon`, `permission` and `priority`
-- [ ] New icon (if any) added to `resources/views/components/NavIcon.tsx`
-- [ ] Namespace registered via `AdminTranslation::make()`; `resources/lang/{en,vi}/<group>.php` added
+- [ ] Translation group added under `resources/lang/{en,vi}/<group>.php`
 - [ ] New permission (if any) added to a permission enum and registered in `PermissionServiceProvider`, then `php artisan permission:generate`
 - [ ] `npm run build` and `php artisan test` pass
 

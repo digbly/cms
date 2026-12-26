@@ -4,20 +4,19 @@ namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Http\Requests\ResetPasswordRequest;
 use Modules\Auth\Models\User;
 
 class ResetPasswordController extends Controller
 {
-    public function show(Request $request, string $token): Response
+    public function show(Request $request, string $token): View
     {
-        return Inertia::render('Auth::auth/ResetPassword', [
+        return view('auth::auth.reset-password', [
             'title' => __('admin_auth.resetPassword.title'),
             'token' => $token,
             'email' => $request->query('email'),

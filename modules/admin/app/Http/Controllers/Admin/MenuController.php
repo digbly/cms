@@ -4,11 +4,11 @@ namespace Modules\Admin\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Menus\Menu;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\Support\Collection;
 use Modules\Admin\Actions\Menu\UpdateMenu;
 use Modules\Admin\Enums\MenuPermission;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
@@ -20,13 +20,22 @@ class MenuController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(Request $request, MenuCatalog $catalog): Response
+    public function index(Request $request, MenuCatalog $catalog): View
     {
         $menus = Menu::withDataItems()->orderBy('name')->get();
 
-        return Inertia::render('Admin::menus/Index', [
+        $menuData = MenuResource::collection($menus)->resolve();
+        $homeItems = $this->homeItemFlags($menus);
+        $menuData = array_map(
+            fn (array $menu): array => array_merge($menu, [
+                'items' => $this->withHomeFlag($menu['items'] ?? [], $homeItems),
+            ]),
+            $menuData
+        );
+
+        return view('admin::menus.index', [
             'title' => __('admin.menus.title'),
-            'menus' => MenuResource::collection($menus)->resolve(),
+            'menus' => $menuData,
             'boxes' => $catalog->boxes(),
             'locations' => $catalog->locations(),
             'selectedMenuId' => $request->query('menu'),
@@ -77,5 +86,54 @@ class MenuController extends Controller
         $menu->delete();
 
         return back()->with('success', __('admin.menus.notices.deleted'));
+    }
+
+    /**
+     * Collect the ids of menu items flagged as the home link so the builder can
+     * send the flag back when the menu is saved.
+     *
+     * @param  Collection<int, Menu>  $menus
+     * @return array<string, true>
+     */
+    protected function homeItemFlags(Collection $menus): array
+    {
+        $flags = [];
+
+        $walk = function ($items) use (&$walk, &$flags): void {
+            foreach ($items as $item) {
+                if ($item->is_home) {
+                    $flags[(string) $item->getKey()] = true;
+                }
+
+                $walk($item->children);
+            }
+        };
+
+        foreach ($menus as $menu) {
+            $walk($menu->items);
+        }
+
+        return $flags;
+    }
+
+    /**
+     * Add the home flag to every resolved menu item (MenuItemResource does not
+     * expose it, but the builder needs it to preserve the setting on save).
+     *
+     * @param  array<int, array<string, mixed>>  $items
+     * @param  array<string, true>  $flags
+     * @return array<int, array<string, mixed>>
+     */
+    protected function withHomeFlag(array $items, array $flags): array
+    {
+        return array_map(function (array $item) use ($flags): array {
+            $item['is_home'] = isset($flags[(string) ($item['id'] ?? '')]);
+
+            if (! empty($item['children'])) {
+                $item['children'] = $this->withHomeFlag($item['children'], $flags);
+            }
+
+            return $item;
+        }, $items);
     }
 }

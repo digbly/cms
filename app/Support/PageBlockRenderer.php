@@ -11,7 +11,10 @@ class PageBlockRenderer
     public function __construct(protected PageBlockContract $blocks) {}
 
     /**
-     * Resolve a page's blocks into a frontend payload grouped by container.
+     * Resolve a page's blocks into a renderable payload grouped by container.
+     *
+     * Both Blade-backed blocks (`view`) and legacy component-backed blocks
+     * (`component`) are included so themes can render either style.
      *
      * @return array<string, array<int, array{key: string, label: string, component: string|null, data: array<string, mixed>, id: string}>>
      */
@@ -26,7 +29,7 @@ class PageBlockRenderer
             ->each(function (PageBlockModel $block) use (&$grouped): void {
                 $definition = $this->blocks->get($block->block);
 
-                if ($definition === null || $definition->component === null) {
+                if ($definition === null || ($definition->component === null && $definition->view === null)) {
                     return;
                 }
 

@@ -16,7 +16,7 @@ class Widget
     public ?string $view = null;
 
     /**
-     * Frontend component key used by Inertia themes to render the widget.
+     * Optional frontend component key kept for backwards compatibility.
      */
     public ?string $component = null;
 
@@ -83,7 +83,7 @@ class Widget
     }
 
     /**
-     * Resolve the widget into the payload an Inertia frontend consumes.
+     * Resolve the widget into the payload a theme view consumes.
      *
      * @return array{key: string, label: string, component: string|null, data: array<string, mixed>}
      */

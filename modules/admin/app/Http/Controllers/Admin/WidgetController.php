@@ -6,8 +6,7 @@ use App\Facades\Sidebar;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 use Modules\Admin\Actions\Widget\UpdateSidebarWidgets;
 use Modules\Admin\Enums\WidgetPermission;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
@@ -18,9 +17,9 @@ class WidgetController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(Request $request, WidgetCatalog $catalog): Response
+    public function index(Request $request, WidgetCatalog $catalog): View
     {
-        return Inertia::render('Admin::widgets/Index', [
+        return view('admin::widgets.index', [
             'title' => __('admin.widgets.title'),
             ...$catalog->payload(),
             'abilities' => [

@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Flattens the nested, translated menu tree into the plain arrays the theme's
- * Inertia pages consume.
+ * Blade views consume.
  */
 class MenuPresenter
 {

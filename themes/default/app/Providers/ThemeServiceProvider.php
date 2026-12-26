@@ -49,8 +49,8 @@ class ThemeServiceProvider extends ServiceProvider
 
     /**
      * Register the widgets shipped with the theme. Each widget exposes a
-     * frontend component plus a resolver that the Inertia frontend uses to
-     * render it client-side.
+     * component key plus a resolver whose payload the theme's Blade partials
+     * render server-side.
      */
     protected function registerWidgets(): void
     {

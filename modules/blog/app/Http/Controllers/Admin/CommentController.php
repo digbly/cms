@@ -3,11 +3,10 @@
 namespace Modules\Blog\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
 use Modules\Blog\Enums\Permission;
 use Modules\Blog\Http\Requests\Admin\IndexCommentRequest;
@@ -16,13 +15,13 @@ use Modules\Blog\Http\Resources\CommentResource;
 use Modules\Blog\Models\Comment;
 
 /**
- * Inertia-facing comment moderation.
+ * Admin comment moderation.
  */
 class CommentController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(IndexCommentRequest $request): Response
+    public function index(IndexCommentRequest $request): View
     {
         $filters = $request->validated();
 
@@ -47,9 +46,11 @@ class CommentController extends Controller
             ->paginate((int) ($filters['per_page'] ?? 15))
             ->withQueryString();
 
-        return Inertia::render('Blog::comments/Index', [
+        $comments->through(fn (Comment $comment) => CommentResource::make($comment)->resolve());
+
+        return view('blog::comments.index', [
             'title' => __('blog.comments.title'),
-            'comments' => CommentResource::collection($comments),
+            'comments' => $comments,
             'filters' => [
                 'search' => $filters['search'] ?? null,
                 'status' => $filters['status'] ?? null,

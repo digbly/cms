@@ -3,8 +3,7 @@
 Widgets are reusable frontend fragments a theme can place into named
 containers. A **sidebar** is such a container (registered per theme); a
 **widget** is the fragment. The admin lets editors attach, order and configure
-widgets per sidebar, and the theme renders them either as Blade HTML or as an
-Inertia payload.
+widgets per sidebar, and the theme renders them with Blade.
 
 ## Register a sidebar
 
@@ -29,8 +28,8 @@ use App\Models\ThemeSidebar;
 Widget::make('recent-posts', fn () => [
     'label' => __('default::messages.widget_recent_posts'),
     'description' => __('default::messages.widget_recent_posts_description'),
-    'component' => 'Widgets/RecentPosts',        // Inertia component key
-    'only' => ['sidebar'],                       // allowed sidebar keys ([] = any)
+    'view' => 'default::components.widgets.recent-posts',   // Blade view for the widget
+    'only' => ['sidebar'],                                  // allowed sidebar keys ([] = any)
     'defaults' => ['limit' => 5],
     'data' => fn (ThemeSidebar $sidebar, array $data): array => [
         'posts' => $this->presentPosts(
@@ -45,13 +44,11 @@ Widget::make('recent-posts', fn () => [
 | Option | Description |
 | --- | --- |
 | `label` / `description` | Shown in the admin. |
-| `view` | Blade view rendered for HTML themes. |
-| `component` | Inertia component key rendered client-side. |
+| `view` | Blade view rendered for the widget. |
+| `component` | Optional component key kept for backwards compatibility. |
 | `only` | Sidebar keys the widget may attach to (empty = all). |
 | `defaults` | Default settings merged before stored data. |
 | `data` | Resolver `(ThemeSidebar $sidebar, array $data) => array` merged into the payload. |
-
-A widget may ship a `view`, a `component`, or both.
 
 ## Storage
 
@@ -66,21 +63,25 @@ requires the matching `ThemeSidebarTranslation` model.
 it falls back to every widget registered for that sidebar so a fresh install
 still renders.
 
-- **Blade/HTML themes** — `render($sidebar)` returns
-  `[{ key, label, html }, ...]`, calling `Widget::render()` for widgets with a
-  `view`.
+- `render($sidebar)` returns `[{ key, label, html }, ...]`, calling
+  `Widget::render()` for widgets that ship a `view`:
 
 ```php
 $blocks = app(SidebarRenderer::class)->render('sidebar');
 ```
 
-- **Inertia themes** — `payload($sidebar)` returns
-  `[{ key, label, component, data }, ...]` via `Widget::resolve()`. The `data`
-  resolver merges the stored settings over `defaults`.
+- `payload($sidebar)` returns `[{ key, label, data }, ...]`; the `data` resolver
+  merges the stored settings over `defaults`. The `default` theme's controller
+  passes this payload to its layout as `$sidebarWidgets` and renders each widget
+  with its Blade partial inside `components/sidebar.blade.php`:
 
-```php
-$widgets = app(SidebarRenderer::class)->payload('sidebar');
-// passed to Inertia; rendered by the theme's WidgetRenderer component
+```blade
+@foreach ($sidebarWidgets as $widget)
+    @includeFirst(
+        ["default::components.widgets.{$widget['key']}", 'default::components.widgets.fallback'],
+        ['widget' => $widget]
+    )
+@endforeach
 ```
 
 Widget resolution order is: stored config for the active theme → theme defaults
@@ -88,34 +89,17 @@ Widget resolution order is: stored config for the active theme → theme default
 
 ## Admin integration
 
-`Modules\Admin\Http\Controllers\Web\WidgetController` renders
-`Admin::widgets/Index` from `Modules\Admin\Support\WidgetCatalog` (sidebars,
-widgets and the current assignments). Saving calls
-`Modules\Admin\Actions\Widget\UpdateSidebarWidgets`, which writes the
-`theme_sidebars` rows for the sidebar and active theme.
-
-## Frontend contract
-
-An Inertia theme renders a payload item by switching on its `component` key:
-
-```tsx
-// themes/<theme>/resources/views/components/WidgetRenderer.tsx
-switch (widget.component) {
-    case 'Widgets/RecentPosts':
-        return <RecentPosts {...widget.data} />;
-    default:
-        return null;
-}
-```
-
-The bundled `default` theme ships `Widgets/Categories`, `Widgets/RecentPosts`
-and `Widgets/PopularPosts`.
+`Modules\Admin\Http\Controllers\Admin\WidgetController` renders
+`admin::widgets.index` from `Modules\Admin\Support\WidgetCatalog` (sidebars,
+widgets and the current assignments). The view submits the assigned widgets as
+`content` to `admin.widgets.update`; `Modules\Admin\Actions\Widget\UpdateSidebarWidgets`
+writes the `theme_sidebars` rows for the sidebar and active theme.
 
 ## Conventions
 
 - Register sidebars and widgets from the theme service provider so an inactive
   theme contributes nothing.
 - Use `only` to constrain a widget to the sidebars where it makes sense.
-- Put query/DTO logic in the `data` resolver, not in the React component, so the
-  payload is serialisable for SSR.
-- Keep the frontend `component` key in sync with the theme's `WidgetRenderer`.
+- Put query/DTO logic in the `data` resolver, not in the Blade view, so the
+  payload stays simple and reusable.
+- Keep the widget key and its Blade partial name in sync.

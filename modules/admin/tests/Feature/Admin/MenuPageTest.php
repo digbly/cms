@@ -4,8 +4,8 @@ namespace Modules\Admin\Tests\Feature\Admin;
 
 use App\Facades\Setting;
 use App\Models\Menus\Menu;
+use App\Models\Menus\MenuItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
 
@@ -31,20 +31,104 @@ class MenuPageTest extends TestCase
         return '/admin/menus';
     }
 
+    /**
+     * Create a menu item with a label in the given locale.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    protected function item(Menu|MenuItem $parent, array $attributes, string $label): MenuItem
+    {
+        $item = $parent instanceof MenuItem
+            ? $parent->children()->create(array_merge($attributes, ['menu_id' => $parent->menu_id]))
+            : $parent->items()->create($attributes);
+
+        $item->translateOrNew('en')->label = $label;
+        $item->save();
+
+        return $item;
+    }
+
     public function test_super_admin_can_view_menus(): void
     {
-        Menu::create(['name' => 'Main Menu']);
+        $menu = Menu::create(['name' => 'Main Menu']);
+        $about = $this->item($menu, ['box_key' => 'custom', 'link' => '/about', 'display_order' => 0], 'About');
+        $this->item($about, ['box_key' => 'custom', 'link' => '/about/team', 'display_order' => 0], 'Team');
+        $home = $this->item($menu, ['box_key' => 'custom', 'link' => '/', 'is_home' => true, 'display_order' => 1], 'Home');
 
+        $response = $this->actingAs($this->admin(), 'web')->get($this->base());
+
+        $response->assertOk()
+            ->assertViewIs('admin::menus.index')
+            ->assertViewHas('title', __('admin.menus.title'))
+            ->assertViewHas('selectedMenuId', null)
+            ->assertViewHas('abilities', fn (array $abilities): bool => $abilities['create'] === true
+                && $abilities['update'] === true
+                && $abilities['delete'] === true)
+            ->assertViewHas('menus', function (array $menus) use ($menu, $about): bool {
+                if (count($menus) !== 1) {
+                    return false;
+                }
+
+                $data = $menus[0];
+
+                if ($data['id'] !== $menu->id || $data['name'] !== 'Main Menu' || count($data['items']) !== 2) {
+                    return false;
+                }
+
+                $items = collect($data['items'])->keyBy('label');
+
+                return $items->has('About')
+                    && $items->has('Home')
+                    && $items['About']['id'] === $about->id
+                    && $items['About']['is_custom'] === true
+                    && $items['About']['is_home'] === false
+                    && $items['About']['link'] === '/about'
+                    && count($items['About']['children']) === 1
+                    && $items['About']['children'][0]['label'] === 'Team'
+                    && $items['About']['children'][0]['is_home'] === false
+                    && $items['Home']['is_home'] === true;
+            })
+            ->assertViewHas('boxes')
+            ->assertViewHas('locations', fn (array $locations): bool => array_key_exists('data', $locations)
+                && array_key_exists('selected', $locations))
+            // The Blade page is rendered with the Alpine root.
+            ->assertDontSee('data-page=', false)
+            ->assertSee('id="menu-manager"', false)
+            ->assertSee('id="menu-switcher"', false)
+            ->assertSee('id="menu-editor-form"', false)
+            ->assertSee('id="menu-create-name"', false)
+            ->assertSee('action="'.route('admin.menus.store').'"', false)
+            ->assertSee('name="location[]"', false)
+            ->assertSee('data-menu-item', false)
+            ->assertSee('Main Menu', false)
+            ->assertSee('Create new menu', false);
+    }
+
+    public function test_selected_menu_query_is_passed_to_view(): void
+    {
+        Menu::create(['name' => 'First Menu']);
+        $second = Menu::create(['name' => 'Second Menu']);
+
+        $this->actingAs($this->admin(), 'web')
+            ->get($this->base().'?menu='.$second->id)
+            ->assertOk()
+            ->assertViewIs('admin::menus.index')
+            ->assertViewHas('selectedMenuId', $second->id)
+            ->assertSee('First Menu', false)
+            ->assertSee('Second Menu', false)
+            ->assertSee('value="'.$second->id.'"', false);
+    }
+
+    public function test_empty_state_is_rendered_when_there_are_no_menus(): void
+    {
         $this->actingAs($this->admin(), 'web')
             ->get($this->base())
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::menus/Index', false)
-                ->has('menus', 1)
-                ->has('boxes')
-                ->has('locations.data')
-                ->has('abilities')
-            );
+            ->assertViewIs('admin::menus.index')
+            ->assertViewHas('menus', fn (array $menus): bool => $menus === [])
+            ->assertSee('id="menu-manager"', false)
+            ->assertDontSee('id="menu-switcher"', false)
+            ->assertSee('No menus yet', false);
     }
 
     public function test_super_admin_can_create_menu(): void

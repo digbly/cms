@@ -4,19 +4,18 @@ namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Http\Requests\RegisterRequest;
 use Modules\Auth\Models\User;
 
 class RegisterController extends Controller
 {
-    public function show(): Response
+    public function show(): View
     {
-        return Inertia::render('Auth::auth/Register', [
+        return view('auth::auth.register', [
             'title' => __('admin_auth.register.title'),
         ]);
     }

@@ -191,8 +191,6 @@ return [
             'assets' => ['path' => 'resources/assets', 'generate' => true],
             'component-view' => ['path' => 'resources/views/components', 'generate' => false],
             'views' => ['path' => 'resources/views', 'generate' => true],
-            'inertia' => ['path' => 'resources/js/Pages', 'generate' => false],
-            'inertia-components' => ['path' => 'resources/js/Components', 'generate' => false],
 
             // routes/
             'routes' => ['path' => 'routes', 'generate' => true],
@@ -245,9 +243,10 @@ return [
     |
     */
     'commands' => ConsoleServiceProvider::defaultCommands()
+        ->reject(fn (string $command): bool => str_contains($command, 'Inertia'))
         ->merge([
             // New commands go here
-        ])->toArray(),
+        ])->values()->toArray(),
 
     /*
     |--------------------------------------------------------------------------
@@ -324,18 +323,4 @@ return [
 
     'activator' => env('MODULES_ACTIVATOR', 'database'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Inertia
-    |--------------------------------------------------------------------------
-    |
-    | Default Inertia frontend framework used by make commands when no
-    | framework flag (--vue, --react, --svelte) is provided.
-    |
-    | Supported: "vue", "react", "svelte"
-    |
-    */
-    'inertia' => [
-        'frontend' => 'vue',
-    ],
 ];

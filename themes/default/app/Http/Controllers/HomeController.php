@@ -5,9 +5,9 @@ namespace Themes\Default\Http\Controllers;
 use App\Facades\PageTemplate;
 use App\Models\Pages\Page;
 use App\Support\PageBlockRenderer;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Inertia\Response;
 use Themes\Default\Http\Controllers\Concerns\ListsPosts;
 use Themes\Default\Support\PostPresenter;
 
@@ -15,7 +15,7 @@ class HomeController extends Controller
 {
     use ListsPosts;
 
-    public function index(): Response
+    public function index(): View
     {
         $home = Page::home();
 
@@ -24,7 +24,7 @@ class HomeController extends Controller
             $blocks = app(PageBlockRenderer::class)->payload($home);
 
             if ($template !== null && $blocks !== []) {
-                return $this->render('Home', [
+                return $this->render('default::pages.home', [
                     'heading' => __('default::messages.latest_posts'),
                     'subheading' => __('default::messages.latest_posts_subtitle'),
                     'template' => [
@@ -40,9 +40,10 @@ class HomeController extends Controller
         $posts = $this->publishedPostsQuery()
             ->latest()
             ->paginate((int) config('default.per_page', 9))
-            ->through(fn ($post) => PostPresenter::post($post));
+            ->through(fn ($post) => PostPresenter::post($post))
+            ->toArray();
 
-        return $this->render('Home', [
+        return $this->render('default::pages.home', [
             'heading' => __('default::messages.latest_posts'),
             'subheading' => __('default::messages.latest_posts_subtitle'),
             'posts' => $posts,
@@ -51,7 +52,7 @@ class HomeController extends Controller
         ]);
     }
 
-    public function search(Request $request): Response
+    public function search(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
 
@@ -63,9 +64,10 @@ class HomeController extends Controller
             ->latest()
             ->paginate((int) config('default.per_page', 9))
             ->withQueryString()
-            ->through(fn ($post) => PostPresenter::post($post));
+            ->through(fn ($post) => PostPresenter::post($post))
+            ->toArray();
 
-        return $this->render('Search', [
+        return $this->render('default::pages.search', [
             'search' => $search,
             'posts' => $posts,
         ]);

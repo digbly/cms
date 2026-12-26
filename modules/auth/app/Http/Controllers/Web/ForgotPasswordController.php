@@ -3,17 +3,16 @@
 namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Password;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Http\Requests\ForgotPasswordRequest;
 
 class ForgotPasswordController extends Controller
 {
-    public function show(): Response
+    public function show(): View
     {
-        return Inertia::render('Auth::auth/ForgotPassword', [
+        return view('auth::auth.forgot-password', [
             'title' => __('admin_auth.forgotPassword.title'),
         ]);
     }

@@ -2,13 +2,13 @@
 
 Theme assets are served from `public/themes/<alias>` (URL prefix configurable
 via `themes.paths.assets_url`). The source of truth is
-`themes/<theme>/resources/assets`; run `theme:publish <Name>` to copy it into
-`public/themes/<alias>` (use `--force` to clean the destination first).
+`themes/<theme>/resources/assets`; static assets can be copied with
+`theme:publish <Name>` (use `--force` to clean the destination first).
 
-A theme's Inertia front end is built with its own Vite setup:
+A theme's Blade front end is built with its own Vite setup:
 
 ```bash
-php artisan theme:build default        # build the theme front end (client + SSR)
+php artisan theme:build default        # build the theme front end (Vite)
 php artisan theme:build default --dev  # run the theme's Vite dev server
 ```
 
@@ -16,70 +16,47 @@ The bundled `default` theme ships:
 
 ```
 themes/default/
-  vite.config.js                 # laravel + react + tailwind, buildDirectory themes/default
-  package.json                   # vite / react / @inertiajs/react
-  tsconfig.json
+  vite.config.js                 # laravel + tailwind, buildDirectory themes/default
+  package.json                   # vite / tailwindcss / alpinejs
+  resources/
+    assets/
+      js/app.js                  # imports app.css and starts Alpine
+      css/app.css                # Tailwind entry + .article-content styles
+    views/
+      theme.blade.php            # full HTML layout (header, flash, sidebar, footer)
+      pages/                     # home, post, category, page, search
+      components/                # post card, nav menu, comments, widgets, blocks
+      errors/404.blade.php       # themed 404 page
 ```
 
-Assets land in `public/themes/default` from the theme's own Vite config; the root
-template only injects them when the manifest exists.
+The layout injects the theme bundle with
+`@vite(['resources/assets/js/app.js'], 'themes/default')`, guarded by a check for
+the Vite hot file or `public/themes/default/manifest.json`, so pages still render
+before the theme has been built.
+
+Assets land in `public/themes/default` from the theme's own Vite config.
 
 Each theme dev server writes its own hot file to `public/themes/<alias>/hot`
 (`hotFile` in the theme's `vite.config.js`) instead of the shared `public/hot`.
-On theme routes `App\Http\Middleware\ThemeSsr` points Laravel's Vite instance at
-that hot file, so a running application Vite server cannot load the application
-front end on theme routes (and vice versa). When the theme dev server is not
-running, the built manifest is used.
+Laravel's Vite integration therefore keeps the admin bundle and theme bundle
+independent: the admin Vite server can run alongside a theme's dev server
+without either route loading the other's assets. When a theme dev server is not
+running, its built manifest is used.
 
-## Server-side rendering
+For one-off static files (images, fonts, downloads) that do not go through
+Vite, place them under `resources/assets` and reference them with
+`theme_asset('images/logo.svg')` after publishing, or serve them from
+`public/themes/<alias>` directly.
 
-Each theme may ship its own SSR bundle and server. A theme opts in through the
-`ssr` key in its `theme.json`:
-
-```json
-{
-    "ssr": {
-        "enabled": true,
-        "host": "127.0.0.1",
-        "port": 13714,
-        "bundle": "bootstrap/ssr/themes/default/ssr.js"
-    }
-}
-```
-
-Only the active theme's configuration is applied, and only on theme routes: the
-`App\Http\Middleware\ThemeSsr` middleware (attached to every theme route by
-`Theme::registerRoutes()`) points Inertia's SSR gateway at the active theme via
-`Theme::registerSsr()`. The application's own Inertia pages are never affected.
-
-- `enabled` — opt the theme out of SSR.
-- `host` / `port` — where the theme's SSR server listens and where Inertia
-  dispatches. Give every theme its own port if you run several at once.
-- `bundle` — bundle path, absolute or relative to the project root. Defaults to
-  `<themes.ssr.output>/<alias>/ssr.js`.
-
-Build the client and SSR bundles with `theme:build` (the theme's `build` script
-runs `vite build && vite build --ssr`), then start the server:
+## Production build
 
 ```bash
+cd themes/default && npm install
 php artisan theme:build default
-php artisan theme:ssr default
 ```
 
-`theme:ssr` spawns `node bootstrap/ssr/themes/default/ssr.js` with `SSR_PORT`
-and `SSR_HOST` set from the theme's `ssr.port` / `ssr.host`. The SSR entry
-(`resources/views/ssr.tsx`) reads them and defaults to `13714` on `127.0.0.1`,
-so the server binds to the loopback interface unless a theme opts otherwise.
-
-Global defaults and the master switch live in `config/themes.php` under `ssr`:
-
-- `ssr.enabled` (`THEME_SSR_ENABLED`) — when `false`, theme SSR is disabled
-  regardless of `theme.json`; unset respects `inertia.ssr.enabled`.
-- `ssr.host` (`THEME_SSR_HOST`) — default host.
-- `ssr.output` — base directory for built per-theme bundles.
-
-A theme that declares no `ssr` block still enables SSR by default; if its bundle
-does not exist, Inertia simply falls back to client-side rendering.
+Run the theme build after changing theme Blade views or Tailwind classes so the
+compiled CSS includes the new utilities.
 
 ## See also
 

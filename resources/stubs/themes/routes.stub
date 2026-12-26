@@ -1,8 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Home', [
+Route::get('/', fn () => view('{{ alias }}::pages.home', [
     'siteName' => config('app.name'),
-])->rootView('{{ alias }}::theme'))->name('{{ alias }}.home');
+]))->name('{{ alias }}.home');

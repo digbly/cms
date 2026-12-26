@@ -1,96 +1,109 @@
 # Modules — Information
 
-The admin is a **single Inertia (React) application**. There is no standalone
-SPA and no JSON API: every module contributes its own backend routes, Inertia
-pages, navigation entries and translations, and the shell composes them into one
-app. Features are `nwidart/laravel-modules` packages living in `modules/`.
+The admin is a **server-rendered Blade application** enhanced with Alpine.js.
+Every module contributes its own backend routes, Blade views, navigation entries
+and translations, and the shared admin layout composes them into one shell.
+There is no client-side SPA router and no JSON page protocol. Features are
+`nwidart/laravel-modules` packages living in `modules/`.
 
 ## How the admin is assembled
 
-- The entry point is `resources/views/app.tsx`, rendered by the Blade root
-  template `resources/views/app.blade.php` and built by the root Vite config
-  (`vite.config.ts`).
-- Shared UI and helpers live in `resources/views`: `components/ui/*` (buttons,
-  inputs, modals, tables, ...), `components/NavIcon.tsx`,
-  `components/ThemeProvider.tsx`, `hooks/` (`useTranslation`, `useDropdown`,
-  `useFocusTrap`) and `lib/` (`route`, `url`, `inertia-form`, `validation`,
-  `theme`, `inertia-pages`).
-- Module pages live in `modules/<name>/resources/views` and are referenced by
-  their namespaced component name from the controller, for example
-  `Inertia::render('Admin::dashboard/Index')`, `'Auth::auth/Login'`,
-  `'Blog::posts/Index'`.
-- `resources/views/lib/inertia-pages.ts` resolves those names by globbing
-  `resources/views/pages/**/*.{tsx,jsx}` (core pages) and
-  `modules/*/resources/views/**/*.{tsx,jsx}` (module pages). The namespace
-  (`Admin`, `Auth`, `Blog`, ...) is matched case-insensitively against the
-  module directory name.
-- Vite aliases configure imports: `@` points at `resources/views` and `@modules`
-  at `modules/`.
+- The root Vite config (`vite.config.js`) builds `resources/js/app.js`, which
+  imports `resources/css/app.css`, registers Alpine.js, SortableJS, Lucide icons,
+  the shared media picker and the CKEditor helper, then starts Alpine.
+- Shared Blade components live in `resources/views/components/ui/*` (alerts,
+  badges, buttons, cards, inputs, selects, checkboxes, modals, pagination, rich
+  text editor, theme toggle). The admin layout and sidebar live in
+  `modules/admin/resources/views/layouts/app.blade.php` and
+  `modules/admin/resources/views/partials/`.
+- Module views live in `modules/<name>/resources/views` and are loaded under the
+  module's view namespace, for example `view('admin::users.index')`,
+  `view('auth::auth.login')` and `view('blog::posts.index')`.
+- Views extend the shared layouts: `admin::layouts.app` for admin pages and
+  `auth::layouts.auth` for guest auth pages.
+- Icons use Lucide placeholders — `<i data-lucide="pencil" class="h-4 w-4"></i>`
+  — which are rendered to inline SVG automatically.
+- Vite refreshes when any Blade view under `resources/views` or
+  `modules/*/resources/views` changes.
 
 ## Directory layout
 
 ```
-resources/views/
-  app.tsx                  # Inertia entry (createInertiaApp)
-  components/ui/           # shared design-system components
-  components/NavIcon.tsx   # lucide icon registry used by the sidebar
-  hooks/                   # useTranslation, useDropdown, useFocusTrap
-  lib/                     # route(), url helpers, form/validation, page resolver
-  types/                   # SharedProps, NavItem, AuthUser, ...
-modules/<name>/resources/views/
-  <area>/Index.tsx         # list pages
-  <area>/Form.tsx          # create/edit pages
-  components/              # module-specific components
-  layouts/                 # AdminLayout (admin), AuthLayout (auth)
+resources/
+  css/app.css                 # Tailwind entry + shared small styles
+  js/
+    app.js                    # Alpine bootstrap, theme + admin shell components
+    media-picker.js           # Shared media picker store
+    ckeditor.js               # Lazy CKEditor 5 loader + RichEditor helper
+    icons.js                  # Lucide auto-renderer
+  views/
+    components/ui/            # Shared Blade UI components
+    components/ui/...         # alert, badge, button, card, checkbox, input, ...
+modules/<name>/resources/
+  views/
+    <area>/index.blade.php    # List pages
+    <area>/form.blade.php     # Create/edit pages
+    layouts/                  # Module layouts (admin, auth)
+    partials/                 # Layout fragments (sidebar, media picker, ...)
+  lang/{en,vi}/               # Backend + view translations
+modules/admin/resources/views/
+  layouts/app.blade.php       # Admin shell
+  partials/sidebar.blade.php  # Permission-filtered navigation tree
+  partials/media-picker.blade.php
 ```
-
-The admin shell lives in `modules/admin/resources/views/layouts/AdminLayout.tsx`
-with `components/AdminSidebar.tsx` and `components/UserMenu.tsx`.
 
 ## Module registration
 
 Every feature is an `nwidart/laravel-modules` package with its own service
-provider, routes (`routes/web.php`), migrations, language files, tests and
-Inertia (React) views under `resources/views`. Modules are registered through
-their `module.json` manifest. `Admin` and `Auth` are core and always loaded from
+provider, routes (`routes/web.php`), migrations, language files, tests and Blade
+views under `resources/views`. Modules are registered through their `module.json`
+manifest. `Admin` and `Auth` are core and always loaded from
 `bootstrap/providers.php`; every other module is loaded by
 `App\Modules\ModulesServiceProvider` from the activator settings.
 
 See [Make CRUD](crud.md) for the end-to-end walkthrough of adding a module.
 
-## Shared props
+## Shared view data
 
-`App\Http\Middleware\HandleInertiaRequests::share()` sends these to every
-Inertia response:
+`App\Http\Middleware\ShareAdminViewData` shares the following with every Blade
+view (see `bootstrap/app.php`):
 
-| Prop | Description |
+| Variable | Description |
 | --- | --- |
-| `auth.user` | Current user (`id`, `name`, `email`, `avatar_url`, `is_super_admin`, `permissions`) or `null` |
-| `flash` | `success`, `error`, `warning` from the session |
-| `admin_menu` | The permission-filtered sidebar tree (`NavItem[]`) |
-| `admin_prefix` | Value of `ADMIN_PREFIX` (default `admin`) |
-| `locale` | Current application locale |
-| `translations` | Translation namespaces keyed by frontend namespace |
-| `routes` | Named Laravel routes keyed by name, exposed to `route()` |
+| `$authUser` | Current user array (`id`, `name`, `email`, `avatar_url`, `is_super_admin`, `permissions`) or `null` |
+| `$flash` | `success`, `error`, `warning` from the session |
+| `$adminMenu` | Permission-filtered sidebar tree |
+| `$adminPrefix` | Value of `ADMIN_PREFIX` (default `admin`) |
+| `$locale` | Current application locale |
+| `$adminLocales` | Locales that ship admin translations |
+| `$errors` | Laravel's default `ViewErrorBag` |
+
+Controllers pass page data directly to `view(...)`, including `'title'` for the
+document title and page heading.
 
 ## Conventions and gotchas
 
 - There is no `admin/` SPA and no `/api` admin layer. Pages come from
-  `modules/*/resources/views`; controllers return `Inertia::render(...)` and
-  redirects, not JSON resources.
-- Inertia page components are **default exports**.
+  `modules/*/resources/views`; controllers return `view(...)` and redirects, not
+  JSON resources.
+- Admin pages use Blade layout inheritance: `@extends('admin::layouts.app')` plus
+  `@section('content')`.
 - Admin route names are prefixed `admin.` and grouped under
-  `config('app.admin_prefix')`; the frontend builds URLs from those names with
-  `route()`.
-- Keep module pages free of cross-module imports except for the shared shell
-  (`AdminLayout`) and shared UI under `@/components`.
-- Do not add translation JSON to the frontend. Strings live in the backend:
-  the shared shell in `resources/lang/{en,vi}/common.php`, and each module's
-  own strings in that module's `resources/lang/` directory.
-- New sidebar icons must be registered in
-  `resources/views/components/NavIcon.tsx`.
-- Name module pages `<area>/Index.tsx` and `<area>/Form.tsx` for consistency
-  with the existing admin and blog modules.
+  `config('app.admin_prefix')`; build URLs with `route()` in Blade, never by
+  hand.
+- Keep module views free of cross-module PHP imports and reuse the shared
+  components under `resources/views/components/ui` and `admin::` partials.
+- Strings live in the backend language files: the shared shell in
+  `resources/lang/{en,vi}/common.php`, and each module's own strings in that
+  module's `resources/lang/` directory. Use `__('admin.key')` or
+  `trans_or('admin.key', 'Fallback')`.
+- New sidebar icons use the Lucide icon name directly; every Lucide icon is
+  available to `<i data-lucide="...">`, so no icon registry needs editing.
+- Use `<x-ui.input>`, `<x-ui.select>`, `<x-ui.checkbox>` etc. so old input,
+  validation errors and dark mode stay consistent.
+- Use the shared media picker (`window.openMediaPicker(callback)`), media field
+  component (`<x-admin::media-field>`) and rich text editor
+  (`<x-ui.rich-text-editor>`) instead of rebuilding those widgets.
 
 ## See also
 

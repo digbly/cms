@@ -8,7 +8,6 @@ use App\Models\Pages\Page;
 use App\Themes\FileRepository;
 use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Blog\Enums\CommentStatus;
 use Modules\Blog\Enums\PostStatus;
 use Modules\Blog\Models\Category;
@@ -87,18 +86,16 @@ class DefaultThemeTest extends TestCase
         $pageOne = $this->get('/')->assertOk();
         $pageOne->assertSee('Article 01')
             ->assertDontSee('Hidden draft')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Home', false)
-                ->has('posts.data', 9)
-                ->where('posts.total', 10)
-                ->where('posts.current_page', 1));
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 9)
+            ->assertViewHas('posts.total', 10)
+            ->assertViewHas('posts.current_page', 1);
 
         $pageTwo = $this->get('/?page=2')->assertOk();
         $pageTwo->assertSee('Article 10')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Home', false)
-                ->has('posts.data', 1)
-                ->where('posts.current_page', 2));
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 1)
+            ->assertViewHas('posts.current_page', 2);
     }
 
     public function test_post_page_shows_content_and_only_approved_comments(): void
@@ -123,12 +120,11 @@ class DefaultThemeTest extends TestCase
             ->assertSee('Body copy', false)
             ->assertSee('Approved comment')
             ->assertDontSee('Pending comment')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Post', false)
-                ->where('post.title', 'Read me')
-                ->has('comments.data', 1)
-                ->where('comments.total', 1)
-                ->where('comments.data.0.content', 'Approved comment'));
+            ->assertViewIs('default::pages.post')
+            ->assertViewHas('post.title', 'Read me')
+            ->assertViewHas('comments.data', fn ($comments) => count($comments) === 1)
+            ->assertViewHas('comments.total', 1)
+            ->assertViewHas('comments.data.0.content', 'Approved comment');
     }
 
     public function test_category_page_lists_its_posts(): void
@@ -142,10 +138,9 @@ class DefaultThemeTest extends TestCase
             ->assertOk()
             ->assertSee('News')
             ->assertSee('In category')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Category', false)
-                ->where('category.name', 'News')
-                ->has('posts.data', 1));
+            ->assertViewIs('default::pages.category')
+            ->assertViewHas('category.name', 'News')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 1);
     }
 
     public function test_category_page_ignores_drafts(): void
@@ -161,9 +156,8 @@ class DefaultThemeTest extends TestCase
         $this->get('/categories/news')
             ->assertOk()
             ->assertDontSee('Draft in category')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Category', false)
-                ->has('posts.data', 0));
+            ->assertViewIs('default::pages.category')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 0);
     }
 
     public function test_search_filters_posts_by_title(): void
@@ -174,16 +168,14 @@ class DefaultThemeTest extends TestCase
         $this->get('/search?q=Tailwind')
             ->assertOk()
             ->assertSee('Tailwind tricks')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Search', false)
-                ->where('search', 'Tailwind')
-                ->has('posts.data', 1));
+            ->assertViewIs('default::pages.search')
+            ->assertViewHas('search', 'Tailwind')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 1);
 
         $this->get('/search?q=zzz-no-match')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Search', false)
-                ->has('posts.data', 0));
+            ->assertViewIs('default::pages.search')
+            ->assertViewHas('posts.data', fn ($posts) => count($posts) === 0);
     }
 
     public function test_guest_can_submit_a_comment(): void
@@ -217,14 +209,14 @@ class DefaultThemeTest extends TestCase
         $this->assertDatabaseCount('comments', 0);
     }
 
-    public function test_active_theme_does_not_shadow_the_application_root_view(): void
+    public function test_theme_views_are_namespaced_and_do_not_shadow_application_views(): void
     {
-        // The theme prepends its views for error pages; the theme's Inertia root
-        // must use a namespaced, non-colliding name so view('app') (used by the
-        // admin Inertia root) still resolves to the application view.
+        // The theme prepends its views for error pages; its layout must use a
+        // namespaced, non-colliding name so application views keep resolving
+        // to the application directory.
         $this->assertSame(
-            resource_path('views/app.blade.php'),
-            view()->getFinder()->find('app')
+            resource_path('views/auth/authorize.blade.php'),
+            view()->getFinder()->find('auth.authorize')
         );
 
         $this->assertSame(
@@ -238,7 +230,15 @@ class DefaultThemeTest extends TestCase
         $this->get('/posts/does-not-exist')
             ->assertNotFound()
             ->assertSee('Back to home')
-            ->assertSee('"component":"NotFound"', false);
+            ->assertSee('Page not found')
+            ->assertSee('The page you are looking for could not be found.')
+            ->assertSee('404');
+
+        // The themed error view is resolved through the "errors" namespace.
+        $this->assertSame(
+            theme_path('Default', 'resources/views/errors/404.blade.php'),
+            view()->getFinder()->find('errors::404')
+        );
     }
 
     public function test_prefix_mode_serves_non_default_language_under_its_locale(): void
@@ -250,11 +250,11 @@ class DefaultThemeTest extends TestCase
 
         $this->get('/vi')
             ->assertOk()
-            ->assertInertia(fn (Assert $inertia) => $inertia->component('Home', false));
+            ->assertViewIs('default::pages.home');
 
         $this->get('/')
             ->assertOk()
-            ->assertInertia(fn (Assert $inertia) => $inertia->component('Home', false));
+            ->assertViewIs('default::pages.home');
     }
 
     public function test_home_url_honours_the_multiple_language_setting(): void
@@ -285,9 +285,8 @@ class DefaultThemeTest extends TestCase
             ->assertOk()
             ->assertSee('About us')
             ->assertSee('Hello page', false)
-            ->assertInertia(fn (Assert $inertia) => $inertia
-                ->component('Page', false)
-                ->where('heading', 'About us'));
+            ->assertViewIs('default::pages.page')
+            ->assertViewHas('heading', 'About us');
     }
 
     public function test_draft_page_is_not_publicly_visible(): void
@@ -308,9 +307,8 @@ class DefaultThemeTest extends TestCase
 
         $this->get('/zz/posts/fallback')
             ->assertOk()
-            ->assertInertia(fn (Assert $inertia) => $inertia
-                ->component('Post', false)
-                ->where('post.title', 'Fallback'));
+            ->assertViewIs('default::pages.post')
+            ->assertViewHas('post.title', 'Fallback');
     }
 
     public function test_header_renders_brand_and_primary_menu(): void
@@ -347,14 +345,13 @@ class DefaultThemeTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('My Site')
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Home', false)
-                ->where('siteName', 'My Site')
-                ->where('siteLogo', null)
-                ->where('navMenu.0.label', 'Home')
-                ->where('navMenu.1.label', 'About')
-                ->where('navMenu.1.children.0.label', 'Team')
-                ->where('navMenu.1.children.0.url', '/about/team'));
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('siteName', 'My Site')
+            ->assertViewHas('siteLogo', null)
+            ->assertViewHas('navMenu.0.label', 'Home')
+            ->assertViewHas('navMenu.1.label', 'About')
+            ->assertViewHas('navMenu.1.children.0.label', 'Team')
+            ->assertViewHas('navMenu.1.children.0.url', '/about/team');
     }
 
     public function test_home_page_renders_configured_blocks(): void
@@ -392,16 +389,17 @@ class DefaultThemeTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertInertia(fn (Assert $inertia) => $inertia
-                ->component('Home', false)
-                ->where('template.key', 'landing')
-                ->has('blocks.content', 2)
-                ->where('blocks.content.0.key', 'hero')
-                ->where('blocks.content.0.component', 'Blocks/Hero')
-                ->where('blocks.content.0.data.title', 'Welcome aboard')
-                ->where('blocks.content.1.key', 'posts')
-                ->where('blocks.content.1.component', 'Blocks/Posts')
-                ->has('blocks.content.1.data.posts', 1)
-                ->where('blocks.content.1.data.posts.0.title', 'Block article'));
+            ->assertSee('Welcome aboard')
+            ->assertSee('Block article')
+            ->assertViewIs('default::pages.home')
+            ->assertViewHas('template.key', 'landing')
+            ->assertViewHas('blocks.content', fn ($blocks) => count($blocks) === 2)
+            ->assertViewHas('blocks.content.0.key', 'hero')
+            ->assertViewHas('blocks.content.0.component', 'Blocks/Hero')
+            ->assertViewHas('blocks.content.0.data.title', 'Welcome aboard')
+            ->assertViewHas('blocks.content.1.key', 'posts')
+            ->assertViewHas('blocks.content.1.component', 'Blocks/Posts')
+            ->assertViewHas('blocks.content.1.data.posts', fn ($posts) => count($posts) === 1)
+            ->assertViewHas('blocks.content.1.data.posts.0.title', 'Block article');
     }
 }

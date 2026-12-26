@@ -7,7 +7,7 @@ use Modules\Blog\Models\Comment;
 use Modules\Blog\Models\Post;
 
 /**
- * Turns blog models into the plain arrays the theme's Inertia pages consume.
+ * Turns blog models into the plain arrays the theme's Blade views consume.
  */
 class PostPresenter
 {

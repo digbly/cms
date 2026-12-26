@@ -34,15 +34,15 @@ class SidebarRenderer
     }
 
     /**
-     * Resolve the widgets attached to a sidebar into frontend data instead of
-     * rendered HTML, for Inertia powered themes.
+     * Resolve the widgets attached to a sidebar into renderable data instead of
+     * pre-rendered HTML, for Blade themes that render each widget themselves.
      *
      * @return array<int, array{key: string, label: string, component: string|null, data: array<string, mixed>}>
      */
     public function payload(string $sidebar, ?string $theme = null): array
     {
         return $this->ordered($sidebar, $theme)
-            ->filter(fn (array $item) => $item['widget']->component !== null)
+            ->filter(fn (array $item) => $item['widget']->component !== null || $item['widget']->view !== null)
             ->map(fn (array $item) => $item['widget']->resolve($item['sidebar']))
             ->values()
             ->all();

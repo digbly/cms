@@ -3,7 +3,7 @@
 Themes can build dynamic pages from a template plus a list of **blocks**. A
 `Page` is a translatable content record with a `status` and a `template`; its
 `PageBlock` rows are placed into named **containers** defined by that template
-and rendered by the theme.
+and rendered by the theme in Blade.
 
 ## Page model
 
@@ -48,7 +48,7 @@ use App\Models\Pages\PageBlock as PageBlockModel;
 
 PageBlock::make('posts', fn () => [
     'label' => __('default::messages.page_block_posts'),
-    'component' => 'Blocks/Posts',       // Inertia component key
+    'view' => 'default::components.blocks.posts',   // Blade view used by the theme
     'data' => fn (PageBlockModel $block, array $data): array => [
         'posts' => $this->presentPosts($this->postsForBlock($data)),
     ],
@@ -61,8 +61,8 @@ PageBlock::make('posts', fn () => [
 | --- | --- |
 | `label` | Shown in the admin block picker. |
 | `form` | Optional Blade form used to edit the block's `data`. |
-| `view` | Optional Blade view for HTML themes. |
-| `component` | Inertia component key for client rendering. |
+| `view` | Blade view rendered for the block. |
+| `component` | Optional frontend component key (kept for backwards compatibility; Blade themes use `view`). |
 | `data` | Resolver `(PageBlockModel $block, array $data) => array`. |
 
 ## PageBlock model
@@ -91,50 +91,54 @@ $containers = app(PageBlockRenderer::class)->payload($page);
 // ['content' => [ ['id' => ..., 'key' => 'posts', 'component' => 'Blocks/Posts', 'data' => [...]] ]]
 ```
 
-Blocks whose definition has no `component` are skipped, so Blade-only themes
-render blocks through their `view` instead.
+`schema()` on the same service returns the registered block definitions. A theme
+renders each container by looping over the payload and switching on the block
+`key` (or `component`) in Blade.
 
 ## Admin integration
 
 | Route (name) | Purpose |
 | --- | --- |
-| `admin.pages.index` | List/filter pages (`Admin::pages/Index`). |
+| `admin.pages.index` | List/filter pages (`admin::pages.index`). |
 | `admin.pages.store` | Create a page + translation. |
 | `admin.pages.update` | Update status/template + translation. |
 | `admin.pages.destroy` | Delete a page. |
 | `admin.customize.page-blocks` | JSON feed of a page's blocks for the customizer. |
 
 `PageController` uses `PageRequest` for validation and `PageResource` for
-serialisation. Block editing happens through the customizer
+mapping rows for the view. Block editing happens through the customizer
 (`CustomizeCatalog::pageBlocks()` / `UpdateCustomize`), which persists
 `page_blocks` rows.
 
 ## Frontend contract
 
-An Inertia theme renders each container's payload by switching on the block
-`component` key:
+A Blade theme renders each block by its key. The bundled `default` theme uses
+`themes/default/resources/views/components/block-renderer.blade.php`:
 
-```tsx
-// themes/<theme>/resources/views/components/BlockRenderer.tsx
-switch (block.component) {
-    case 'Blocks/Hero':
-        return <Hero {...block.data} />;
-    case 'Blocks/Posts':
-        return <Posts {...block.data} />;
-    default:
-        return null;
-}
+```blade
+@foreach ($blocks as $block)
+    @includeFirst(
+        ["default::components.blocks.{$block['key']}", 'default::components.blocks.fallback'],
+        ['block' => $block]
+    )
+@endforeach
 ```
 
-The bundled `default` theme ships `Blocks/Hero` and `Blocks/Posts`, with a
+For a `landing` template the theme loops over each container in
+`$template['blocks']`, renders the blocks in `$blocks[$container]` inside a
+wrapper, and falls back to the regular post listing when the homepage has no
+template or no blocks.
+
+The bundled `default` theme ships `hero` and `posts` blocks
+(`components/blocks/hero.blade.php`, `components/blocks/posts.blade.php`), with a
 `landing` template exposing a `content` container.
 
 ## Conventions
 
 - Register templates and blocks from the theme provider — they are theme
   concerns and must disappear when the theme is inactive.
-- Keep block `component` keys in sync with the theme's `BlockRenderer`.
+- Keep block keys in sync with the theme's `BlockRenderer` partials.
 - Resolve content in the `data` callback (server-side) so payloads stay
-  serialisable and SSR-safe.
+  serialisable and views stay simple.
 - Prefer a template + blocks for composed landing pages; use a plain `content`
   page for simple content.

@@ -241,29 +241,6 @@ class ThemeTest extends TestCase
         $this->get('/theme-probe')->assertOk()->assertSee('ok');
     }
 
-    public function test_theme_routes_register_ssr_gateway_for_the_active_theme(): void
-    {
-        $theme = $this->makeTheme('Blog', routes: <<<'PHP'
-        <?php
-
-        use Illuminate\Support\Facades\Route;
-
-        Route::get('/theme-ssr', fn () => response()->json([
-            'url' => config('inertia.ssr.url'),
-            'bundle' => config('inertia.ssr.bundle'),
-        ]))->name('theme.ssr');
-        PHP);
-
-        $this->manager()->activate($theme);
-
-        $this->get('/theme-ssr')
-            ->assertOk()
-            ->assertJson([
-                'url' => 'http://127.0.0.1:13714',
-                'bundle' => base_path('bootstrap/ssr/themes/blog/ssr.js'),
-            ]);
-    }
-
     public function test_make_command_scaffolds_and_enables_theme(): void
     {
         $this->artisan('theme:make', ['name' => 'Blog'])->assertSuccessful();
@@ -274,21 +251,21 @@ class ThemeTest extends TestCase
         $this->assertFileExists($directory.'/composer.json');
         $this->assertFileExists($directory.'/package.json');
         $this->assertFileExists($directory.'/vite.config.js');
-        $this->assertFileExists($directory.'/tsconfig.json');
         $this->assertFileExists($directory.'/app/Providers/ThemeServiceProvider.php');
         $this->assertFileExists($directory.'/resources/views/theme.blade.php');
-        $this->assertFileExists($directory.'/resources/views/app.tsx');
-        $this->assertFileExists($directory.'/resources/views/ssr.tsx');
-        $this->assertFileExists($directory.'/resources/views/lib/resolve-page.ts');
-        $this->assertFileExists($directory.'/resources/views/lib/route.ts');
-        $this->assertFileExists($directory.'/resources/views/pages/Home.tsx');
+        $this->assertFileExists($directory.'/resources/views/pages/home.blade.php');
+        $this->assertFileExists($directory.'/resources/assets/js/app.js');
         $this->assertFileExists($directory.'/config/config.php');
         $this->assertFileExists($directory.'/routes/web.php');
         $this->assertFileExists($directory.'/resources/assets/css/app.css');
+        $this->assertFileDoesNotExist($directory.'/tsconfig.json');
+        $this->assertFileDoesNotExist($directory.'/resources/views/app.tsx');
+        $this->assertFileDoesNotExist($directory.'/resources/views/ssr.tsx');
+        $this->assertFileDoesNotExist($directory.'/resources/views/pages/Home.tsx');
         $this->assertFileDoesNotExist($directory.'/resources/views/welcome.blade.php');
 
         $manifest = json_decode($this->files->get($directory.'/theme.json'), true);
-        $this->assertSame('bootstrap/ssr/themes/blog/ssr.js', $manifest['ssr']['bundle'] ?? null);
+        $this->assertArrayNotHasKey('ssr', $manifest);
 
         $this->assertTrue($this->repository()->findOrFail('Blog')->isEnabled());
     }
@@ -297,6 +274,17 @@ class ThemeTest extends TestCase
     {
         $this->artisan('theme:make', ['name' => 'Blog'])->assertSuccessful();
         $this->artisan('theme:make', ['name' => 'Blog'])->assertFailed();
+    }
+
+    public function test_made_theme_renders_its_home_page(): void
+    {
+        $this->artisan('theme:make', ['name' => 'Blog'])->assertSuccessful();
+
+        $this->manager()->activate($this->repository()->findOrFail('Blog'));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Blog theme is ready');
     }
 
     public function test_make_command_rejects_unsafe_name(): void

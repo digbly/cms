@@ -6,7 +6,6 @@ use App\Models\Pages\Page;
 use App\Themes\FileRepository;
 use App\Themes\ThemeManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Models\User;
 use Themes\Default\Providers\ThemeServiceProvider;
@@ -59,15 +58,17 @@ class CustomizePageTest extends TestCase
         $this->actingAs($this->admin(), 'web')
             ->get($this->base())
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::customize/Index', false)
-                ->has('panels')
-                ->has('settings.setting')
-                ->has('pages')
-                ->has('widgets')
-                ->has('abilities')
-                ->where('theme', 'default')
-            );
+            ->assertViewIs('admin::customize.index')
+            ->assertViewHas('panels')
+            ->assertViewHas('settings.setting')
+            ->assertViewHas('pages')
+            ->assertViewHas('pageTemplates')
+            ->assertViewHas('availableBlocks')
+            ->assertViewHas('widgets')
+            ->assertViewHas('sidebars')
+            ->assertViewHas('sidebarWidgets')
+            ->assertViewHas('abilities', fn (array $abilities) => array_key_exists('update', $abilities))
+            ->assertViewHas('theme', 'default');
     }
 
     public function test_super_admin_can_save_settings_blocks_and_widgets(): void

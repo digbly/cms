@@ -6,12 +6,12 @@ use App\Enums\PageStatus;
 use App\Facades\PageTemplate;
 use App\Models\Pages\Page;
 use App\Support\PageBlockRenderer;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use Inertia\Response;
 
 class PageController extends Controller
 {
-    public function show(string $slug): Response
+    public function show(string $slug): View
     {
         $page = Page::query()
             ->where('status', PageStatus::Published)
@@ -23,7 +23,7 @@ class PageController extends Controller
         $template = $page->template !== null ? PageTemplate::get($page->template) : null;
         $blocks = $template !== null ? app(PageBlockRenderer::class)->payload($page) : [];
 
-        return $this->render('Page', [
+        return $this->render('default::pages.page', [
             'heading' => $translation?->title,
             'content' => $translation?->content,
             'template' => $template !== null ? [

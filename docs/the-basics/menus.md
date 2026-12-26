@@ -1,8 +1,9 @@
 # Admin Menus
 
-The admin sidebar is built on the **backend** and shipped to the SPA as a
-permission-filtered tree. A sidebar entry is registered from the owning module's
-service provider `boot()`, so a disabled module contributes nothing.
+The admin sidebar tree is built on the **backend**, filtered by the current
+user's permissions, and shared with the Blade layout. A sidebar entry is
+registered from the owning module's service provider `boot()`, so a disabled
+module contributes nothing.
 
 ## Register a sidebar entry
 
@@ -13,21 +14,22 @@ use Modules\Reports\Enums\Permission;
 
 Menu::make('reports', fn () => [
     'label' => __('reports.nav.reports'),
-    'to' => '/reports',                    // SPA path, relative to the admin prefix
-    'icon' => 'file-text',                 // lucide icon name (see NavIcon)
+    'to' => '/reports',                    // path relative to the admin prefix
+    'icon' => 'file-text',                 // lucide icon name (kebab-case)
     'permission' => Permission::View->value,
     'position' => MenuRepository::POSITION_ADMIN,
     'priority' => 70,
 ]);
 ```
 
-- `to` is a path inside the admin app (no `ADMIN_PREFIX`); the frontend joins it
-  with the shared `admin_prefix`.
+- `to` is a path inside the admin area (without `ADMIN_PREFIX`); the sidebar
+  partial joins it with `admin_url()`.
 - An item with a `parent` key becomes a child of that parent (collapsible
   group); the parent usually has no `to`.
 - `priority` controls ordering.
-- New icons must be added to `resources/views/components/NavIcon.tsx`; unknown
-  names fall back to a plain circle.
+- `icon` is any [Lucide](https://lucide.dev/icons/) icon name; the sidebar renders
+  it as `<i data-lucide="file-text">`, so there is no icon registry to maintain.
+  Unknown icons render as nothing/blank.
 
 The registry is `App\Support\MenuRepository`, exposed through the
 `App\Facades\Menu` facade (`make()`, `get()`, `getByPosition()`, `tree()`,
@@ -36,22 +38,24 @@ The registry is `App\Support\MenuRepository`, exposed through the
 ## Navigation contract
 
 The sidebar tree is built server-side by `Menu::tree('admin')` and filtered in
-`HandleInertiaRequests::adminMenu()` against the user's permissions (super
-admins see everything). The serialised item shape (`NavItem`):
+`App\Http\Middleware\ShareAdminViewData::adminMenu()` against the user's
+permissions (super admins see everything). Each item has the shape:
 
-```ts
-interface NavItem {
-    key: string;
-    label: string;               // already translated for the request
-    to: string | null;           // SPA path (no admin prefix), null for groups
-    icon: string | null;         // lucide icon name, mapped in NavIcon.tsx
-    permission: string | null;
-    children: NavItem[];
-}
+```php
+[
+    'key' => 'reports',
+    'label' => 'Reports',              // already translated for the request
+    'to' => '/reports',                // admin-relative path, null for groups
+    'icon' => 'file-text',             // lucide icon name
+    'permission' => 'reports.view',    // or null
+    'children' => [ /* nested items */ ],
+]
 ```
 
-`AdminSidebar` renders this tree and highlights the active item from the current
-Inertia URL.
+`modules/admin/resources/views/partials/sidebar.blade.php` renders this tree for
+both the desktop rail and the mobile drawer, highlighting the active item from
+the current request path. Collapsing/expanding groups and the desktop rail is
+handled by Alpine.js (`adminShell` in `resources/js/app.js`).
 
 ## See also
 

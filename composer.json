@@ -19,7 +19,6 @@
         "astrotomic/laravel-translatable": "^11.17",
         "darkaonline/l5-swagger": "^11.1",
         "doctrine/dbal": "^4.4",
-        "inertiajs/inertia-laravel": "^2.0",
         "laravel/framework": "^12.0",
         "laravel/passport": "^13.7",
         "laravel/socialite": "^5.29",

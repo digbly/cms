@@ -30,7 +30,7 @@ class SidebarRendererTest extends TestCase
         $this->assertSame('Widgets/CallToAction', $payload[0]['component']);
     }
 
-    public function test_view_only_widgets_are_excluded_from_the_payload(): void
+    public function test_view_only_widgets_are_included_in_the_payload(): void
     {
         Widget::make('legacy', fn () => [
             'label' => 'Legacy',
@@ -40,6 +40,10 @@ class SidebarRendererTest extends TestCase
 
         $renderer = app(SidebarRenderer::class);
 
-        $this->assertSame([], $renderer->payload('sidebar'));
+        $payload = $renderer->payload('sidebar');
+
+        $this->assertCount(1, $payload);
+        $this->assertSame('legacy', $payload[0]['key']);
+        $this->assertNull($payload[0]['component']);
     }
 }

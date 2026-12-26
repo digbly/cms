@@ -1,27 +1,17 @@
-import { Head, Link } from '@inertiajs/react';
-import { route } from '@/lib/route';
+@extends('{{ alias }}::theme')
 
-interface HomeProps {
-    siteName: string;
-}
+@section('title', $siteName)
 
-export default function Home({ siteName }: HomeProps) {
-    return (
-        <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-            <Head title={siteName} />
+@section('content')
+    <main class="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">{{ $siteName }}</h1>
+        <p class="text-sm text-slate-500">
+            Your {{ studly }} theme is ready. Start building in
+            <code class="rounded bg-slate-100 px-1.5 py-0.5">resources/views/pages/home.blade.php</code>.
+        </p>
 
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900">{siteName}</h1>
-            <p className="text-sm text-slate-500">
-                Your {{ studly }} theme is ready. Start building in{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5">resources/views/pages/Home.tsx</code>.
-            </p>
-
-            <Link
-                href={route('{{ alias }}.home')}
-                className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
-            >
-                Home
-            </Link>
-        </main>
-    );
-}
+        <a href="{{ route('{{ alias }}.home') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+            Home
+        </a>
+    </main>
+@endsection

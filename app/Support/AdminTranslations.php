@@ -10,8 +10,8 @@ use Illuminate\Support\Str;
 /**
  * Resolves where the admin SPA translation namespaces live. Namespaces are
  * registered by their owner (the application shell or a feature module) through
- * the {@see AdminTranslation} registry; this service turns them into the
- * payload the Inertia frontend and the settings screen consume.
+ * the {@see AdminTranslation} registry; this service exposes them to the
+ * settings screen and resolves the locales that ship admin translations.
  */
 class AdminTranslations
 {

@@ -14,7 +14,6 @@
 /auth.json
 /node_modules
 /themes/*/node_modules
-/bootstrap/ssr
 /public/build
 /public/hot
 /public/storage

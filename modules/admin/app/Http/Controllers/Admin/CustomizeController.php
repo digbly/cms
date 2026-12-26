@@ -3,11 +3,10 @@
 namespace Modules\Admin\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Actions\Customize\UpdateCustomize;
 use Modules\Admin\Enums\ThemePermission;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
@@ -19,7 +18,7 @@ class CustomizeController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(Request $request, CustomizeCatalog $catalog): Response
+    public function index(Request $request, CustomizeCatalog $catalog): View
     {
         $customize = $catalog->index();
         $settings = $customize['settings']['setting'] ?? [];
@@ -29,7 +28,7 @@ class CustomizeController extends Controller
             $settings['favicon'] ?? null,
         ]);
 
-        return Inertia::render('Admin::customize/Index', [
+        return view('admin::customize.index', [
             ...$customize,
             ...$catalog->widgets(),
             'media' => [

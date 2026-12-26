@@ -81,7 +81,7 @@ class AppServiceProvider extends ServiceProvider
         Passport::personalAccessTokensExpireIn(now()->addMonths(6));
         // Passport::enablePasswordGrant();
 
-        // Point the email verification link at the Inertia web route.
+        // Point the email verification link at the web verification route.
         VerifyEmail::createUrlUsing(static function (object $notifiable): string {
             return URL::temporarySignedRoute(
                 'verification.verify.web',

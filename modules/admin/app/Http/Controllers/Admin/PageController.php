@@ -5,10 +5,9 @@ namespace Modules\Admin\Http\Controllers\Admin;
 use App\Enums\PageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Pages\Page;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Enums\PagePermission;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
 use Modules\Admin\Http\Requests\Admin\IndexPageRequest;
@@ -19,7 +18,7 @@ class PageController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(IndexPageRequest $request): Response
+    public function index(IndexPageRequest $request): View
     {
         $filters = $request->validated();
 
@@ -36,11 +35,12 @@ class PageController extends Controller
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('status', $status))
             ->orderByDesc('created_at')
             ->paginate((int) ($filters['per_page'] ?? 15))
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (Page $page): array => PageResource::make($page)->resolve());
 
-        return Inertia::render('Admin::pages/Index', [
+        return view('admin::pages.index', [
             'title' => __('admin.pages.title'),
-            'pages' => PageResource::collection($pages),
+            'pages' => $pages,
             'filters' => [
                 'search' => $filters['search'] ?? null,
                 'status' => $filters['status'] ?? null,

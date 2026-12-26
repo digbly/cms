@@ -4,10 +4,10 @@
 
 Ship a full admin panel, a public website, and any feature you can imagine without
 forking a monolith. Features are pluggable modules, presentation is swappable
-themes, and every front end is a modern React app — all wired together by their
-own auto-discovering registries.
+themes, and every screen is a server-rendered Blade view enhanced with Alpine.js
+— all wired together by their own auto-discovering registries.
 
-> Laravel 12 · PHP 8.2+ · Inertia + React 19 · Tailwind CSS 4 · Vite 7 · TypeScript
+> Laravel 12 · PHP 8.2+ · Blade + Alpine.js · Tailwind CSS 4 · Vite 7
 
 ---
 
@@ -18,12 +18,14 @@ your will. This one gives you both an opinionated foundation **and** clean seams
 
 - **Drop-in modules** — add a capability as a self-contained package in `modules/`;
   it registers its own routes, migrations, views, translations and admin pages.
-- **Swappable themes** — package an entire front end (views, assets, config,
+- **Swappable themes** — package an entire front end (Blade views, assets, config,
   routes, translations) in `themes/` and activate it at runtime.
-- **One React shell, many contributors** — the admin is a single Inertia (React)
-  app where each enabled module injects its pages into the same layout.
-- **Server-side rendering built in** — the active theme can render via SSR for
-  fast first paint and SEO-friendly HTML.
+- **One Blade shell, many contributors** — the admin is a single server-rendered
+  layout where each enabled module contributes its own Blade views and sidebar
+  entries. No client-side SPA router or JSON page protocol.
+- **Server-rendered by default** — every page is plain HTML rendered by Laravel,
+  which keeps first paint fast and SEO-friendly without a separate rendering
+  server.
 - **Battle-tested internals** — Spatie permissions, media library, activity log,
   translatable models and OpenAPI annotations come pre-wired.
 
@@ -47,26 +49,26 @@ Turn features on and off from a single registry:
 - **Authentication & identity** — session login, registration, email verification,
   password reset and profile management, plus Google / Facebook / GitHub social
   login via Socialite and Passport for OAuth2 / token infrastructure.
-- **Themes** — full theme packages (`theme.json`, views, assets, translations,
+- **Themes** — full theme packages (`theme.json`, Blade views, assets, translations,
   config, routes), modelled after `nwidart/laravel-modules`. The bundled
-  `default` theme ships its own self-contained Inertia (React) front end.
+  `default` theme ships its own Blade + Alpine.js front end.
 - **Blog module** — posts, categories and comments with fully translatable content.
 - **Appearance tools** — pages and page blocks, navigation menus, widgets,
-  sidebars and a live customizer. Drag-and-drop powered by `@dnd-kit`.
+  sidebars and a live customizer. Drag-and-drop powered by SortableJS.
 - **Settings & localization** — global settings, languages and editable
   translations out of the box.
 - **Media library** — powered by `spatie/laravel-medialibrary`.
 - **Permissions** — granular RBAC via `spatie/laravel-permission`.
 - **Audit log** — every meaningful change tracked with `spatie/laravel-activitylog`.
-- **SEO ready** — sitemap generation with `spatie/laravel-sitemap` and SSR for the
-  public site.
+- **SEO ready** — sitemap generation with `spatie/laravel-sitemap` and
+  server-rendered public pages.
 
 ### Developer experience
 - **OpenAPI schema annotations** — API resources and form requests annotated for
   `darkaonline/l5-swagger`.
-- **Codegen scaffolding** — CRUD and module generators to skip the boilerplate.
-- **Theme CLI** — `make`, `enable`, `disable`, `list`, `build`, `publish` and
-  `ssr` commands for the full theme lifecycle.
+- **Codegen scaffolding** — module and theme generators to skip the boilerplate.
+- **Theme CLI** — `make`, `enable`, `disable`, `list`, `build` and `publish`
+  commands for the full theme lifecycle.
 - **Helper functions** — `theme()`, `theme_setting()`, `theme_asset()`,
   `admin_url()` and friends to keep module/theme code terse.
 
@@ -97,7 +99,7 @@ php artisan migrate --seed
 # 4. Generate the permissions registry
 php artisan permission:generate
 
-# 5. Build the admin Inertia front end
+# 5. Build the admin Blade front end (CSS + Alpine.js)
 npm install
 npm run build
 
@@ -125,6 +127,13 @@ Run the server, queue listener and Vite dev server together:
 
 ```bash
 composer dev
+```
+
+To hot-reload the public theme as well, run its own Vite server in another
+terminal:
+
+```bash
+php artisan theme:build default --dev
 ```
 
 ---

@@ -5,7 +5,6 @@ namespace Modules\Admin\Tests\Feature\Admin;
 use App\Contracts\Setting as SettingContract;
 use App\Models\MediaItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admin\Tests\TestCase;
 use Modules\Auth\Enums\SocialProvider;
 use Modules\Auth\Models\User;
@@ -26,16 +25,38 @@ class SettingsPageTest extends TestCase
     {
         $admin = User::factory()->create(['is_super_admin' => true]);
 
-        $this->actingAs($admin, 'web')
-            ->get('/admin/settings')
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::settings/Index', false)
-                ->has('settings')
-                ->has('locales')
-                ->has('languages')
-                ->has('socialProviders', count(SocialProvider::cases()))
-            );
+        $response = $this->actingAs($admin, 'web')->get('/admin/settings');
+
+        $response->assertOk()
+            ->assertViewIs('admin::settings.index')
+            ->assertViewHas('title')
+            ->assertViewHas('settings', fn ($settings): bool => is_array($settings)
+                && array_key_exists('social_login_linkedin-openid_enabled', $settings)
+                && array_key_exists('social_login_linkedin-openid_client_id', $settings)
+                && array_key_exists('social_login_linkedin-openid_client_secret', $settings))
+            ->assertViewHas('locales', fn ($locales): bool => in_array('en', $locales, true))
+            ->assertViewHas('languages')
+            ->assertViewHas('media')
+            ->assertViewHas('socialProviders', fn ($providers): bool => count($providers) === count(SocialProvider::cases()))
+            ->assertSee('action="'.route('admin.settings.update').'"', false)
+            ->assertSee('name="_token"', false)
+            ->assertSee('name="_method" value="PUT"', false)
+            ->assertSee('name="title[en]"', false)
+            ->assertSee('name="description[en]"', false)
+            ->assertSee('name="sitename"', false)
+            ->assertSee('name="logo"', false)
+            ->assertSee('name="favicon"', false)
+            ->assertSee('name="banner"', false)
+            ->assertSee('name="language"', false)
+            ->assertSee('name="multiple_language"', false)
+            ->assertSee('name="user_registration" value="0"', false)
+            ->assertSee('name="user_verification" value="0"', false)
+            ->assertSee('name="social_login_google_enabled" value="0"', false)
+            ->assertSee('name="social_login_google_client_id"', false)
+            ->assertSee('name="social_login_google_client_secret"', false)
+            ->assertSee('name="social_login_linkedin-openid_enabled" value="0"', false)
+            ->assertSee('name="social_login_linkedin-openid_client_id"', false)
+            ->assertSee('name="social_login_linkedin-openid_client_secret"', false);
     }
 
     public function test_super_admin_can_update_language_settings(): void
@@ -56,10 +77,11 @@ class SettingsPageTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get('/admin/settings')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->where('settings.multiple_language', 'prefix')
-                ->where('settings.language', 'vi')
-            );
+            ->assertViewIs('admin::settings.index')
+            ->assertViewHas('settings', fn (array $payload): bool => $payload['multiple_language'] === 'prefix'
+                && $payload['language'] === 'vi')
+            ->assertSee('<option value="prefix" selected>', false)
+            ->assertSee('<option value="vi" selected>', false);
     }
 
     public function test_super_admin_can_update_settings(): void
@@ -76,6 +98,14 @@ class SettingsPageTest extends TestCase
         $settings = app(SettingContract::class);
         $this->assertSame('My Site', $settings->get('sitename'));
         $this->assertTrue($settings->boolean('user_registration'));
+
+        $this->actingAs($admin, 'web')
+            ->get('/admin/settings')
+            ->assertOk()
+            ->assertViewHas('settings', fn (array $payload): bool => $payload['sitename'] === 'My Site'
+                && $payload['user_registration'] === true)
+            ->assertSee('value="My Site"', false)
+            ->assertSee('name="user_registration"', false);
     }
 
     public function test_user_without_permission_is_forbidden(): void
@@ -97,10 +127,9 @@ class SettingsPageTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get('/admin/settings')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin::settings/Index', false)
-                ->where('media.logo.id', $media->id)
-            );
+            ->assertViewIs('admin::settings.index')
+            ->assertViewHas('media', fn (array $previews): bool => ($previews['logo']['id'] ?? null) === $media->id)
+            ->assertSee('name="logo" value="'.$media->id.'"', false);
     }
 
     public function test_super_admin_can_update_branding(): void
@@ -113,6 +142,45 @@ class SettingsPageTest extends TestCase
             ->assertRedirect();
 
         $this->assertSame($media->id, app(SettingContract::class)->get('logo'));
+    }
+
+    public function test_settings_form_payload_updates_translations_and_boolean_toggles(): void
+    {
+        $admin = User::factory()->create(['is_super_admin' => true]);
+
+        app(SettingContract::class)->sets([
+            'user_registration' => true,
+            'user_verification' => true,
+            'social_login_google_enabled' => true,
+        ]);
+
+        $this->actingAs($admin, 'web')
+            ->put('/admin/settings', [
+                'title' => ['en' => 'English title', 'vi' => 'Tiêu đề'],
+                'description' => ['en' => 'English description', 'vi' => 'Mô tả'],
+                'user_registration' => '0',
+                'user_verification' => '0',
+                'social_login_google_enabled' => '0',
+            ])
+            ->assertRedirect();
+
+        $settings = app(SettingContract::class);
+        $this->assertSame('English title', $settings->get('title'));
+        $this->assertFalse($settings->boolean('user_registration'));
+        $this->assertFalse($settings->boolean('user_verification'));
+        $this->assertFalse($settings->boolean('social_login_google_enabled'));
+
+        $this->actingAs($admin, 'web')
+            ->get('/admin/settings')
+            ->assertOk()
+            ->assertViewIs('admin::settings.index')
+            ->assertViewHas('settings', fn (array $payload): bool => ($payload['title']['en'] ?? null) === 'English title'
+                && ($payload['title']['vi'] ?? null) === 'Tiêu đề'
+                && ($payload['description']['en'] ?? null) === 'English description'
+                && ($payload['description']['vi'] ?? null) === 'Mô tả'
+                && $payload['user_registration'] === false
+                && $payload['user_verification'] === false
+                && $payload['social_login_google_enabled'] === false);
     }
 
     public function test_super_admin_can_update_social_login_settings(): void

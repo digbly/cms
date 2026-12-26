@@ -25,7 +25,7 @@ protected function registerWidgets(): void
 {
     Widget::make('recent-posts', fn () => [
         'label' => __('default::messages.widget_recent_posts'),
-        'component' => 'Widgets/RecentPosts',
+        'view' => 'default::components.widgets.recent-posts',
         'only' => ['sidebar'],
         'defaults' => ['limit' => 5],
         'data' => fn (ThemeSidebar $sidebar, array $data): array => [
@@ -39,23 +39,28 @@ protected function registerWidgets(): void
 
 `only` constrains a widget to the sidebars where it makes sense (empty = any).
 Register them from the theme provider so an inactive theme contributes nothing.
-The bundled `default` theme ships `Widgets/Categories`, `Widgets/RecentPosts`
-and `Widgets/PopularPosts` this way.
+The bundled `default` theme ships `categories`, `recent-posts` and
+`popular-posts` this way.
 
 ## Render widgets
 
-Inertia themes receive a JSON payload resolved by `SidebarRenderer::payload()`
-and render each item by its `component` key:
+`App\Support\SidebarRenderer::payload('sidebar')` returns the configured (or
+default) widgets for the active theme, each with `key`, `label` and resolved
+`data`. The default theme passes that array to the layout as `$sidebarWidgets`
+and renders it in `resources/views/components/sidebar.blade.php`:
 
-```tsx
-// themes/<theme>/resources/views/components/WidgetRenderer.tsx
-switch (widget.component) {
-    case 'Widgets/RecentPosts':
-        return <RecentPosts {...widget.data} />;
-    default:
-        return null;
-}
+```blade
+@foreach ($sidebarWidgets as $widget)
+    @includeFirst(
+        ["default::components.widgets.{$widget['key']}", 'default::components.widgets.fallback'],
+        ['widget' => $widget]
+    )
+@endforeach
 ```
+
+Each widget partial receives `$widget['data']` (for example `posts` or
+`categories`). Fall back to `SidebarRenderer::render($sidebar)` when a widget
+ships a server-rendered `view` and you prefer ready-made HTML.
 
 The backend registries (`Widget`, `Sidebar`, `ThemeSidebar`) and the renderer
 contract are documented in [Widgets & Sidebars](../the-basics/widgets.md).

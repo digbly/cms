@@ -8,11 +8,10 @@ use App\Http\Requests\Admin\StoreMediaRequest;
 use App\Http\Requests\Admin\UpdateMediaRequest;
 use App\Http\Resources\MediaResource;
 use App\Models\MediaItem;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Enums\MediaPermission;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
 
@@ -20,7 +19,7 @@ class MediaController extends Controller
 {
     use AuthorizesAdmin;
 
-    public function index(IndexMediaRequest $request): Response
+    public function index(IndexMediaRequest $request): View
     {
         $filters = $request->validated() + [
             'search' => null,
@@ -58,11 +57,12 @@ class MediaController extends Controller
             )
             ->orderBy($filters['sort'], $filters['direction'])
             ->paginate((int) $request->validated('per_page', 24))
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (MediaItem $item): array => MediaResource::make($item)->resolve());
 
-        return Inertia::render('Admin::media/Index', [
+        return view('admin::media.index', [
             'title' => __('admin.media.title'),
-            'items' => MediaResource::collection($items),
+            'items' => $items,
             'filters' => [
                 'search' => $filters['search'],
                 'type' => $filters['type'],

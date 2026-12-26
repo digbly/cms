@@ -3,13 +3,13 @@
 namespace Modules\Blog\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\AdminTranslations;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Admin\Http\Controllers\Admin\Concerns\AuthorizesAdmin;
 use Modules\Blog\Enums\Permission;
 use Modules\Blog\Http\Controllers\Concerns\SyncsTranslations;
@@ -20,14 +20,14 @@ use Modules\Blog\Http\Resources\CategoryResource;
 use Modules\Blog\Models\Category;
 
 /**
- * Inertia-facing category management.
+ * Admin category management.
  */
 class CategoryController extends Controller
 {
     use AuthorizesAdmin;
     use SyncsTranslations;
 
-    public function index(IndexCategoryRequest $request): Response
+    public function index(IndexCategoryRequest $request): View
     {
         $filters = $request->validated();
 
@@ -45,9 +45,11 @@ class CategoryController extends Controller
             ->paginate((int) ($filters['per_page'] ?? 20))
             ->withQueryString();
 
-        return Inertia::render('Blog::categories/Index', [
+        $categories->through(fn (Category $category) => CategoryResource::make($category)->resolve());
+
+        return view('blog::categories.index', [
             'title' => __('blog.categories.title'),
-            'categories' => CategoryResource::collection($categories),
+            'categories' => $categories,
             'filters' => [
                 'search' => $filters['search'] ?? null,
             ],
@@ -55,21 +57,23 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(): View
     {
-        return Inertia::render('Blog::categories/Form', [
+        return view('blog::categories.form', [
             'title' => __('blog.categories.form.createTitle'),
             'category' => null,
             'categories' => CategoryResource::collection($this->categoryOptions())->resolve(),
+            'locales' => $this->locales(),
         ]);
     }
 
-    public function edit(Category $category): Response
+    public function edit(Category $category): View
     {
-        return Inertia::render('Blog::categories/Form', [
+        return view('blog::categories.form', [
             'title' => __('blog.categories.form.editTitle'),
             'category' => CategoryResource::make($category->load('translations')->loadCount('posts'))->resolve(),
             'categories' => CategoryResource::collection($this->categoryOptions())->resolve(),
+            'locales' => $this->locales(),
         ]);
     }
 
@@ -141,5 +145,15 @@ class CategoryController extends Controller
             'update' => $this->allows($request, Permission::CategoriesUpdate->value),
             'delete' => $this->allows($request, Permission::CategoriesDelete->value),
         ];
+    }
+
+    /**
+     * Locales that ship admin translations, used to build the translation tabs.
+     *
+     * @return list<string>
+     */
+    protected function locales(): array
+    {
+        return app(AdminTranslations::class)->locales() ?: ['en', 'vi'];
     }
 }

@@ -3,24 +3,23 @@
 namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Http\Requests\ChangePasswordRequest;
 use Modules\Auth\Http\Requests\UpdateProfileRequest;
 use Modules\Auth\Models\User;
 
 class ProfileController extends Controller
 {
-    public function show(Request $request): Response
+    public function show(Request $request): View
     {
         /** @var User $user */
         $user = $request->user();
 
-        return Inertia::render('Auth::profile/Index', [
+        return view('auth::profile.index', [
             'title' => __('admin_auth.profile.title'),
             'profile' => [
                 'name' => $user->name,

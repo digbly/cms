@@ -17,7 +17,7 @@ themes/
     app/Providers/ThemeServiceProvider.php
     config/config.php
     resources/
-      views/            # Blade views + optional Inertia (React) pages/components
+      views/            # Blade views: layout, pages and components
       assets/           # css/js/img, published to public/themes/<theme>
       lang/             # namespaced translations
     routes/web.php
@@ -154,7 +154,8 @@ Or manually:
 2. Add `themes/<Studly>/composer.json` mapping `"Themes\\<Studly>\\": "app/"`,
    then add `app/Providers/ThemeServiceProvider.php` and list its class in
    `providers`.
-3. Put Blade templates in `resources/views`, assets in `resources/assets`,
+3. Put Blade templates in `resources/views`, assets in `resources/assets`
+   (`js/app.js` importing `css/app.css`), 
    translations in `resources/lang`, config in `config`, routes in `routes`.
 4. Enable it: run `theme:enable <Name>` (the default database activator stores
    it as the active theme; with the file activator, add

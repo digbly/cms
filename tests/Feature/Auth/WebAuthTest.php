@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\URL;
-use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Auth\Models\User;
 use Tests\TestCase;
 
@@ -28,7 +27,180 @@ class WebAuthTest extends TestCase
     {
         $this->get('/register')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Auth::auth/Register', false));
+            ->assertViewIs('auth::auth.register')
+            ->assertViewHas('title', __('admin_auth.register.title'))
+            ->assertSee('Create an account')
+            ->assertSee('name="name"', false)
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee(route('register'), false)
+            ->assertSee(route('login'), false);
+    }
+
+    public function test_login_page_renders(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertOk()
+            ->assertViewIs('auth::auth.login')
+            ->assertViewHas('title', 'Sign in')
+            ->assertViewHas('redirect', null)
+            ->assertSee('Sign in')
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('name="remember"', false)
+            ->assertSee('name="redirect"', false)
+            ->assertSee(route('password.request'), false)
+            ->assertSee(route('register'), false);
+
+        $this->assertMatchesRegularExpression(
+            '/id="check-remember-1"[^>]*\schecked(?:\s|>)/',
+            $response->getContent()
+        );
+    }
+
+    public function test_login_page_renders_configured_social_providers_with_safe_redirect(): void
+    {
+        config([
+            'services.google.client_id' => 'fake-google-id',
+            'services.google.client_secret' => 'fake-google-secret',
+        ]);
+
+        $this->get('/login?redirect=/admin/posts')
+            ->assertOk()
+            ->assertSee('Or continue with')
+            ->assertSee('Google')
+            ->assertSee(route('social.redirect', ['driver' => 'google', 'redirect' => '/admin/posts']), false)
+            ->assertSee('name="redirect" value="/admin/posts"', false);
+    }
+
+    public function test_failed_login_shows_inline_error_with_old_email_and_unchecked_remember(): void
+    {
+        User::factory()->create(['email' => 'old-input@example.com']);
+
+        $this->from('/login')->post('/login', [
+            'email' => 'old-input@example.com',
+            'password' => 'wrong-password',
+            'remember' => '0',
+        ])->assertSessionHasErrors('email');
+
+        $response = $this->get('/login');
+
+        $response->assertOk()
+            ->assertSee('value="old-input@example.com"', false)
+            ->assertSee('These credentials do not match our records.');
+
+        $this->assertDoesNotMatchRegularExpression(
+            '/id="check-remember-1"[^>]*\schecked(?:\s|>)/',
+            $response->getContent()
+        );
+    }
+
+    public function test_failed_login_preserves_checked_remember_state(): void
+    {
+        User::factory()->create(['email' => 'remember-me@example.com']);
+
+        $this->from('/login')->post('/login', [
+            'email' => 'remember-me@example.com',
+            'password' => 'wrong-password',
+            'remember' => '1',
+        ])->assertSessionHasErrors('email');
+
+        $response = $this->get('/login');
+
+        $response->assertOk()
+            ->assertSee('value="remember-me@example.com"', false);
+
+        $this->assertMatchesRegularExpression(
+            '/id="check-remember-1"[^>]*\schecked(?:\s|>)/',
+            $response->getContent()
+        );
+    }
+
+    public function test_register_validation_errors_are_inline_with_old_input(): void
+    {
+        User::factory()->create(['email' => 'taken@example.com']);
+
+        $this->from('/register')->post('/register', [
+            'name' => 'Old Input Name',
+            'email' => 'taken@example.com',
+            'password' => 'short',
+            'password_confirmation' => 'short',
+        ])->assertSessionHasErrors('email');
+
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('value="Old Input Name"', false)
+            ->assertSee('value="taken@example.com"', false)
+            ->assertSee('The email has already been taken.')
+            ->assertSee('The password field must be at least 8 characters.');
+    }
+
+    public function test_forgot_password_page_renders(): void
+    {
+        $this->get('/forgot-password')
+            ->assertOk()
+            ->assertViewIs('auth::auth.forgot-password')
+            ->assertViewHas('title', __('admin_auth.forgotPassword.title'))
+            ->assertSee('name="email"', false)
+            ->assertSee(route('password.email'), false)
+            ->assertSee(route('login'), false)
+            ->assertSee(__('admin_auth.forgotPassword.submit'));
+    }
+
+    public function test_forgot_password_success_state_renders(): void
+    {
+        $this->withSession(['success' => 'We have emailed your password reset link.'])
+            ->get('/forgot-password')
+            ->assertOk()
+            ->assertViewIs('auth::auth.forgot-password')
+            ->assertSee('Check your email')
+            ->assertSee('We have emailed your password reset link.')
+            ->assertSee('Send Another Link')
+            ->assertSee(route('login'), false)
+            ->assertDontSee('name="email"', false);
+    }
+
+    public function test_reset_password_page_renders_with_token_and_prefilled_email(): void
+    {
+        $this->get('/reset-password/reset-token?email=user%40example.com')
+            ->assertOk()
+            ->assertViewIs('auth::auth.reset-password')
+            ->assertViewHas('title', __('admin_auth.resetPassword.title'))
+            ->assertViewHas('token', 'reset-token')
+            ->assertViewHas('email', 'user@example.com')
+            ->assertSee('name="token" value="reset-token"', false)
+            ->assertSee('value="user@example.com"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee(route('password.update'), false)
+            ->assertSee(route('login'), false);
+    }
+
+    public function test_verification_notice_page_renders_for_unverified_user(): void
+    {
+        $user = User::factory()->unverified()->create(['email' => 'unverified@example.com']);
+
+        $this->actingAs($user, 'web')
+            ->get('/email/verify')
+            ->assertOk()
+            ->assertViewIs('auth::auth.verify-email')
+            ->assertViewHas('title', __('admin_auth.verifyEmail.title'))
+            ->assertViewHas('email', 'unverified@example.com')
+            ->assertSee('unverified@example.com')
+            ->assertSee('Resend Verification Email')
+            ->assertSee(route('verification.send'), false)
+            ->assertSee(admin_url(), false);
+    }
+
+    public function test_verification_notice_redirects_verified_user_to_admin(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user, 'web')
+            ->get('/email/verify')
+            ->assertRedirect(admin_url());
     }
 
     public function test_user_can_register_and_is_logged_in(): void
@@ -195,10 +367,41 @@ class WebAuthTest extends TestCase
         $this->actingAs($user, 'web')
             ->get('/profile')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Auth::profile/Index', false)
-                ->where('profile.email', $user->email)
-            );
+            ->assertViewIs('auth::profile.index')
+            ->assertViewHas('title', __('admin_auth.profile.title'))
+            ->assertViewHas('profile.email', $user->email)
+            ->assertViewHas('profile.name', $user->name)
+            ->assertViewHas('profile.email_verified', true)
+            ->assertSee($user->email)
+            ->assertSee('enctype="multipart/form-data"', false)
+            ->assertSee('name="avatar"', false)
+            ->assertSee('name="name"', false)
+            ->assertSee('badge-check', false)
+            ->assertSee(route('profile.update'), false)
+            ->assertSee(route('profile.password'), false)
+            ->assertSee('name="_method" value="PUT"', false)
+            ->assertSee('name="current_password"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('name="password_confirmation"', false);
+    }
+
+    public function test_profile_page_shows_inline_error_for_wrong_current_password(): void
+    {
+        $user = User::factory()->create(['password' => 'OldPassword123!']);
+
+        $this->actingAs($user, 'web')
+            ->from('/profile')
+            ->put('/profile/password', [
+                'current_password' => 'WrongPassword!',
+                'password' => 'NewPassword123!',
+                'password_confirmation' => 'NewPassword123!',
+            ])
+            ->assertSessionHasErrors('current_password');
+
+        $this->actingAs($user, 'web')
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee(__('admin_auth.profile.errors.currentRequired'));
     }
 
     public function test_user_can_update_profile_name(): void

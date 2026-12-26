@@ -4,10 +4,9 @@ namespace Modules\Auth\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Verified;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
 use Modules\Auth\Models\User;
 
 class EmailVerificationController extends Controller
@@ -15,13 +14,13 @@ class EmailVerificationController extends Controller
     /**
      * Show the verification notice for the authenticated user.
      */
-    public function notice(Request $request): Response|RedirectResponse
+    public function notice(Request $request): View|RedirectResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
             return redirect()->intended(admin_url());
         }
 
-        return Inertia::render('Auth::auth/VerifyEmail', [
+        return view('auth::auth.verify-email', [
             'title' => __('admin_auth.verifyEmail.title'),
             'email' => $request->user()->email,
         ]);
