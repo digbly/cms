@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCommentRequest;
+use Digbly\Core\Blog\Enums\CommentStatus;
+use Digbly\Core\Blog\Enums\PostStatus;
+use Digbly\Core\Blog\Models\Comment;
+use Digbly\Core\Blog\Models\Post;
 use Illuminate\Http\RedirectResponse;
-use Modules\Blog\Enums\CommentStatus;
-use Modules\Blog\Enums\PostStatus;
-use Modules\Blog\Models\Comment;
-use Modules\Blog\Models\Post;
 
 class CommentController extends FrontendController
 {

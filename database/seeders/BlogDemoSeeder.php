@@ -2,14 +2,14 @@
 
 namespace Database\Seeders;
 
+use Digbly\Core\Auth\Models\User;
+use Digbly\Core\Blog\Enums\CommentStatus;
+use Digbly\Core\Blog\Enums\PostStatus;
+use Digbly\Core\Blog\Models\Category;
+use Digbly\Core\Blog\Models\Comment;
+use Digbly\Core\Blog\Models\Post;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
-use Modules\Auth\Models\User;
-use Modules\Blog\Enums\CommentStatus;
-use Modules\Blog\Enums\PostStatus;
-use Modules\Blog\Models\Category;
-use Modules\Blog\Models\Comment;
-use Modules\Blog\Models\Post;
 
 class BlogDemoSeeder extends Seeder
 {

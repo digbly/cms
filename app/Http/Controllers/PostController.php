@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ListsPosts;
 use App\Support\PostPresenter;
+use Digbly\Core\Blog\Jobs\IncrementPostViews;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Blog\Jobs\IncrementPostViews;
 
 class PostController extends FrontendController
 {

@@ -98,7 +98,7 @@ php artisan cache:clear
 ## Admin integration
 
 The admin settings screen (`Admin::settings/Index`) is served by
-`Modules\Admin\Http\Controllers\Web\SettingController`. It builds its payload
+`Digbly\Core\Admin\Http\Controllers\Web\SettingController`. It builds its payload
 from the registered definitions (`settings()`), resolves typed values and
 media previews, and persists submitted data in a transaction through
 `SettingRequest` (validation derived from each definition's `rules`).

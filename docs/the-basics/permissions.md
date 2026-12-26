@@ -34,25 +34,23 @@ enum Permission: string
 
 ## Register permissions
 
-Register the enum in `App\Providers\PermissionServiceProvider::boot()` by
-spreading its `values()` into `Digbly\Core\Support\PermissionRegistry`:
+Register the enum from your module provider's `boot()` by spreading its
+`values()` into `Digbly\Core\Support\PermissionRegistry`:
 
 ```php
 use Modules\Reports\Enums\Permission as ReportsPermission;
 
 public function boot(): void
 {
-    $this->app->make(PermissionRegistry::class)->register([
-        // existing enums...
-        ...ReportsPermission::values(),
-    ]);
+    $this->app->make(PermissionRegistry::class)->register(ReportsPermission::values());
 }
 ```
 
 `PermissionRegistry::register()` accepts a single permission string or an array
 of them, stores them deduplicated, and `all()` returns the final catalog.
 
-Existing enums: `Modules\Admin\Enums\*Permission`, `Modules\Blog\Enums\Permission`.
+Built-in enums: `Digbly\Core\Admin\Enums\*Permission` and
+`Digbly\Core\Blog\Enums\Permission`, registered by `CoreServiceProvider`.
 
 ```bash
 php artisan permission:generate
@@ -77,7 +75,7 @@ This syncs the catalog from the registry into Spatie's tables.
 ## Adding a permission
 
 1. Add the case to the module's permission enum.
-2. Register it in `App\Providers\PermissionServiceProvider`.
+2. A new enum must be registered in `PermissionRegistry`; an existing one already is.
 3. Run `php artisan permission:generate`.
 4. Reference the same value on the route middleware, the menu item and the enum.
 

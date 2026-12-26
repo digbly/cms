@@ -24,8 +24,6 @@
         "digbly/core": "@dev",
         "doctrine/dbal": "^4.4",
         "laravel/framework": "^12.0",
-        "laravel/passport": "^13.7",
-        "laravel/socialite": "^5.29",
         "laravel/tinker": "^2.10.1",
         "wikimedia/composer-merge-plugin": "^2.1"
     },
@@ -46,7 +44,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Digbly\\Core\\Tests\\": "packages/core/tests/"
         }
     },
     "scripts": {

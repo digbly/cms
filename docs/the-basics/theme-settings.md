@@ -92,8 +92,8 @@ writes to application settings.
 
 ### Admin integration
 
-`Modules\Admin\Http\Controllers\Web\CustomizeController` builds the payload from
-`Modules\Admin\Support\CustomizeCatalog`, which starts from a base `Customize`
+`Digbly\Core\Admin\Http\Controllers\Web\CustomizeController` builds the payload from
+`Digbly\Core\Admin\Support\CustomizeCatalog`, which starts from a base `Customize`
 instance, applies every registered callback, and then merges the registered
 [page templates/blocks](pages.md) and [sidebars/widgets](widgets.md). Saving is
 handled by `UpdateCustomize`, which routes values to `Setting` or

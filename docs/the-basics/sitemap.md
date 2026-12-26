@@ -21,7 +21,7 @@ constrained to `[a-z0-9\-]+` and `[0-9]+`, so an unknown segment returns a 404.
 
 ## How the index is built
 
-`Modules\Admin\Http\Controllers\Web\SitemapController::index()` adds:
+`Digbly\Core\Admin\Http\Controllers\Web\SitemapController::index()` adds:
 
 1. One `home` entry (`sitemap.pages` → `/sitemap/home.xml`), stamped with the
    homepage's `updated_at` when a homepage exists.
@@ -56,7 +56,7 @@ Register the **model class** from a service provider's `boot()`:
 
 ```php
 use Digbly\Core\Facades\Sitemap;
-use Modules\Blog\Models\PostTranslation;
+use Digbly\Core\Blog\Models\PostTranslation;
 
 protected function registerSitemaps(): void
 {

@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Auth;
 
+use Digbly\Core\Auth\Enums\SocialProvider;
+use Digbly\Core\Auth\Models\User;
+use Digbly\Core\Auth\Models\UserSocialConnection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as SocialiteUser;
-use Modules\Auth\Enums\SocialProvider;
-use Modules\Auth\Models\User;
-use Modules\Auth\Models\UserSocialConnection;
 use Tests\TestCase;
 
 class SocialLoginWebTest extends TestCase

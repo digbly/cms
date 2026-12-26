@@ -59,7 +59,7 @@ MenuBox::make('posts', Post::class, fn () => [
 ```
 
 `Digbly\Core\Support\MenuBoxRepository::all()` sorts boxes by `priority`.
-`Modules\Admin\Support\MenuCatalog::boxItems($box, $search)` feeds the admin
+`Digbly\Core\Admin\Support\MenuCatalog::boxItems($box, $search)` feeds the admin
 builder's item picker: it queries the box's model (handling translatable models
 via their `translations` relation and the configured `field`) and returns
 `{ id, text, menuable_class, menuable_class_name }`.
@@ -92,7 +92,7 @@ requires the matching `MenuItemTranslation` model.
 `MenuController` returns `Admin::menus/Index` with `menus`, `boxes` (from
 `MenuCatalog::boxes()`), `locations` (from `MenuCatalog::locations()`), the
 selected menu id and the user's `abilities`. Updates run through
-`Modules\Admin\Actions\Menu\UpdateMenu`, which syncs items
+`Digbly\Core\Admin\Actions\Menu\UpdateMenu`, which syncs items
 (`SyncMenuItems`) and the location assignments (`SyncMenuLocations`).
 
 ## Rendering

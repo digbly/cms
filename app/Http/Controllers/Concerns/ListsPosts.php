@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Concerns;
 
+use Digbly\Core\Blog\Models\Post;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Blog\Models\Post;
 
 trait ListsPosts
 {

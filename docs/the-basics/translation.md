@@ -75,9 +75,9 @@ build per-language tabs.
 | Group | Stored in |
 | --- | --- |
 | `common` | `resources/lang/{en,vi}/common.php` (shell) |
-| `admin` | `modules/admin/resources/lang/{en,vi}/admin.php` (also holds backend menu labels) |
-| `admin_auth` | `modules/auth/resources/lang/{en,vi}/admin_auth.php` |
-| `blog` | `modules/blog/resources/lang/{en,vi}/blog.php` |
+| `admin` | `packages/core/resources/admin/lang/{en,vi}/admin.php` (also holds backend menu labels) |
+| `admin_auth` | `packages/core/resources/auth/lang/{en,vi}/admin_auth.php` |
+| `blog` | `packages/core/resources/blog/lang/{en,vi}/blog.php` |
 | `frontend` | `resources/lang/{en,vi}/frontend.php` |
 
 Do **not** hardcode user-facing strings in Blade; add them to the owning

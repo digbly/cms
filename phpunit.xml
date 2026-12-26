@@ -12,11 +12,10 @@
             <directory>tests/Feature</directory>
         </testsuite>
         <testsuite name="AdminModule">
-            <directory>modules/admin/tests/Feature</directory>
-            <directory>modules/admin/tests/Unit</directory>
+            <directory>packages/core/tests/App/Admin</directory>
         </testsuite>
         <testsuite name="BlogModule">
-            <directory>modules/blog/tests/Feature</directory>
+            <directory>packages/core/tests/App/Blog</directory>
         </testsuite>
     </testsuites>
     <source>

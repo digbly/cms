@@ -5,6 +5,8 @@
 @source "../views";
 @source "../js";
 @source "../../modules";
+@source "../../packages/core/resources";
+@source "../../packages/core/src";
 
 @layer base {
     [x-cloak] {

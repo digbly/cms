@@ -33,9 +33,7 @@ Turn features on and off from a single registry:
 ```json
 // modules/statuses.json
 {
-  "Auth": true,
-  "Admin": true,
-  "Blog": true
+  "Reports": true
 }
 ```
 
@@ -128,7 +126,7 @@ composer dev
 
 ```
 app/            Core application code and support helpers
-modules/        Pluggable features (Admin, Auth, Blog, …)
+modules/        Pluggable features (Admin, Auth and Blog ship in digbly/core)
 docs/           In-depth guides for the basics, modules and the front end
 ```
 

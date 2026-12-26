@@ -8,7 +8,7 @@ routes are grouped under `config('app.admin_prefix')` and named `admin.*`.
 
 ```php
 use Illuminate\Support\Facades\Route;
-use Modules\Admin\Http\Middleware\RequireAdminPermission;
+use Digbly\Core\Admin\Http\Middleware\RequireAdminPermission;
 use Modules\Reports\Enums\Permission;
 use Modules\Reports\Http\Controllers\Web\ReportController;
 

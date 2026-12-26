@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ListsPosts;
 use App\Support\PostPresenter;
+use Digbly\Core\Blog\Models\Category;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Blog\Models\Category;
 
 class CategoryController extends FrontendController
 {

@@ -2,10 +2,10 @@
 
 namespace App\Support;
 
+use Digbly\Core\Blog\Models\Category;
+use Digbly\Core\Blog\Models\Comment;
+use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Support\HtmlSanitizer;
-use Modules\Blog\Models\Category;
-use Modules\Blog\Models\Comment;
-use Modules\Blog\Models\Post;
 
 /**
  * Turns blog models into the plain arrays the public Blade views consume.

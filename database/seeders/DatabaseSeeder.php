@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Digbly\Core\Auth\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Modules\Auth\Models\User;
 
 class DatabaseSeeder extends Seeder
 {

@@ -9,6 +9,7 @@ export default defineConfig({
             refresh: [
                 'resources/views/**/*.blade.php',
                 'modules/*/resources/views/**/*.blade.php',
+                'packages/core/resources/*/views/**/*.blade.php',
             ],
         }),
         tailwindcss(),

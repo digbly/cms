@@ -2,10 +2,10 @@
 
 namespace App\Support;
 
+use Digbly\Core\Blog\Models\Category;
+use Digbly\Core\Blog\Models\Post;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
-use Modules\Blog\Models\Category;
-use Modules\Blog\Models\Post;
 
 class SidebarData
 {

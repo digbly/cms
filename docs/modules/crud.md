@@ -13,8 +13,8 @@ php artisan module:make Reports
 The module gets a service provider (extending
 `Nwidart\Modules\Support\ModuleServiceProvider`) and a `RouteServiceProvider`
 that maps `routes/web.php`. Add the module to the activator (or enable it) so
-`Digbly\Core\Modules\ModulesServiceProvider` boots it. `Admin` and `Auth` are core and
-always loaded from `bootstrap/providers.php`.
+`Digbly\Core\Modules\ModulesServiceProvider` boots it. Admin, Auth and Blog are not
+modules: they are part of `digbly/core` and always loaded by its `CoreServiceProvider`.
 
 ## 2. Add the routes
 
@@ -126,8 +126,8 @@ existing admin and blog modules.
   [Admin Menus](../the-basics/menus.md).
 - **Translations** — add `resources/lang/{en,vi}/<group>.php`; see
   [Translation](../the-basics/translation.md).
-- **Permissions** — declare the enum, register it in
-  `PermissionServiceProvider`, and run `permission:generate`; see
+- **Permissions** — declare the enum, register it from the
+  module provider's `boot()`, and run `permission:generate`; see
   [Permissions](../the-basics/permissions.md).
 
 ## 6. Build
@@ -157,7 +157,7 @@ vendor/bin/pint        # PHP code style
 - [ ] Blade view added under `modules/<name>/resources/views/<area>/` extending `admin::layouts.app`
 - [ ] Sidebar item registered via `Menu::make()` with `to`, `icon`, `permission` and `priority`
 - [ ] Translation group added under `resources/lang/{en,vi}/<group>.php`
-- [ ] New permission (if any) added to a permission enum and registered in `PermissionServiceProvider`, then `php artisan permission:generate`
+- [ ] New permission (if any) added to a permission enum and registered from the module provider's `boot()`, then `php artisan permission:generate`
 - [ ] `pnpm run build` and `php artisan test` pass
 
 ## See also

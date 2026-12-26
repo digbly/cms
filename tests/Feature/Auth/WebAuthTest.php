@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use Digbly\Core\Auth\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,7 +10,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\URL;
-use Modules\Auth\Models\User;
 use Tests\TestCase;
 
 class WebAuthTest extends TestCase

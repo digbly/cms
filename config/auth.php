@@ -1,6 +1,6 @@
 <?php
 
-use Modules\Auth\Models\User;
+use Digbly\Core\Auth\Models\User;
 
 return [
 

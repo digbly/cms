@@ -89,10 +89,10 @@ their `defaults`.
 
 ## Admin integration
 
-`Modules\Admin\Http\Controllers\Admin\WidgetController` renders
-`admin::widgets.index` from `Modules\Admin\Support\WidgetCatalog` (sidebars,
+`Digbly\Core\Admin\Http\Controllers\Admin\WidgetController` renders
+`admin::widgets.index` from `Digbly\Core\Admin\Support\WidgetCatalog` (sidebars,
 widgets and the current assignments). The view submits the assigned widgets as
-`content` to `admin.widgets.update`; `Modules\Admin\Actions\Widget\UpdateSidebarWidgets`
+`content` to `admin.widgets.update`; `Digbly\Core\Admin\Actions\Widget\UpdateSidebarWidgets`
 writes the `theme_sidebars` rows for the sidebar.
 
 ## Conventions

@@ -2,17 +2,17 @@
 
 namespace Tests\Feature\Frontend;
 
+use Digbly\Core\Blog\Enums\CommentStatus;
+use Digbly\Core\Blog\Enums\PostStatus;
+use Digbly\Core\Blog\Models\Category;
+use Digbly\Core\Blog\Models\Comment;
+use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Facades\PageBlock;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Facades\Widget;
 use Digbly\Core\Models\Menus\Menu;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Blog\Enums\CommentStatus;
-use Modules\Blog\Enums\PostStatus;
-use Modules\Blog\Models\Category;
-use Modules\Blog\Models\Comment;
-use Modules\Blog\Models\Post;
 use Tests\TestCase;
 
 class FrontendTest extends TestCase

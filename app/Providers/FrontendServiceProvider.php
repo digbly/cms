@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Support\PostPresenter;
 use App\Support\SidebarData;
+use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Facades\Customize;
 use Digbly\Core\Facades\PageBlock;
 use Digbly\Core\Facades\PageTemplate;
@@ -17,7 +18,6 @@ use Digbly\Core\Support\Customizes\CustomizeControl;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Modules\Blog\Models\Post;
 
 class FrontendServiceProvider extends ServiceProvider
 {

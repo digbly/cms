@@ -19,7 +19,7 @@ composer dev                   # serve + queue listener + Vite dev server
 
 php artisan test                                        # all suites
 php artisan test --testsuite=AdminModule                # Unit | Feature | AdminModule | BlogModule
-php artisan test modules/admin/tests/Feature/Admin/PagePageTest.php
+php artisan test packages/core/tests/App/Admin/Feature/Admin/PagePageTest.php
 php artisan test --filter=test_super_admin_can_view_pages
 
 vendor/bin/pint {path}         # CI runs `vendor/bin/pint --test` on the whole repo
@@ -33,25 +33,29 @@ A new module that ships tests needs its own `<testsuite>` in `phpunit.xml`, othe
 
 ### Core package
 
-Shared code lives in `packages/core` (`digbly/core`, namespace `Digbly\Core\`): module loader, registries, facades, shared models, core migrations and config. It is a separate git repository that this one ignores, installed through a Composer path repository. `app/` only holds application wiring and the public site. Core code must not depend on `App\` or `Modules\`. To override a core config file, run `php artisan vendor:publish --tag=core-config`.
+Shared code lives in `packages/core` (`digbly/core`, namespace `Digbly\Core\`): module loader, registries, facades, shared models, core migrations and config, plus the built-in Admin, Auth and Blog features. It is a separate git repository that this one ignores, installed through a Composer path repository. `app/` only holds application wiring and the public site. Core code must not depend on `App\` or `Modules\` (built-in views still use the host's `<x-ui.*>` components and Vite entries). To override a core config file, run `php artisan vendor:publish --tag=core-config`.
+
+### Built-in features
+
+Admin, Auth and Blog are always on and live in the core package: code in `src/{Admin,Auth,Blog}` (`Digbly\Core\<Feature>\`), views and lang in `resources/{admin,auth,blog}`, routes in `routes/{admin,auth,blog}.php`, migrations in `database/migrations`. `CoreServiceProvider` registers their providers and permissions. View namespaces (`admin::`, `auth::`, `blog::`) and route names are unchanged. Their tests need the host app: they live in `packages/core/tests/App` and run with `php artisan test`; the other core tests run with `vendor/bin/phpunit` inside `packages/core`.
 
 ### Modules and boot order
 
 Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.json` files are merged into the root autoload by `wikimedia/composer-merge-plugin`.
 
-- `CoreServiceProvider` is auto-discovered from the core package, so it registers before the application providers. `bootstrap/providers.php` order still matters. `Admin` and `Auth` are core and registered there directly. Other modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
+- `CoreServiceProvider` is auto-discovered from the core package, so it registers before the application providers. `bootstrap/providers.php` order still matters. Modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
 - The default activator is `Digbly\Core\Modules\DatabaseActivator` (statuses stored in settings). Tests use `TestingActivator` (`MODULES_ACTIVATOR=testing`), which treats every module as enabled.
 - Migrations of **all** modules run regardless of activation. Activation only gates providers, routes and translations. `Auth` owns the `users` table and `User` model.
 - `FrontendServiceProvider` is registered last and loads `routes/frontend.php` in `booted()`, because that file ends with a catch-all `/{slug}`. Public routes belong there, above the catch-all. Locale-prefixed routes are registered before the unprefixed ones.
 
 ### Registries
 
-Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `packages/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `modules/blog/app/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
+Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `packages/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `packages/core/src/Blog/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
 
 ### Admin requests
 
-- Module routes (`modules/<name>/routes/web.php`) sit under `auth:web` and `config('app.admin_prefix')`, are named `admin.<module>.<resource>.<action>` or `admin.<resource>.<action>`, and each action is guarded by `RequireAdminPermission::class.':'.<Permission>->value`.
-- A permission is an enum case in the module, spread into `PermissionRegistry` in `App\Providers\PermissionServiceProvider`, then synced with `php artisan permission:generate`. The same string is used on the route and the sidebar item. `users.is_super_admin` bypasses all checks.
+- Admin routes (`packages/core/routes/*.php`, `modules/<name>/routes/web.php`) sit under `auth:web` and `config('app.admin_prefix')`, are named `admin.<module>.<resource>.<action>` or `admin.<resource>.<action>`, and each action is guarded by `RequireAdminPermission::class.':'.<Permission>->value`.
+- A permission is an enum case, spread into `PermissionRegistry` (built-in ones in `CoreServiceProvider`, module ones in the module provider), then synced with `php artisan permission:generate`. The same string is used on the route and the sidebar item. `users.is_super_admin` bypasses all checks.
 - Controllers use the `AuthorizesAdmin` trait to pass per-action `abilities` to views. Multi-step writes live in `app/Actions/`.
 - `ShareAdminViewData` (appended to the `web` group) shares `$authUser` (a lazy closure), `$flash`, the permission-filtered `$adminMenu`, `$adminPrefix` and `$locale`.
 - Views use module namespaces (`admin::`, `auth::`, `blog::`), extend `admin::layouts.app`, and reuse `resources/views/components/ui/*`.

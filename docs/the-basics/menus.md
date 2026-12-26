@@ -53,7 +53,7 @@ permissions (super admins see everything). Each item has the shape:
 ]
 ```
 
-`modules/admin/resources/views/partials/sidebar.blade.php` renders this tree for
+`packages/core/resources/admin/views/partials/sidebar.blade.php` renders this tree for
 both the desktop rail and the mobile drawer, highlighting the active item from
 the current request path. Collapsing/expanding groups and the desktop rail is
 handled by Alpine.js (`adminShell` in `resources/js/app.js`).

@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use Digbly\Core\Blog\Models\Post;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Modules\Blog\Models\Post;
 
 class StoreCommentRequest extends FormRequest
 {

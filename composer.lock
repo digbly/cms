@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9e57df7c044c530277e661e61436c545",
+    "content-hash": "98f251dc2cd9d5a95d76bd7bc66073bb",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -525,12 +525,14 @@
             "dist": {
                 "type": "path",
                 "url": "packages/core",
-                "reference": "932c96f68b3d13299cca7ae9739ef34757dc0db5"
+                "reference": "d1a7a55a9a54fd5847ed7e2c2761eefebd3593ea"
             },
             "require": {
                 "astrotomic/laravel-translatable": "^11.17",
                 "darkaonline/l5-swagger": "^11.1",
                 "laravel/framework": "^12.0",
+                "laravel/passport": "^13.7",
+                "laravel/socialite": "^5.29",
                 "nwidart/laravel-modules": "^12.0",
                 "php": "^8.2",
                 "spatie/laravel-activitylog": "^4.12",
@@ -538,6 +540,11 @@
                 "spatie/laravel-permission": "^6.25",
                 "spatie/laravel-sitemap": "^8.0",
                 "spatie/laravel-translation-loader": "^2.8"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.24",
+                "orchestra/testbench": "^10.0",
+                "phpunit/phpunit": "^11.5.50"
             },
             "type": "library",
             "extra": {
@@ -557,6 +564,22 @@
                 },
                 "files": [
                     "src/Support/helpers.php"
+                ]
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Digbly\\Core\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "lint": [
+                    "pint"
+                ],
+                "lint:test": [
+                    "pint --test"
                 ]
             },
             "license": [

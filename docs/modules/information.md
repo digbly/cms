@@ -14,10 +14,11 @@ There is no client-side SPA router and no JSON page protocol. Features are
 - Shared Blade components live in `resources/views/components/ui/*` (alerts,
   badges, buttons, cards, inputs, selects, checkboxes, modals, pagination, rich
   text editor, theme toggle). The admin layout and sidebar live in
-  `modules/admin/resources/views/layouts/app.blade.php` and
-  `modules/admin/resources/views/partials/`.
-- Module views live in `modules/<name>/resources/views` and are loaded under the
-  module's view namespace, for example `view('admin::users.index')`,
+  `packages/core/resources/admin/views/layouts/app.blade.php` and
+  `packages/core/resources/admin/views/partials/`.
+- Module views live in `modules/<name>/resources/views` (the built-in features use
+  `packages/core/resources/<name>/views`) and are loaded under their view
+  namespace, for example `view('admin::users.index')`,
   `view('auth::auth.login')` and `view('blog::posts.index')`.
 - Views extend the shared layouts: `admin::layouts.app` for admin pages and
   `auth::layouts.auth` for guest auth pages.
@@ -46,7 +47,7 @@ modules/<name>/resources/
     layouts/                  # Module layouts (admin, auth)
     partials/                 # Layout fragments (sidebar, media picker, ...)
   lang/{en,vi}/               # Backend + view translations
-modules/admin/resources/views/
+packages/core/resources/admin/views/
   layouts/app.blade.php       # Admin shell
   partials/sidebar.blade.php  # Permission-filtered navigation tree
   partials/media-picker.blade.php
@@ -57,9 +58,9 @@ modules/admin/resources/views/
 Every feature is an `nwidart/laravel-modules` package with its own service
 provider, routes (`routes/web.php`), migrations, language files, tests and Blade
 views under `resources/views`. Modules are registered through their `module.json`
-manifest. `Admin` and `Auth` are core and always loaded from
-`bootstrap/providers.php`; every other module is loaded by
-`Digbly\Core\Modules\ModulesServiceProvider` from the activator settings.
+manifest and are loaded by `Digbly\Core\Modules\ModulesServiceProvider` from the
+activator settings. Admin, Auth and Blog are not modules: they live in
+`packages/core` and are always loaded by its `CoreServiceProvider`.
 
 See [Make CRUD](crud.md) for the end-to-end walkthrough of adding a module.
 

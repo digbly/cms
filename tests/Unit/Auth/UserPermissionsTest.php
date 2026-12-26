@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Auth;
 
+use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Modules\Auth\Models\User;
 use Tests\TestCase;
 
 class UserPermissionsTest extends TestCase
