@@ -57,7 +57,7 @@ class BuildThemeCommand extends Command
 
         $script = $this->option('dev') ? 'dev' : 'build';
 
-        $this->components->info("Building [{$theme->getName()}] with `npm run {$script}`...");
+        $this->components->info("Building [{$theme->getName()}] with `pnpm run {$script}`...");
 
         $process = Process::path($path);
 
@@ -65,7 +65,7 @@ class BuildThemeCommand extends Command
             $process = $process->timeout(300);
         }
 
-        $result = $process->run(['npm', 'run', $script]);
+        $result = $process->run(['pnpm', 'run', $script]);
 
         if ($result->failed()) {
             $this->components->error("Build failed for [{$theme->getName()}].");

@@ -133,7 +133,7 @@ existing admin and blog modules.
 ## 6. Build
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 Tailwind scans Blade views, so a newly added view or utility class is only
@@ -143,7 +143,7 @@ Vite dev server is running).
 ## Verify
 
 ```bash
-npm run build          # compile admin CSS + JS
+pnpm run build          # compile admin CSS + JS
 php artisan test       # AdminModule / BlogModule suites
 vendor/bin/pint        # PHP code style
 ```
@@ -158,7 +158,7 @@ vendor/bin/pint        # PHP code style
 - [ ] Sidebar item registered via `Menu::make()` with `to`, `icon`, `permission` and `priority`
 - [ ] Translation group added under `resources/lang/{en,vi}/<group>.php`
 - [ ] New permission (if any) added to a permission enum and registered in `PermissionServiceProvider`, then `php artisan permission:generate`
-- [ ] `npm run build` and `php artisan test` pass
+- [ ] `pnpm run build` and `php artisan test` pass
 
 ## See also
 

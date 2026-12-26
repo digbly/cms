@@ -17,7 +17,7 @@ class BuildThemeCommandTest extends TestCase
         Process::assertRan(function ($process): bool {
             $command = implode(' ', (array) $process->command);
 
-            return str_contains($command, 'npm run build');
+            return str_contains($command, 'pnpm run build');
         });
     }
 
@@ -30,7 +30,7 @@ class BuildThemeCommandTest extends TestCase
 
         Process::assertRan(fn ($process): bool => str_contains(
             implode(' ', (array) $process->command),
-            'npm run dev'
+            'pnpm run dev'
         ));
     }
 

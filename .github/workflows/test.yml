@@ -71,21 +71,18 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - uses: pnpm/action-setup@v6
+
     - uses: actions/setup-node@v4
       with:
-        node-version: '20'
-        cache: npm
-        cache-dependency-path: |
-          package-lock.json
-          themes/default/package-lock.json
+        node-version: '22'
+        cache: pnpm
 
     - name: Install Dependencies
-      run: npm ci
+      run: pnpm install --frozen-lockfile
 
     - name: Build assets
-      run: npm run build
+      run: pnpm run build
 
     - name: Build default theme assets
-      run: |
-        npm ci --prefix themes/default
-        npm run build --prefix themes/default
+      run: pnpm --dir themes/default run build

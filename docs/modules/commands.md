@@ -27,7 +27,7 @@ php artisan permission:generate         # Sync permissions from the registry
 ## Build, test, style
 
 ```bash
-npm run build                           # Build the admin Blade assets (CSS + Alpine.js)
+pnpm run build                          # Build the admin Blade assets (CSS + Alpine.js)
 php artisan test                        # Run the test suites
 vendor/bin/pint                         # Format PHP (PSR-12)
 ```

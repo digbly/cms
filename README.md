@@ -78,7 +78,7 @@ Turn features on and off from a single registry:
 
 - PHP 8.2 or newer with the usual Laravel extensions
 - Composer 2
-- Node.js 20+ and npm
+- Node.js 22+ and pnpm (`corepack enable` or `npm install -g pnpm`)
 - A database — SQLite works out of the box; MySQL / PostgreSQL are supported
 
 ---
@@ -100,9 +100,9 @@ php artisan migrate --seed
 php artisan permission:generate
 
 # 5. Install front-end dependencies (root and themes share one node_modules
-#    via npm workspaces) and build the admin Blade assets (CSS + Alpine.js)
-npm install
-npm run build
+#    via pnpm workspaces) and build the admin Blade assets (CSS + Alpine.js)
+pnpm install
+pnpm run build
 
 # 6. Build the default theme front end
 php artisan theme:build default

@@ -42,7 +42,7 @@ resolved in PHP before the page reaches the browser:
   placeholders inside stable wrappers — never on an `x-if`/`x-for` root or as
   the direct carrier of Alpine directives.
 
-Rebuild the admin bundle with `npm run build` after changing `resources/js` or
+Rebuild the admin bundle with `pnpm run build` after changing `resources/js` or
 adding Tailwind classes in Blade views.
 
 ## PHP helpers
