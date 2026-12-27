@@ -1,0 +1,723 @@
+# Changelog
+
+## [6.0.0] - 2026-12-27
+
+- Bump digbly/core dependency to v1.1.1
+- Serve public frontend routes from routes/web.php
+- Add rule for multi-language support to frontend code guidelines
+- Rename project to Digbly CMS in README
+- Add rule to read .claude/rules before writing code
+- Add frontend code rules for translations and admin editing
+- Document Composer create-project setup in README
+- Exclude docs from release archives and delegate agent guidance to CLAUDE
+- Add hooks documentation and update commands in CLAUDE.md
+- Generate Passport keys during project setup
+- Update digbly/core dependency version to ^1.0 in composer.json and composer.lock
+- Add Common Public Attribution License (CPAL-1.0) and update license references in README and composer.json
+- Remove obsolete tests and add new widget rendering tests
+- Install digbly/core from Packagist
+- Use the admin UI shipped by digbly/core
+- Refactor Blog Module: Remove Comments and Posts Tests, Update TestCase Structure, and Adjust PHPUnit Configuration
+- Adjust menu item priorities in Admin and Blog service providers for improved navigation order
+- Update project references from Juzaweb to Digbly and adjust related configurations
+- Add /.tmp to .gitignore to exclude temporary files from version control
+- Remove unused dependencies from composer.json and update digbly/core version in composer.lock
+- Implement frontend controllers and support classes for category, comment, post, and page management
+- Refactor imports to use Digbly\Core namespace across modules
+- Add CLAUDE.md for project guidance and commands
+- Remove unnecessary instruction for task clarification from AGENTS.md
+- Refactor theme management and sidebar rendering tests
+- chore: add pnpm workspace configuration and update theme build commands
+- Refactor code structure for improved readability and maintainability
+- chore: update keywords in composer.json to remove outdated entries
+- Refactor and enhance various components and scripts
+- Refactor theme structure: remove React components and TypeScript files, add Blade templates for pages, and update Vite configuration for improved asset management.
+- feat(seeders): add default theme demo seeder
+- Add sitemap documentation
+- Update docs examples with proper imports and permission wiring
+- docs: clarify permission enum declaration and registration
+- Replace CI setup steps with composer setup
+- Rename web controllers from Web to Admin namespace
+- Add post thumbnail support via media library
+- Remove OAuth key permission step from CI workflow
+- truck: Version 6.x
+- Move auth web routes into auth module
+- Add sitemap.xml and multi-language URL prefix support
+- Add local docs and update README link
+- Update Juzaweb CMS links in README.md
+- Clean up annotations in l5-swagger configuration
+- ci(workflow): update branch triggers for test pipeline to include develop
+- refactor(models): update Client model docblock and import Scope class
+- feat(admin): implement custom Client model and configure Passport to use it
+- feat(auth): integrate Laravel Passport and update API documentation configuration
+- refactor(config): update L5-Swagger configuration to use imported classes and constants
+- chore(cleanup): remove root configuration files and update User model
+- feat(cors): add default CORS configuration file
+- feat(api-docs): integrate Juzaweb API module and L5 Swagger for API documentation.
+- Add pint style checking to GitHub Actions workflows
+- Update Laravel version in README
+- Add 'auth' middleware to application configuration
+- deps(composer): update laravel/passport dependency to ^13.6
+- chore(composer): delete composer.lock
+- build: Add symfony/cache dependency and remove composer.phar.
+- feat(composer): Add juzaweb/blog module dependency.
+- refactor: remove blog module and obsolete module/theme stub files.
+- chore(theme): remove iTech theme and update build configuration and dependencies.
+- feat(core): register Translations and Permission service providers and update composer dependencies.
+- feat(admin-module): add composer.json for the admin module.
+- chore(deps): remove composer.lock file
+- ci: Add PHP extensions to GitHub Actions test workflow.
+- feat(ads-manager): remove ads-manager module and update related dependencies.
+- feat: Add firebase/php-jwt dependency and Juzaweb API key configuration.
+- refactor(composer): Replace multiple asset publish commands with a single `core:publish` command in `post-update-cmd`.
+- docs(README): update thumbnail image URL
+- chore(deps): remove package-lock.json
+- chore: delete composer.lock to force fresh dependency resolution.
+- feat(deps): add composer.lock to lock project dependencies
+- memo: Add changelog v5.0.0
+- build(deps): update composer dependencies and regenerate the lock file.
+- refactor(ci): move create-project-test job to a new workflow triggered on release publication
+- feat(ci): add job to test fresh project installation across PHP versions
+- feat: enable Juzaweb core, translations, and permission service providers by uncommenting their registrations.
+- feat: register new AppServiceProvider and comment out core module providers in bootstrap.
+- ci(composer): optimize composer install in CI with `--no-progress` and `--prefer-dist` flags.
+- ci(workflow): run tests against multiple PHP versions
+- ci(workflow): Simplify composer install command in test workflow.
+- feat(ads-manager, blog): implement video ad testing and configure blog module frontend assets
+- feat(readme): update features list to reflect multisite language support
+- docs(README): update project title capitalization and refine feature list
+- docs(readme): remove outdated documentation link and detailed API support checklist
+- feat(core): Add Juzaweb core initialization logic and update default environment variables in example configuration.
+- feat(s3): add `stream_route` configuration option to serve media files through an application route.
+- docs: update README with documentation links, system requirements, and remove demo site information.
+- docs(readme): Update JuzaWeb and documentation links, and remove obsolete sections for plugins, themes, and changelogs.
+- chore(composer): Remove imagick extension from required dependencies
+- chore(composer): remove composer.lock file
+- chore(composer): add local path repository for admin module and update lock file
+- refactor(admin): make Guest model extend Core Guest model for shared implementation.
+- ci: Adjust CI workflow to publish theme and remove local path Composer repositories.
+- chore(ci): Add database migration and installation steps to the test workflow.
+- refactor(ci): rename workflow job from laravel-tests to tests
+- chore(composer): Add Juzaweb API repository.
+- chore: Update composer dependencies to include `juzaweb/story-sharing` and centralize PHPUnit test directories.
+- feat: add juzaweb/story-sharing package, new composer repository, and example unit/feature tests.
+- feat: add juzaweb/story-sharing module and remove unused member authentication configurations.
+- feat: add Ads Manager and Blog modules, and iTech theme
+- chore(dependencies): remove composer.lock file
+- Update the required version for juzaweb/blog and adjust the autoload configuration.
+- Remove unused components and routes from Itech theme
+- Update composer.json description and add .gitkeep files for modules and themes
+- Add test workflow configuration
+- Update PHP version in Laravel workflow
+- tada: Version 5.x
+- Update README.md
+- Update require extention
+- :bug: Fix app path
+- :+1: Update CMS
+- :memo: Update readme
+- Update create-project.yml
+- :+1: Testing env
+- :+1: Update modules
+- :+1: Update gitignore
+- :bug: Fix test project
+- :+1: Disable test update
+- :tada: Update modules 1.0.3
+- :bug: Fix tests path
+- :bug: Fix path test ci/cd
+- :truck: Update .gitignore
+- :+1: Update readme
+- :truck: Remove example plugin
+- :bug: Fix unit test autoload
+- :+1: Import ckeditor
+- :+1: Show breadcrumb
+- :truck: Controller truck
+- :+1: Import bootstrap
+- :+1: Import js for old js
+- :+1: Compile plugin react with vite
+- :truck: Move resource js
+- :truck: Update gitignore
+- :truck: Move modules folder
+- :truck: Remove resources views
+- :truck: Move folder modules
+- :+1: Upload file manager tmp
+- :bug: Fix ci/cd
+- :bug: Fix disk upload by url
+- :+1: Media helper support
+- :bug: Fix get metadata
+- :bug: Fix load theme none templates
+- :+1: Add Upload to disk
+- :bug: Fix show file icon
+- :bug: Fix install test production
+- :+1: Make plugin UI
+- :+1: Run job in hour
+- :+1: Require Eager load dev
+- :bug: Fix assets url
+- :truck: Back change default theme
+- :truck: Remove the demo theme because it's not ready
+- :+1: Change build folder
+- :+1: Plugin make custom taxonomy UI
+- :bug: Fix supports register
+- :+1: Plugin make custom post types UI
+- :bug: Fix route
+- :+1: Make theme page template UI
+- :bug: Fix save data setting theme
+- :+1: Auto generate label post types
+- :+1: Make theme setting UI
+- :+1: Make new theme UI
+- :bug: Fix make admin command
+- :+1: Theme make custom taxonomy UI
+- :+1: Theme make custom post types UI
+- :+1: Build default theme
+- :+1: Exclude ssr backend
+- :+1: Make migration UI
+- :+1: Make CRUD UI
+- :+1: Custom taxonomy make UI
+- :+1: Custom post type make UI
+- :+1: Select module UI
+- :+1: DEV-Tool UI init
+- :tada: Change repository name
+- :bug: Fix to array datatable
+- :+1: Make CRUD command
+- :+1: Add lang form CRUD command
+- :+1: Add lang by column CRUD command
+- :truck: DEV commands factory
+- :bug: Fix make repository command
+- :+1: Add placeholder to textarea
+- :bug: Fix editor theme
+- :+1: Test Disabled frontend support
+- :+1: Disabled frontend support
+- :bug: Fix show page with template
+- :+1: Optimize repository classes
+- :+1: Add Repository validate
+- :+1: Render sidebar
+- :+1: Render sidebar demo
+- :memo: Factory: Add phpdoc
+- :bug: Fix save location config
+- :+1: Render other menu
+- :+1: Default theme build
+- :+1: Render primary menu
+- :+1: Factory menu builder
+- :bug: Fix post factory make thumbnail
+- :+1: Submit comments
+- :+1: Pagination inertia render
+- :+1: Refactor frontend query
+- :+1: Related posts
+- :+1: Related posts ajax support
+- :bug: Fix render theme ssr
+- :bug: Fix ssr theme render
+- :+1: Refactor theme routes
+- :bug: Fix save config array
+- :+1: Backend inertia layout
+- :bug: Fix duplicate load assets
+- Merge pull request #326
+- :+1: Run build ssr
+- :+1: Vite theme js include
+- :bug: Fix CONFLICT
+- :+1: SSR server
+- :+1: inertiajs theme support
+- :+1: Add react ts dev
+- :+1: Add inertia
+- :+1: Theme render helper
+- :+1: Support blade template
+- :bug: Fix install theme background
+- :+1: Update support
+- :+1: Disable auto start telescope
+- :bug: Fix index telescope table
+- :+1: Disabled multi languages
+- :bug: Fix test
+- :+1: Update 2023
+- :bug: Fix storage url
+- :bug: Fix Resource
+- :bug: Fix generate slug utf-8
+- :bug: Fix set/get command data
+- :+1: Make repository command
+- :memo: Update change logs
+- :+1: Update version
+- :bug: Fix show setting form
+- :bug: Fix show current version command
+- :memo: Update docs for Hook Action
+- :bug: Fix forgot password request
+- :+1: Webhook route support
+- :bug: Fix load route theme
+- :bug: Fix taxonomy form
+- :bug: Fix sort datatable
+- :bug: Fix hook resource
+- :bug: Fix show field view
+- :+1: Find fillable columns in table command
+- :memo: Update docs function
+- :+1: Support index hosting
+- :bug: Fix show og image page
+- :bug: Fix show og image post
+- :+1: Slug multi path support
+- :bug: Fix delete pages table
+- :+1: Add uuid for export
+- :+1: Update assets
+- :+1: Setting page register
+- :bug: Fix save configs
+- :bug: Fix show Post type resources
+- :bug: Fix customer resource register
+- :+1: Custom Resource Admin
+- :bug: Fix artisan template
+- :+1: Add index media tables
+- :+1: Multilang support Config
+- :+1: Assets routes
+- :bug: Fix comment
+- :bug: Fix more bug v3.3
+- :bug: Fix login recaptcha API
+- :bug: Fix show language admin
+- :bug: Fix repository namespace
+- :bug: Fix show key recaptcha
+- :+1: Add Taxonomy api
+- :+1: Add Criterias
+- :+1: Auth api swagger
+- :+1: Frontend api config
+- :+1: Default swagger response
+- :truck: Disabled API Admin
+- :bug: Fix show menu admin
+- :truck: Remove old views
+- :+1: Add api document menu
+- :+1: Swagger documentation views
+- :+1: PHP Fixer config
+- :+1: Repository package to locale
+- :+1: Add Repositories packages
+- :bug: Fix app default namespace
+- :+1: Theme translation commands
+- :+1: Comment with recaptcha
+- :+1: Register module permissions
+- :+1: Google captcha support
+- :bug: Fix loading form ajax
+- :+1: Login with recaptcha
+- :+1: Translate via dadatase
+- :+1: Get custom language
+- :+1: Load language json file
+- :+1: Update vendor
+- :bug: Fix php version
+- :+1: Export language theme
+- :+1: Export file lang json
+- :+1: Translate CMS to vi
+- :bug: Fix get translation modules
+- :+1: Translate plugin command
+- :+1: Translate import process
+- :+1: Translation Translate helper
+- :+1: TranslationImporter
+- :+1: Delete file
+- :+1: Download file
+- :+1: Update name file
+- :+1: Media file lazyload images
+- :+1: Media file preview
+- :+1: Show detail file
+- :+1: Show file name Media
+- :+1: Show Private posts
+- :+1: Filter media by extension
+- :bug: Fix select image input
+- :bug: Fix table EmailTemplate
+- :+1: Plugin editor
+- :+1: Admin management menu
+- :+1: Custom date setting
+- :bug: Fix add taxonomy in posts
+- :+1: Theme editor
+- :+1: Show theme tree
+- :bug: Fix send email
+- :+1: Send mail with register template
+- :+1: Edit register email template
+- :+1: Register default email template
+- :+1: Register email template HookAction
+- :+1: Page views with chartjs
+- :+1: Add news user chart
+- :+1: Change chart js page view
+- :+1: Change font backend
+- :+1: Admin log viewer
+- :+1: Translate with google
+- :+1: Translate module
+- :+1: Import with module
+- :bug: Fix map group key lang
+- :+1: Import to language line
+- :+1: Import Translation theme
+- :+1: Import text from plugin
+- :+1: Import text CMS
+- :bug: Fix show notification
+- :+1: Quick change language CMS
+- :bug: Fix test short code
+- :+1: Add Short code compile pages
+- :+1: ShortCode support
+- :+1: Short Code helper
+- :bug: Fix paginate media
+- :+1: Import url file manager
+- :+1: Upload from url file manager
+- :+1: Show thumb data
+- :+1: Change avatar profile
+- :+1: Change data collection resource
+- :+1: Show resize thumbnail
+- :truck: Post type controller
+- :+1: Thumbnail resize configs
+- :+1: Thumbnail size configs
+- :+1: Show default thumbnail post type
+- :+1: Default thumbnail config
+- :truck: Disable quick edit post type
+- :+1: Cache size command
+- :+1: Optimize query post types
+- :+1: Add page data support
+- :+1: Page data liked post support
+- :+1: Ajax like Frontend
+- :+1: Cache query Frontend
+- :+1: Fail back view search
+- :bug: Fix import post helper
+- :bug: Fix get resource FE
+- :+1: Post filter field
+- :+1: Make block theme command
+- :+1: Custom field row
+- :+1: Resource custom table
+- :+1: Resource with custom models
+- :bug: Fix resource route
+- :+1: Register resource class
+- :+1: Field service
+- :+1: Add Field service
+- :+1: Add UUIDPrimaryKey support
+- :bug: Fix path generate command
+- :+1: Example plugin post type
+- :bug: Fix delete action ResourceManagement
+- :+1: ClearCacheExpiredCommand
+- :+1: Regsiter ResourceManagement
+- :bug: Fix load plugin
+- :bug: Fix show upload module
+- :bug: Fix show themes network
+- :bug: Fix show security input
+- :+1: Clear cache when edit site
+- :bug: Fix show posts per page
+- :bug: Fix change input security
+- :bug: Fix get network url
+- :bug: Fix config defaults
+- :+1: Delete mapping domain site
+- :+1: Add mapping domain site
+- :bug: Fix login subsite
+- :bug: Fix login url network
+- :bug: Fix clear cache on update model
+- :bug: Fix Controller network
+- :bug: Fix show folder media
+- :+1: Config file systems
+- :bug: Fix load message
+- :+1: Check extensions upload media
+- :bug: Fix api route
+- :+1: Resource model helper
+- :bug: Fix link buy module
+- :+1: Input security field
+- :+1: Upload url field
+- :+1: Updates command
+- :+1: Update themes command
+- :+1: Update plugins command
+- :memo: Update guide docs
+- :bug: Fix social login fb
+- :+1: Juzaweb API service
+- :+1: Buy theme
+- :+1: Show buy module modal
+- :truck: Truck cms
+- :bug: Fix get resource data
+- :bug: Fix multi select
+- :bug: Fix clear cache theme
+- :truck: Rename namespace PostManager
+- :+1: Make models ide helpers
+- :truck: Publish configs
+- :+1: Add query cache helpers
+- :+1: Update migrate stub
+- :+1: API Admin user
+- :+1: API Admin post-type
+- :truck: Rename ReCaptcha Validator
+- :bug: Fix generate slug
+- :truck: Rename PostCreator to PostManager service
+- :+1: Post importer support
+- :memo: Generate docs models
+- :+1: Show social login form default
+- :bug: Fix show trans text
+- :bug: Fix save social config
+- :bug: Fix menu mobile default theme
+- :+1: API Admin menu
+- :+1: Form select post
+- :bug: Fix load on make plugin
+- :+1: Add custom body class
+- :+1: Security Vulnerabilities
+- :+1: Adminbar config
+- :+1: Download template command
+- :bug: Fix stub make theme
+- :+1: Download styles command
+- :bug: Fix send notification
+- :+1: Mix for prod
+- :bug: Fix Notification datatable
+- :truck: Remove vendor file managers
+- :bug: Fix show page
+- :bug: Fix admin prefix url
+- :+1: Admin profile view Notification
+- :+1: Admin profile change password
+- :+1: Admin profile info
+- :+1: New styles checkbox table
+- :+1: New styles translations
+- :+1: Add translation module
+- :+1: New styles
+- :+1: Remove turbolinks
+- :truck: Remove turbolinks
+- :+1: Add passport package
+- :bug: Fix bugs
+- :+1: Quick edit
+- :+1: Quick edit title, status
+- :+1: Add taxonomy post type table
+- :+1: Import form Wordpress
+- :bug: Fix update count post
+- :bug: Fix check permission
+- :memo: Update version
+- :bug: Fix filter datatable
+- :+1: Show parent categories
+- :+1: Style Selete tags, categories
+- :bug: Fix test plugin
+- :bug: Fix test theme
+- :+1: Test after update
+- :bug: Fix update CMS
+- :bug: Fix show Field value
+- :+1: Update packages
+- :+1: Backup setting
+- :+1: Auto ping SEO
+- :+1: SEO configs
+- :+1: Style setting form
+- :+1: Add seo form
+- :+1: Theme config fields
+- :bug: Fix phpcs
+- :+1: Api post type
+- :bug: Fix update test
+- :bug: Fix migration
+- :+1: Check resource permissions
+- :+1: Check permissions
+- :+1: Role permission
+- :+1: Add permission package
+- :+1: Register permission resource
+- :+1: Add register permission hook
+- :bug: Fix get update version
+- :bug: Fix dev tool
+- :+1: Network multisite
+- :+1: Network plugins management
+- :+1: Validate install module network
+- :+1: Network sites management
+- :+1: Upload plugins
+- :+1: Upload theme
+- :+1: Upload theme Event
+- :bug: Fix load files plugin
+- :bug: Fix theme route
+- :bug: Fix autoload plugins
+- :bug: Fix add column translations
+- :+1: Add play subtitle
+- :+1: Add proxy url for dev
+- :+1: Add browserSync for dev
+- :bug: Fix call get_post_taxonomies
+- :+1: Add default config twig
+- :+1: Add more features
+- :+1: Window reload Datatable
+- :memo: Update Readme
+- :truck: Rollback editor BB Code
+- :bug: Fix Convert content editor
+- :+1: Convert content editor
+- :+1: Add convert editor
+- :bug: Fix url image editor
+- :bug: Fix icon file file-manager
+- :+1: Import from blogger
+- :+1: Import from blogger process
+- :+1: Import data blogger helper
+- :+1: Show number notify
+- :+1: Post/Feed per page config
+- :bug: Fix register send command
+- :+1: Update notify
+- :+1: Update jobs table
+- :bug: Fix media browser
+- :bug: Fix install in hosting
+- :bug: Fix theme asset url
+- :bug: Fix media test
+- :bug: Fix check installed
+- :bug: Fix update
+- :bug: Fix clear cache update
+- :+1: Update package CMS
+- :+1: Inertiajs config
+- :+1: Init inertiajs
+- :bug: Fix cache theme config
+- :+1: Update CMS test
+- :memo: Fix ide helper
+- :memo: Change Slogan
+- :memo: Remove email author
+- :+1: Theme update test
+- :+1: Plugin update test
+- :+1: Theme unit test
+- :+1: Add event dump autoload plugin
+- :bug: Fix publish plugin command
+- :truck: Change license comment
+- :+1: Change folder assets plugin
+- :+1: Delete theme
+- :bug: Fix require plugin active theme
+- :bug: Fix install plugin theme require
+- :bug: Fix theme install js
+- :+1: Backend message helper
+- :+1: Theme activate helper
+- :+1: Update multi step
+- :+1: Update plugin multi step
+- :+1: Update theme multi step
+- :+1: Updater js support
+- :bug: Fix Updater
+- :+1: Show theme update button
+- :truck: Theme helpers
+- :truck: Theme helpers + Rename ThemeFacade to ThemeLoader Facade
+- :truck: Plugin helpers
+- :truck: Theme helper
+- :+1: Add assets route
+- :+1: Add assets route for storage
+- :+1: Add assets route for plugins
+- :+1: Add assets route for themes
+- :+1: Ignore testing env
+- :+1: Custom autoload file plugins
+- :+1: Add Media unit test
+- Rename LICENSE to LICENSE.md
+- Create LICENSE
+- :bug: Fix show popular news
+- :bug: Fix install with composer
+- :bug: Fix unit test
+- :+1: Update command project
+- :+1: Deploy workflows
+- :bug: Fix check update
+- :bug: Fix unlink tmp upload file management
+- :+1: Add screenshots theme default/gamxo
+- :+1: Check CMS config
+- :+1: Split packages module
+- :bug: Fix test auth
+- :bug: Fix test register
+- :bug: Fix run install final
+- :bug: Test and fix reset password
+- :bug: Test and fix auth
+- :bug: Fix load theme
+- :bug: Fix run migrate active plugin
+- :+1: Add Repository
+- :+1: Overwrite config :+1: Clear cache command :+1: Model helpers
+- :memo: Update docs models
+- :sparkles: Add style publish themes
+- :sparkles: Install plugin
+- :sparkles: Install theme
+- :bug: Fix get data response
+- :sparkles: Get install theme
+- :truck: Truck plugin loader
+- :bug: Fix installer CMS
+- :sparkles: Publish load translation
+- :sparkles: Publish translation
+- :sparkles: Autoload plugin resource
+- :bug: Fix editor layout
+- :bug: Fix enqueue styles
+- :bug: Fix register admin page
+- :truck: DevTool module
+- :truck: Frontend module
+- :sparkles: Cache Group Support
+- :tada: Add repository
+- :tada: Add example plugin
+- :bug: Fix install command
+- :memo: Change package docs
+- :bug: Exclude test auth
+- :sparkles: Post api
+- :sparkles: Login api
+- :sparkles: Swagger api document support
+- :sparkles: Add sanctum package
+- feat/api :sparkles: Breeze auth
+- :bug: Fix admin auth layout
+- :sparkles: Add custom styles cms
+- :sparkles: Email template generate
+- :bug: Fix cookie cart
+- :bug: Fix database ecome
+- :sparkles: Register page and register page resource
+- :memo: Model ide helpers
+- :sparkles: Checkout page config
+- :bug: Fix plugin resource namespace
+- :sparkles: Add orders table e-commerce plugin
+- :sparkles: Add ecommerce payment packages
+- :bug: Fix truck cms
+- feat/ecommerce-plugin :truck: Table demo
+- :contructstion: feat/ecommerce-plugin in progress
+- :sparkles: Add none mix assets cms
+- :bug: Fix remove folder file manager
+- :truck: Truck styles cms
+- :bug: Fix show total store file manager
+- :bug: Fix find trans command
+- :sparkles: Google translate cms
+- :sparkles: Refix datatable get data by controller resource
+- :sparkles: Add generate translation command
+- :sparkles: Add test full version
+- :memo: Add demo admin
+- :bug: Fix folder database
+- :sparkles: Move tool to cms
+- :memo: General ide helper
+- :bug: Fix feed render
+- :sparkles: Move sitemap to cms
+- :sparkles: Social login cms
+- :bug: Fix test action
+- :bug: Fix database load
+- :bug: Fix bug truck
+- :truck: Add module cms
+- :truck: Add installer cms
+- :truck: Add permission cms
+- :truck: Truck folder cms
+- fix/fix-installer :bug: Fix phpcs
+- fix/fix-installer :bug: Fix active theme
+- fix/fix-installer :bug: Fix browser install
+- :sparkles: Gamxo theme styles
+- feat/gamxo-theme :tada: Add Gamxo theme
+- feat/change-namespace-view-layout :truck: Change namespace layout theme
+- fix/fix-theme-route :mymo: Update readme
+- fix/fix-theme-route :bug: Fix theme routes
+- feat/unit-testing :bug: Fix Test Post
+- feat/unit-testing :sparkles: Test User
+- feat/unit-testing :sparkles: Test Dashboard data
+- feat/unit-testing :bug: Fix test post
+- feat/unit-testing :sparkles: Plugin enable/disable unit test
+- feat/unit-testing :bug: Fix database site
+- feat/unit-testing :sparkles: Log viewer config
+- feat/unit-testing :bug: Fix autoload providers
+- feat/unit-testing :sparkles: Post frontend test
+- feat/add-admin-bar :sparkles: Add admin bar
+- feat/user-permission :bug: Fix Check Permission menu
+- feat/user-permission :bug: Fix migrate rollback
+- feat/user-permission :bug: Fix menu Permission
+- feat/user-permission :truck: Move Permission plugin to package
+- feat/user-permission :sparkles: Check Permission menu
+- feat/user-permission :sparkles: Generate permission command
+- feat/user-permission :sparkles: Autoload plugin movie
+- feat/user-permission :bug: Fix plugin autoload
+- feat/user-permission :bug: Fix plugin install
+- feat/testing-setup :sparkles: Create project test
+- feat/testing-setup :bug: Fix unit test
+- feat/testing-setup :bug: Fix test
+- feat/testing-setup :sparkles: Test all brand
+- feat/testing-setup :bug: Fix test post types
+- feat/testing-setup :tada: Test init
+- feat/change-actions-init :bug: Fix Db Activator
+- feat/change-actions-init :truck: Autoload plugin in active
+- fix/fix-action-register :truck: Ide helpers
+- fix/fix-action-register :bug: Fix register action plugin
+- feat/change-actions-init :truck: Change register actions
+- feat/selfupdater :bug: Fix git action
+- feat/selfupdater :bug: Fix page block
+- feat/selfupdater :sparkles: Update command
+- feat/selfupdater :sparkles: Add git action
+- feat/selfupdater :bug: Fix load theme
+- feat/selfupdater :bug: Fix Self updater
+- feat/selfupdater :sparkles: Selfupdater command
+- feat/selfupdater :sparkles: Selfupdater package
+- feat/installer :sparkles: Browser installer
+- feat/installer :bug: Fix translation
+- feat/installer :sparkles: Add route controller
+- :sparkles: Add phpcs
+- feat/init-plugin :sparkles: Plugins
+- feat/init-plugin :sparkles: Visible plugin
+- feat/init-plugin :sparkles: Add tool plugin
+- feat/init-plugin :sparkles: Add permission plugin
+- feat/init-plugin :sparkles: Add ecommerce plugin
+- feat/init-plugin :sparkles: Add Social Login plugin
+- feat/init-plugin :sparkles: Add translation plugin
+- feat/init-plugin :sparkles: Add notification plugin
+- feat/seo-plugin :sparkles: Add seo plugin
+- :bug: Fix active plugin
+- :bug: Fix active theme
+- :bug: Fix validate email template
+- :bug: Fix register
+- :truck: Ide helper
+- :truck: Move language package
+- :tada: Begin a project
+
+[6.0.0]: https://github.com/digbly/cms/releases/tag/v6.0.0
