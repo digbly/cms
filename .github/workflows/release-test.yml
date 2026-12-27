@@ -10,13 +10,16 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        php-version: ['8.2', '8.3']
+        php-version: ['8.2', '8.3', '8.4']
 
     steps:
-    - uses: shivammathur/setup-php@15c43e89cdef867065b0213be354c2841860869e
+    - uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-version }}
+        extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite3, pdo_sqlite, pdo_mysql, pdo_pgsql, bcmath, soap, intl, gd, exif, iconv
+        coverage: none
     - name: Create Project
       run: composer create-project --prefer-dist digbly/cms blog
     - name: Copy .env
@@ -48,4 +51,5 @@ jobs:
         DB_DATABASE: database/database.sqlite
       run: php artisan test
     - name: Execute pint
+      working-directory: ./blog
       run: vendor/bin/pint --test
