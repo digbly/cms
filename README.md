@@ -1,4 +1,4 @@
-# Laravel CMS
+# Digbly CMS
 
 **A modular CMS platform for Laravel 12 — build once, extend forever.**
 
@@ -10,7 +10,7 @@ forking a monolith. Features are pluggable modules, and every screen is a server
 
 ---
 
-## Why Laravel CMS?
+## Why Digbly CMS?
 
 Most CMSes make you choose between a rigid plugin system or bending a monolith to
 your will. This one gives you both an opinionated foundation **and** clean seams:
@@ -28,10 +28,9 @@ your will. This one gives you both an opinionated foundation **and** clean seams
 - **Battle-tested internals** — Spatie permissions, media library, activity log,
   translatable models and OpenAPI annotations come pre-wired.
 
-Turn features on and off from a single registry:
+Turn features on and off from a single registry `modules/statuses.json`:
 
 ```json
-// modules/statuses.json
 {
   "Reports": true
 }
