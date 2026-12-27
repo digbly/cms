@@ -79,6 +79,42 @@ Turn features on and off from a single registry:
 
 ## Installation
 
+### Create a new project with Composer
+
+The quickest way to start is with Composer's `create-project`:
+
+```bash
+composer create-project --prefer-dist digbly/cms my-cms
+cd my-cms
+```
+
+The `post-create-project-cmd` hook automatically copies `.env.example` to `.env`,
+generates the application key, creates the SQLite database, runs migrations and
+generates the Passport keys. Then finish the setup:
+
+```bash
+# 1. Seed the database (demo user and site content)
+php artisan db:seed
+
+# 2. Generate the permissions registry
+php artisan permission:generate
+
+# 3. Install front-end dependencies and build the admin and public
+#    assets (CSS + Alpine.js)
+pnpm install
+pnpm run build
+```
+
+Then start the application:
+
+```bash
+php artisan serve
+```
+
+### From source
+
+Use this when you already have a checkout of the repository:
+
 ```bash
 # 1. Install PHP dependencies
 composer install
