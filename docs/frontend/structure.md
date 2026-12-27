@@ -5,8 +5,8 @@ Alpine.js. It lives inside the application like any other code.
 
 | Path | Content |
 | --- | --- |
-| `routes/frontend.php` | Public routes, named `frontend.*` and `frontend.locale.*`. |
-| `app/Providers/FrontendServiceProvider.php` | Sidebars, widgets, page templates/blocks, theme settings, customizer panels and route loading. |
+| `routes/web.php` | Public routes, named `frontend.*` and `frontend.locale.*`. |
+| `app/Providers/FrontendServiceProvider.php` | Sidebars, widgets, page templates/blocks, theme settings and customizer panels. |
 | `app/Http/Controllers/` | Public controllers. |
 | `app/Support/` | Presenters and view data (brand, menu, sidebar, posts). |
 | `resources/views/frontend/` | `layout.blade.php`, `pages/` and `components/`. |
@@ -18,10 +18,9 @@ Alpine.js. It lives inside the application like any other code.
 
 ## Routes
 
-`routes/frontend.php` ends with a catch-all `/{slug}` page route, so
-`FrontendServiceProvider` loads it after every other provider has registered its
-routes. Put public routes in that file, above the catch-all, not in
-`routes/web.php`.
+Public routes live in `routes/web.php` and end with a catch-all `/{slug}` page
+route. Put new public routes above the catch-all so they are never shadowed by
+it.
 
 ## Assets
 

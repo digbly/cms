@@ -46,7 +46,7 @@ Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.j
 - `CoreServiceProvider` is auto-discovered from the core package, so it registers before the application providers. `bootstrap/providers.php` order still matters. Modules are booted by `Digbly\Core\Modules\ModulesServiceProvider` (which replaces the package's discovered provider) according to the activator.
 - The default activator is `Digbly\Core\Modules\DatabaseActivator` (statuses stored in settings). Tests use `TestingActivator` (`MODULES_ACTIVATOR=testing`), which treats every module as enabled.
 - Migrations of **all** modules run regardless of activation. Activation only gates providers, routes and translations. `Auth` owns the `users` table and `User` model.
-- `FrontendServiceProvider` is registered last and loads `routes/frontend.php` in `booted()`, because that file ends with a catch-all `/{slug}`. Public routes belong there, above the catch-all. Locale-prefixed routes are registered before the unprefixed ones.
+- `FrontendServiceProvider` is registered last and only registers site registries. Public routes live in `routes/web.php` and end with a catch-all `/{slug}`; the web route file is loaded after the core/admin/auth routes. New public routes belong above the catch-all. Locale-prefixed routes are registered before the unprefixed ones.
 
 ### Registries
 

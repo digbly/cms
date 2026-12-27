@@ -16,7 +16,6 @@ use Digbly\Core\Models\ThemeSidebar;
 use Digbly\Core\Support\Customizes\Customize as CustomizeBuilder;
 use Digbly\Core\Support\Customizes\CustomizeControl;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class FrontendServiceProvider extends ServiceProvider
@@ -34,25 +33,6 @@ class FrontendServiceProvider extends ServiceProvider
         $this->registerPageBlocks();
         $this->registerThemeSettings();
         $this->registerCustomizePanels();
-        $this->registerRoutes();
-    }
-
-    /**
-     * The public routes end with a catch-all page route, so they are loaded
-     * only after every other provider has registered its own routes.
-     */
-    protected function registerRoutes(): void
-    {
-        if ($this->app->routesAreCached()) {
-            return;
-        }
-
-        $this->app->booted(function (): void {
-            Route::middleware('web')->group(base_path('routes/frontend.php'));
-
-            Route::getRoutes()->refreshNameLookups();
-            Route::getRoutes()->refreshActionLookups();
-        });
     }
 
     /**
