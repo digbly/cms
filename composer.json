@@ -46,6 +46,7 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
+            "@php -r \"file_exists('storage/oauth-private.key') || file_exists('storage/oauth-public.key') || passthru(escapeshellarg(PHP_BINARY).' artisan passport:keys');\"",
             "@php artisan migrate --force"
         ],
         "dev": [
@@ -70,7 +71,8 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php artisan migrate --graceful --ansi"
+            "@php artisan migrate --graceful --ansi",
+            "@php -r \"file_exists('storage/oauth-private.key') || file_exists('storage/oauth-public.key') || passthru(escapeshellarg(PHP_BINARY).' artisan passport:keys');\""
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
