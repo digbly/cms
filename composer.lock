@@ -521,16 +521,16 @@
         },
         {
             "name": "digbly/core",
-            "version": "v1.0.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/digbly/cms-core.git",
-                "reference": "105538de76d42874e5c9134071c8adefca949607"
+                "reference": "82d9602d765103ded1a97aad5b03e1643b5bb06c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/digbly/cms-core/zipball/105538de76d42874e5c9134071c8adefca949607",
-                "reference": "105538de76d42874e5c9134071c8adefca949607",
+                "url": "https://api.github.com/repos/digbly/cms-core/zipball/82d9602d765103ded1a97aad5b03e1643b5bb06c",
+                "reference": "82d9602d765103ded1a97aad5b03e1643b5bb06c",
                 "shasum": ""
             },
             "require": {
@@ -577,12 +577,13 @@
                 "CPAL-1.0"
             ],
             "description": "Core of Digbly CMS: module loader, registries, facades and shared models.",
+            "homepage": "https://digbly.com",
             "support": {
                 "issues": "https://github.com/digbly/cms-core/issues",
-                "source": "https://github.com/digbly/cms-core/tree/v1.0.0"
+                "source": "https://github.com/digbly/cms-core/tree/v1.1.1"
             },
-            "time": "2026-12-26T10:53:08+00:00",
-            "published-time": "2026-12-26T10:54:44+00:00"
+            "time": "2026-12-27T08:47:34+00:00",
+            "published-time": "2026-12-27T08:48:19+00:00"
         },
         {
             "name": "doctrine/dbal",
