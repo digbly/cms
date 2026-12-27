@@ -144,6 +144,7 @@ docs/           In-depth guides for the basics, modules and the front end
 - [Widgets & Sidebars](docs/the-basics/widgets.md)
 - [Pages, Templates & Blocks](docs/the-basics/pages.md)
 - [Sitemap](docs/the-basics/sitemap.md)
+- [Hooks](docs/the-basics/hooks.md)
 
 **Modules**
 - [Information](docs/modules/information.md)

@@ -11,7 +11,7 @@ Modular CMS on Laravel 12 (PHP 8.2+). Both the admin panel and the public site a
 ## Commands
 
 ```bash
-composer setup                 # install, .env, key, migrate
+composer setup                 # install, .env, app key, Passport keys, migrate
 php artisan migrate --seed     # seeds test@example.com / password plus demo site content
 php artisan permission:generate
 pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin assets ship with digbly/core
@@ -52,6 +52,10 @@ Features are `nwidart/laravel-modules` packages in `modules/`; their `composer.j
 
 Core exposes registries that modules fill from their provider's `boot()`: `Menu` (admin sidebar), `MenuBox` and `NavMenu` (editable site menus), `Widget`, `Sidebar`, `PageTemplate`, `PageBlock`, `ThemeSetting`, `Customize`, `Setting`, `Sitemap`, `AdminTranslation`. Each is a facade in `vendor/digbly/core/src/Facades` over a contract in `Contracts`, bound in `CoreServiceProvider` to a repository in `Support`. Extend the system by registering with these, not by editing shared views. `vendor/digbly/core/src/Blog/Providers/BlogServiceProvider.php` is the reference example; the public-site widgets and templates are registered in `FrontendServiceProvider`.
 
+### Hooks
+
+Modules change core behaviour with WordPress-like actions and filters (`add_action`, `add_filter`, `@do_action` in Blade), registered in a provider's `boot()`. Needs a core release newer than 1.0.0. See `docs/the-basics/hooks.md`.
+
 ### Admin requests
 
 - Admin routes (`vendor/digbly/core/routes/*.php`, `modules/<name>/routes/web.php`) sit under `auth:web` and `config('app.admin_prefix')`, are named `admin.<module>.<resource>.<action>` or `admin.<resource>.<action>`, and each action is guarded by `RequireAdminPermission::class.':'.<Permission>->value`.
@@ -72,4 +76,4 @@ Translatable models use `astrotomic/laravel-translatable` with separate `*Transl
 
 ## Docs
 
-`docs/the-basics/` (settings, permissions, menus, widgets, pages, sitemap, translation), `docs/modules/` (CRUD walkthrough, routing, helpers, commands) and `docs/frontend/`. Read the relevant file before adding a module or registry entry.
+`docs/the-basics/` (settings, permissions, menus, widgets, pages, sitemap, translation, hooks), `docs/modules/` (CRUD walkthrough, routing, helpers, commands) and `docs/frontend/`. Read the relevant file before adding a module or registry entry.
