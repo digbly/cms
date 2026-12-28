@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.0.1] - 2026-12-28
+
+- Bump digbly/core to v1.2.0
+- Normalize frontend rule formatting
+- Expand release test matrix to PHP 8.4
+
 ## [6.0.0] - 2026-12-27
 
 - Bump digbly/core dependency to v1.1.1
@@ -720,4 +726,5 @@
 - :truck: Move language package
 - :tada: Begin a project
 
+[6.0.1]: https://github.com/digbly/cms/releases/tag/v6.0.1
 [6.0.0]: https://github.com/digbly/cms/releases/tag/v6.0.0
