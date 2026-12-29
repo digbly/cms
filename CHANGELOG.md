@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.0.2] - 2026-12-29
+
+- Remove frontend-code Claude rule file
+
 ## [6.0.1] - 2026-12-28
 
 - Bump digbly/core to v1.2.0
@@ -726,5 +730,6 @@
 - :truck: Move language package
 - :tada: Begin a project
 
+[6.0.2]: https://github.com/digbly/cms/releases/tag/v6.0.2
 [6.0.1]: https://github.com/digbly/cms/releases/tag/v6.0.1
 [6.0.0]: https://github.com/digbly/cms/releases/tag/v6.0.0
