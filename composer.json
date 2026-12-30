@@ -49,6 +49,12 @@
             "@php -r \"file_exists('storage/oauth-private.key') || file_exists('storage/oauth-public.key') || passthru(escapeshellarg(PHP_BINARY).' artisan passport:keys');\"",
             "@php artisan migrate --force"
         ],
+        "digbly:prepare": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php -r \"getenv('APP_KEY') || preg_match('/^APP_KEY=\\S+/m', file_get_contents('.env')) || passthru(escapeshellarg(PHP_BINARY).' artisan key:generate --force');\"",
+            "@php -r \"getenv('PASSPORT_PRIVATE_KEY') || file_exists('storage/oauth-private.key') || passthru(escapeshellarg(PHP_BINARY).' artisan passport:keys');\"",
+            "@php -r \"is_link('public/storage') || symlink('../storage/app/public', 'public/storage');\""
+        ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"pnpm run dev\" --names=server,queue,vite --kill-others"
