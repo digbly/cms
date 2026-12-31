@@ -12,9 +12,8 @@
   "env": {
     "APP_ENV": "production",
     "APP_DEBUG": "false",
-    "LOG_CHANNEL": "stderr",
     "LOG_LEVEL": "warning",
-    "VIEW_COMPILED_PATH": "/tmp/digbly-cms-views",
+    "LOG_STACK": "daily",
     "DB_CONNECTION": "mariadb",
     "SESSION_DRIVER": "database",
     "CACHE_STORE": "database",
