@@ -22,7 +22,7 @@
   },
   "database": {
     "engine": "mariadb",
-    "migrate": "php artisan migrate --force --seed --seeder=DeploySeeder"
+    "migrate": "php artisan migrate --force && php artisan permission:generate"
   },
   "worker": ["php", "artisan", "queue:work", "--tries=3"],
   "excludeFiles": "{tests/**,docs/**,.github/**,.codegraph/**}"
