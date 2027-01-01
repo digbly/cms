@@ -521,16 +521,16 @@
         },
         {
             "name": "digbly/core",
-            "version": "v1.2.0",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/digbly/cms-core.git",
-                "reference": "53f9ebde294f574a217a698261e1621ad28ad82f"
+                "reference": "36852f259bb3e5fe067cf1ee0be00bce6ba89c6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/digbly/cms-core/zipball/53f9ebde294f574a217a698261e1621ad28ad82f",
-                "reference": "53f9ebde294f574a217a698261e1621ad28ad82f",
+                "url": "https://api.github.com/repos/digbly/cms-core/zipball/36852f259bb3e5fe067cf1ee0be00bce6ba89c6c",
+                "reference": "36852f259bb3e5fe067cf1ee0be00bce6ba89c6c",
                 "shasum": ""
             },
             "require": {
@@ -580,9 +580,10 @@
             "homepage": "https://digbly.com",
             "support": {
                 "issues": "https://github.com/digbly/cms-core/issues",
-                "source": "https://github.com/digbly/cms-core/tree/v1.2.0"
+                "source": "https://github.com/digbly/cms-core/tree/v1.2.1"
             },
-            "time": "2026-12-28T06:45:14+00:00"
+            "time": "2026-12-31T09:39:15+00:00",
+            "published-time": "2026-12-31T09:39:21+00:00"
         },
         {
             "name": "doctrine/dbal",
@@ -11573,5 +11574,5 @@
         "php": "^8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
